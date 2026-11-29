@@ -1,9 +1,9 @@
 {
   "name": "orca",
   "version": "1.4.214",
-  "description": "Next-gen IDE for parallel agentic development",
-  "homepage": "https://github.com/stablyai/orca",
-  "author": "stablyai",
+  "description": "众高AI工作台 - 并行智能体开发 IDE",
+  "homepage": "https://www.zgfa.com",
+  "author": "zgfa",
   "bin": {
     "orca": "./out/cli/index.js",
     "orca-dev": "./config/scripts/development/launch/orca-dev.mjs"

@@ -162,7 +162,7 @@ export class PushBadgeSync {
           notificationSeq: this.seq++,
           source: 'agent-task-complete',
           agentState: null,
-          title: 'Orca',
+          title: '众高AI工作台',
           body: ''
         }
       })

@@ -12,13 +12,13 @@ export function registerOrcaProtocolClient(
   if (options.platform !== 'win32' || !app.isPackaged || !options.desktopLaunch) {
     return false
   }
-  if (app.isDefaultProtocolClient('orca')) {
+  if (app.isDefaultProtocolClient('zgfa')) {
     return false
   }
   try {
-    return app.setAsDefaultProtocolClient('orca')
+    return app.setAsDefaultProtocolClient('zgfa')
   } catch (error) {
-    console.warn('[protocol] Failed to register orca:// links:', error)
+    console.warn('[protocol] Failed to register zgfa:// links:', error)
     return false
   }
 }

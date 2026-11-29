@@ -175,7 +175,7 @@ export class PushDispatcher {
           notificationEpoch: target.notificationEpoch,
           source: 'agent-task-complete',
           agentState: null,
-          title: 'Orca',
+          title: '众高AI工作台',
           body: '',
           sound: false
         }

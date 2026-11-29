@@ -9,6 +9,12 @@ export type LogStreamChild = ChildProcessByStdio<Writable, Readable, Readable>
 
 // TCC can attribute terminal access to the detached helper independently of the main app.
 const ORCA_RESPONSIBLE_IDENTIFIERS = new Set([
+  'com.zgfa.workbench',
+  'com.zgfa.workbench.helper',
+  'com.zgfa.workbench.dev',
+  'com.zgfa.workbench.dev.helper',
+  'com.zgfa.workbench.local',
+  'com.zgfa.workbench.local.helper',
   'com.stablyai.orca',
   'com.stablyai.orca.helper',
   'com.stablyai.orca.dev',
