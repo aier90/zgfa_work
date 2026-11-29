@@ -17,7 +17,6 @@ import {
   renderOrchestrationSettingsSection
 } from './settings-capability-section-renderers'
 import {
-  renderArtifactsSettingsSection,
   renderSessionHistorySettingsSection,
   renderAutomationsSettingsSection,
   renderGeneralSettingsSection,
@@ -189,7 +188,6 @@ export function renderSettingsPage(
                   {renderBotsSettingsSections(context)}
                   {renderMobileSettingsSection(context, t)}
                   {renderAutomationsSettingsSection(context, t)}
-                  {renderArtifactsSettingsSection(context, t)}
                   {renderShareSkillsSettingsSection(context, t)}
                   {renderSharedLinksSettingsSection(context, t)}
                   {renderSessionHistorySettingsSection(context, t)}

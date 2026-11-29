@@ -1,7 +1,6 @@
 import type { AppState } from '@/store/types'
 import { useAppStore } from '@/store/index'
 import {
-  shouldShowArtifactsButton,
   shouldShowAutomationsButton,
   shouldShowMobileButton,
   shouldShowSkillsButton
@@ -19,7 +18,6 @@ const DESTINATION_VISIBLE: Record<
 > = {
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
-  artifacts: shouldShowArtifactsButton,
   skills: shouldShowSkillsButton,
   plugins: shouldShowPluginsRailPage,
   mobile: shouldShowMobileButton
@@ -30,14 +28,12 @@ const DESTINATION_SETTING: Record<
   AppRailDestinationId,
   | 'showTasksButton'
   | 'showAutomationsButton'
-  | 'showArtifactsButton'
   | 'showSkillsButton'
   | 'showPluginsButton'
   | 'showMobileButton'
 > = {
   tasks: 'showTasksButton',
   automations: 'showAutomationsButton',
-  artifacts: 'showArtifactsButton',
   skills: 'showSkillsButton',
   plugins: 'showPluginsButton',
   mobile: 'showMobileButton'
@@ -51,7 +47,6 @@ export function setRailDestinationShown(id: AppRailDestinationId, shown: boolean
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),
-  artifacts: (state) => state.openArtifactsPage(),
   skills: (state) => state.openSkillsPage(),
   plugins: (state) => state.openPluginsPage(),
   mobile: (state) => state.openMobilePage()

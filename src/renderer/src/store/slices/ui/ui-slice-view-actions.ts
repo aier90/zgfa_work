@@ -122,14 +122,8 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       }))
     },
     clearPendingSkillsSharedView: () => set({ pendingSkillsSharedView: false }),
-    openArtifactsPage: () => {
-      get().recordViewVisit('artifacts')
-      set((state) => ({
-        activeView: 'artifacts',
-        previousViewBeforeArtifacts:
-          state.activeView === 'artifacts' ? state.previousViewBeforeArtifacts : state.activeView
-      }))
-    },
+    // Artifacts sharing is disabled (relies on upstream Orca Cloud accounts).
+    openArtifactsPage: () => {},
     closeArtifactsPage: () =>
       set((state) => ({
         activeView: state.previousViewBeforeArtifacts,
