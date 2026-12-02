@@ -1010,7 +1010,7 @@ module.exports = {
   publish: {
     provider: 'github',
     owner: 'aier90',
-    repo: devChannelRepo ?? 'orca_zgfa',
+    repo: devChannelRepo ?? 'zgfa_work',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()
