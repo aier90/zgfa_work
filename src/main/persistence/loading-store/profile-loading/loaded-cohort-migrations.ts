@@ -155,7 +155,7 @@ export class LoadedCohortMigrationOperations {
     return { ...state, settings: { ...state.settings, experimentalNewWorktreeCardStyle: false } }
   }
 
-  /** App rail starts off for new profiles; profiles saved before without a choice also stay off. */
+  /** App rail starts on by default in ZGFA; existing profiles without an explicit choice also enable it. */
   keepAppRailOffForExistingProfiles(state: PersistedState, savedProfile: unknown): PersistedState {
     if (!isRecord(savedProfile) || isTelemetryOnlyProfile(savedProfile)) {
       return state
@@ -165,7 +165,7 @@ export class LoadedCohortMigrationOperations {
       return state
     }
     this.runtime.loadNeedsSave = true
-    return { ...state, settings: { ...state.settings, experimentalAppRail: false } }
+    return { ...state, settings: { ...state.settings, experimentalAppRail: true } }
   }
 
   /** The sidebar Mobile item starts hidden for new profiles; profiles saved before without a choice keep it shown. */

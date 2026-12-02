@@ -83,7 +83,17 @@ def main() -> int:
             'updater must not fetch upstream orca.dev changelog or nudges',
         )
 
-    # 3. Mandatory ZGFA sign-in gate and electron-builder publish target.
+    # 3. Mandatory ZGFA sign-in gate, App Rail default-on, and electron-builder publish target.
+    require(
+        'src/shared/settings/default-experimental-settings.ts',
+        ['experimentalAppRail: true'],
+        'App Rail must be enabled by default for new installs',
+    )
+    require(
+        'src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.ts',
+        ['experimentalAppRail: true'],
+        'App Rail must default to enabled for existing profiles without an explicit choice',
+    )
     require(
         'src/renderer/src/App.tsx',
         ['<ZgfaSignInGate />'],

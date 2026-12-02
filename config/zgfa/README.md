@@ -20,6 +20,7 @@ git checkout --ours -- `
   resources/build/icon.icns resources/app-icons resources/tray `
   src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx `
   src/renderer/src/components/sidebar/chrome/help-menu-controller.tsx `
+  src/shared/settings/default-experimental-settings.ts `
   src/shared/updater/release-channel.ts `
   src/main/updater/lifecycle/updater-setup.ts `
   src/main/updater/releases/updater-latest-stable-release.ts `
