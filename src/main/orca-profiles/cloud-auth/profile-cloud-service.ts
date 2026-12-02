@@ -14,11 +14,8 @@ import {
   signInCloudSession,
   signOutCloudSession
 } from '../cloud-session/profile-cloud-session-owner'
-import {
-  createOrcaCloudProfile,
-  exchangeOrcaCloudAuthCode,
-  revokeOrcaCloudSession
-} from './profile-cloud-client'
+import { createOrcaCloudProfile, exchangeOrcaCloudAuthCode } from './profile-cloud-client'
+import { zgfaLogoutToken } from '../zgfa-auth/zgfa-auth-client'
 import { beginOrcaCloudPkceFlow, type OrcaCloudBrowserReturn } from './profile-cloud-pkce'
 import { orcaCloudCallbackOutcomeOf } from './profile-cloud-callback-page'
 import {
@@ -165,7 +162,7 @@ export async function signOutCurrentOrcaProfile(
   // Fence before network I/O so in-flight refreshes cannot save after sign-out.
   invalidateCloudSessionChanges(active.profile.id, userDataPath)
   if (!isOrcaCloudDevAuthEnabled() && configState.configured && session.status === 'found') {
-    await revokeOrcaCloudSession(configState.config, session.session).catch(() => undefined)
+    await zgfaLogoutToken(session.session.accessToken).catch(() => undefined)
   }
   if (connectAttempts.cloudConnectLinkEpoch() > signOutEpoch) {
     const current = ensureActiveOrcaProfile(userDataPath)

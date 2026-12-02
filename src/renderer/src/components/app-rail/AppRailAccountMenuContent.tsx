@@ -73,10 +73,14 @@ export function AppRailAccountMenuContent({
           <span
             aria-hidden
             className={cn(
-              'flex shrink-0 items-center justify-center rounded-full bg-foreground/15 font-semibold text-foreground size-5 text-[10px]'
+              'flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-foreground/15 font-semibold text-foreground size-5 text-[10px]'
             )}
           >
-            {account.initial}
+            {account.avatarUrl ? (
+              <img src={account.avatarUrl} alt="" className="size-full object-cover" />
+            ) : (
+              account.initial
+            )}
           </span>
           <div className="min-w-0">
             <div className="truncate text-[13px] font-medium" title={account.name}>

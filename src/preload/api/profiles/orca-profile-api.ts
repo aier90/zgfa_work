@@ -29,6 +29,17 @@ import type {
   OrcaCloudConsoleOpenArgs,
   OrcaCloudConsoleOpenResult
 } from '../../../shared/orca-cloud-console'
+import type {
+  ZgfaAuthActionResult,
+  ZgfaPasswordLoginArgs,
+  ZgfaSmsLoginArgs,
+  ZgfaSmsSendArgs,
+  ZgfaSmsSendResult,
+  ZgfaWechatBindArgs,
+  ZgfaWechatPollArgs,
+  ZgfaWechatPollResult,
+  ZgfaWechatQrResult
+} from '../../../shared/orca-profiles/zgfa-auth-types'
 
 export type OrcaProfileApi = {
   /** True when main detected an OS managed policy at birth, before async authStatus resolves. */
@@ -72,4 +83,10 @@ export type OrcaProfileApi = {
   ) => Promise<OrcaProfileOrgMemberMutationResult>
   /** Opens a web console page in the system browser, signed in when auth issues a ticket. */
   openCloudConsole: (args: OrcaCloudConsoleOpenArgs) => Promise<OrcaCloudConsoleOpenResult>
+  zgfaLoginPassword: (args: ZgfaPasswordLoginArgs) => Promise<ZgfaAuthActionResult>
+  zgfaSendSms: (args: ZgfaSmsSendArgs) => Promise<ZgfaSmsSendResult>
+  zgfaLoginSms: (args: ZgfaSmsLoginArgs) => Promise<ZgfaAuthActionResult>
+  zgfaCreateWechatQr: () => Promise<ZgfaWechatQrResult>
+  zgfaPollWechatStatus: (args: ZgfaWechatPollArgs) => Promise<ZgfaWechatPollResult>
+  zgfaBindWechatPhone: (args: ZgfaWechatBindArgs) => Promise<ZgfaAuthActionResult>
 }

@@ -32,7 +32,12 @@ const LazyOrcaProfileSignOutConfirmDialog = lazyWithRetry(
   { reloadKey: 'orca-profile-sign-out-confirm-dialog' }
 )
 
-export type AppRailAccount = { name: string; email: string | undefined; initial: string }
+export type AppRailAccount = {
+  name: string
+  email: string | undefined
+  initial: string
+  avatarUrl?: string
+}
 
 /** How the signed-in account reads on the rail: its name (else email, else `fallbackName`) and that name's initial. */
 export function appRailAccount(
@@ -43,7 +48,7 @@ export function appRailAccount(
   const name = cloud?.displayName?.trim() || email || fallbackName
   // Array.from so an initial outside the BMP (an emoji, CJK extension) stays one whole character.
   const initial = (Array.from(name)[0] ?? '?').toLocaleUpperCase()
-  return { name, email, initial }
+  return { name, email, initial, avatarUrl: cloud?.avatarUrl }
 }
 
 /**
@@ -109,13 +114,17 @@ export function AppRailAccountMenu({
     <span
       aria-hidden
       className={cn(
-        'flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground/15 text-[10px] font-semibold text-foreground transition-[background-color,box-shadow]',
+        'flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-foreground/15 text-[10px] font-semibold text-foreground transition-[background-color,box-shadow]',
         'group-hover:bg-foreground/25 group-aria-expanded:bg-foreground/25 group-aria-expanded:ring-1 group-aria-expanded:ring-foreground/50 group-aria-[current=page]:bg-foreground/25 group-aria-[current=page]:ring-1 group-aria-[current=page]:ring-foreground/50',
         // Forced colors drop the fill, so outline the circle and mark open/active with the system highlight.
         'forced-colors:border forced-colors:border-[CanvasText] forced-colors:group-aria-expanded:border-2 forced-colors:group-aria-expanded:border-[Highlight] forced-colors:group-aria-[current=page]:border-2 forced-colors:group-aria-[current=page]:border-[Highlight]'
       )}
     >
-      {account.initial}
+      {account.avatarUrl ? (
+        <img src={account.avatarUrl} alt="" className="size-full object-cover" />
+      ) : (
+        account.initial
+      )}
     </span>
   ) : (
     <Settings size={APP_RAIL_ICON_SIZE} strokeWidth={APP_RAIL_ICON_STROKE_WIDTH} aria-hidden />

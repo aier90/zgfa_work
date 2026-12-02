@@ -70,7 +70,13 @@ export function createWebOrcaProfilesApi(): Partial<PreloadApi> {
       orgInviteRevoke: async () => ({ status: 'unconfigured' }),
       orgMemberChangeRole: async () => ({ status: 'unconfigured' }),
       orgMemberRemove: async () => ({ status: 'unconfigured' }),
-      openCloudConsole: async () => ({ status: 'unconfigured' })
+      openCloudConsole: async () => ({ status: 'unconfigured' }),
+      zgfaLoginPassword: async () => ({ ok: false, code: 'unsupported', message: '网页端不支持桌面登录' }),
+      zgfaSendSms: async () => ({ ok: false, code: 'unsupported', message: '网页端不支持桌面登录' }),
+      zgfaLoginSms: async () => ({ ok: false, code: 'unsupported', message: '网页端不支持桌面登录' }),
+      zgfaCreateWechatQr: async () => ({ ok: false, code: 'unsupported', message: '网页端不支持桌面登录' }),
+      zgfaPollWechatStatus: async () => ({ ok: false, code: 'unsupported', message: '网页端不支持桌面登录' }),
+      zgfaBindWechatPhone: async () => ({ ok: false, code: 'unsupported', message: '网页端不支持桌面登录' })
     }
   }
 }

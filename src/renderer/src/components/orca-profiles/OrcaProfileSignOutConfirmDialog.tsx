@@ -52,14 +52,9 @@ export function OrcaProfileSignOutConfirmDialog({
         }
       >
         <DialogHeader>
-          <DialogTitle>
-            {t('auto.components.orca.profiles.signout.confirm.title', 'Sign out of Orca?')}
-          </DialogTitle>
+          <DialogTitle>退出众高账号？</DialogTitle>
           <DialogDescription>
-            {t(
-              'auto.components.orca.profiles.signout.confirm.description',
-              "Artifacts and Orca Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected."
-            )}
+            退出后将吊销当前设备令牌并返回登录页，重新登录众高账号后即可继续使用。你的本地项目与工作区不会受到影响。
           </DialogDescription>
         </DialogHeader>
 

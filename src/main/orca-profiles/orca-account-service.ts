@@ -25,6 +25,25 @@ import type { OrcaCloudAuthConfig } from './cloud-auth/profile-cloud-auth-config
 import { signInCurrentOrcaProfileWithCode } from './cloud-auth/profile-cloud-code-sign-in'
 import type { OrcaCloudAuthorizationCode } from './cloud-auth/profile-cloud-pkce'
 import type {
+  ZgfaAuthActionResult,
+  ZgfaPasswordLoginArgs,
+  ZgfaSmsLoginArgs,
+  ZgfaSmsSendArgs,
+  ZgfaSmsSendResult,
+  ZgfaWechatBindArgs,
+  ZgfaWechatPollArgs,
+  ZgfaWechatPollResult,
+  ZgfaWechatQrResult
+} from '../../shared/orca-profiles/zgfa-auth-types'
+import {
+  bindZgfaWechatPhone,
+  createZgfaWechatQr,
+  loginZgfaWithPassword,
+  loginZgfaWithSms,
+  pollZgfaWechatStatus,
+  sendZgfaSmsCode
+} from './zgfa-auth/zgfa-auth-service'
+import type {
   CloudAccountTransition,
   CloudSessionCommitGuards
 } from './cloud-session/profile-cloud-session-commit'
@@ -192,6 +211,50 @@ export class OrcaAccountService {
     }
     this.hooks.onBeforeSignOut?.()
     return signOutCurrentOrcaProfile(this.userDataPath()).finally(this.hooks.onAfterSignOut)
+  }
+
+  async zgfaLoginPassword(args: ZgfaPasswordLoginArgs): Promise<ZgfaAuthActionResult> {
+    const result = await loginZgfaWithPassword(this.userDataPath(), args)
+    if (result.ok) {
+      this.hooks.onAuthMutation?.()
+      this.hooks.onSignedIn?.()
+    }
+    return result
+  }
+
+  zgfaSendSms(args: ZgfaSmsSendArgs): Promise<ZgfaSmsSendResult> {
+    return sendZgfaSmsCode(args)
+  }
+
+  async zgfaLoginSms(args: ZgfaSmsLoginArgs): Promise<ZgfaAuthActionResult> {
+    const result = await loginZgfaWithSms(this.userDataPath(), args)
+    if (result.ok) {
+      this.hooks.onAuthMutation?.()
+      this.hooks.onSignedIn?.()
+    }
+    return result
+  }
+
+  zgfaCreateWechatQr(): Promise<ZgfaWechatQrResult> {
+    return createZgfaWechatQr(this.userDataPath())
+  }
+
+  async zgfaPollWechatStatus(args: ZgfaWechatPollArgs): Promise<ZgfaWechatPollResult> {
+    const result = await pollZgfaWechatStatus(this.userDataPath(), args)
+    if (result.ok && result.status === 'success') {
+      this.hooks.onAuthMutation?.()
+      this.hooks.onSignedIn?.()
+    }
+    return result
+  }
+
+  async zgfaBindWechatPhone(args: ZgfaWechatBindArgs): Promise<ZgfaAuthActionResult> {
+    const result = await bindZgfaWechatPhone(this.userDataPath(), args)
+    if (result.ok) {
+      this.hooks.onAuthMutation?.()
+      this.hooks.onSignedIn?.()
+    }
+    return result
   }
 }
 

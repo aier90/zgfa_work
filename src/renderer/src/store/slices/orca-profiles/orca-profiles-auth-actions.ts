@@ -4,6 +4,8 @@ import { translate } from '@/i18n/i18n'
 import type {
   ConnectCurrentOrcaProfileResult,
   CreateCloudLinkedOrcaProfileResult,
+  OrcaProfileAuthStatus,
+  OrcaProfileSummary,
   RefreshCurrentOrcaProfileAuthResult,
   SelectOrcaProfileOrgResult,
   SignOutCurrentOrcaProfileResult
@@ -16,6 +18,11 @@ export type OrcaProfilesAuthActions = {
     name?: string
   }) => Promise<CreateCloudLinkedOrcaProfileResult | null>
   connectCurrentOrcaProfile: () => Promise<ConnectCurrentOrcaProfileResult | null>
+  applyZgfaAuthSession: (payload: {
+    auth: OrcaProfileAuthStatus
+    activeProfileId: string
+    profiles: OrcaProfileSummary[]
+  }) => void
   refreshCurrentOrcaProfileAuth: () => Promise<RefreshCurrentOrcaProfileAuthResult | null>
   signOutCurrentOrcaProfile: () => Promise<SignOutCurrentOrcaProfileResult | null>
   selectOrcaProfileOrg: (orgId: string) => Promise<SelectOrcaProfileOrgResult | null>
@@ -71,6 +78,14 @@ export const createOrcaProfilesAuthActions: StateCreator<
         )
         return null
       }
+    },
+
+    applyZgfaAuthSession: (payload) => {
+      set({
+        orcaProfileAuthStatus: payload.auth,
+        activeOrcaProfileId: payload.activeProfileId,
+        orcaProfiles: payload.profiles
+      })
     },
 
     connectCurrentOrcaProfile: async () => {

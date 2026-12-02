@@ -32,7 +32,13 @@ const ORCA_PROFILE_ACTION_IPC_CHANNELS = [
   'orcaProfiles:refreshAuth',
   'orcaProfiles:signOutCurrent',
   'orcaProfiles:selectOrg',
-  'orcaProfiles:openCloudConsole'
+  'orcaProfiles:openCloudConsole',
+  'orcaProfiles:zgfaLoginPassword',
+  'orcaProfiles:zgfaSendSms',
+  'orcaProfiles:zgfaLoginSms',
+  'orcaProfiles:zgfaCreateWechatQr',
+  'orcaProfiles:zgfaPollWechatStatus',
+  'orcaProfiles:zgfaBindWechatPhone'
 ] as const
 
 const ORCA_PROFILE_ORG_MEMBER_IPC_CHANNELS = [

@@ -66,5 +66,11 @@ export const orcaProfilesApi = {
   orgInviteRevoke: (args) => ipcRenderer.invoke('orcaProfiles:orgInviteRevoke', args),
   orgMemberChangeRole: (args) => ipcRenderer.invoke('orcaProfiles:orgMemberChangeRole', args),
   orgMemberRemove: (args) => ipcRenderer.invoke('orcaProfiles:orgMemberRemove', args),
-  openCloudConsole: (args) => ipcRenderer.invoke('orcaProfiles:openCloudConsole', args)
+  openCloudConsole: (args) => ipcRenderer.invoke('orcaProfiles:openCloudConsole', args),
+  zgfaLoginPassword: (args) => ipcRenderer.invoke('orcaProfiles:zgfaLoginPassword', args),
+  zgfaSendSms: (args) => ipcRenderer.invoke('orcaProfiles:zgfaSendSms', args),
+  zgfaLoginSms: (args) => ipcRenderer.invoke('orcaProfiles:zgfaLoginSms', args),
+  zgfaCreateWechatQr: () => ipcRenderer.invoke('orcaProfiles:zgfaCreateWechatQr'),
+  zgfaPollWechatStatus: (args) => ipcRenderer.invoke('orcaProfiles:zgfaPollWechatStatus', args),
+  zgfaBindWechatPhone: (args) => ipcRenderer.invoke('orcaProfiles:zgfaBindWechatPhone', args)
 } satisfies PreloadApi['orcaProfiles']

@@ -1,5 +1,5 @@
 import { PluginUpdateReviewHost } from './components/plugins/dialogs/PluginUpdateReviewHost'
-import { useCallback, useEffect, useLayoutEffect } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -48,6 +48,7 @@ import { AddToChatPointMenuHost } from './components/native-chat/selection-quote
 import { installActiveWorktreeRemovalSuccessor } from './lib/workspace/activation/active-worktree-removal-successor'
 import { isManagedAuthBlocked } from '../../shared/orca-profiles/orca-managed-auth-gate'
 import { ManagedSignInGate } from './components/orca-profiles/ManagedSignInGate'
+import { ZgfaSignInGate } from './components/orca-profiles/ZgfaSignInGate'
 import { useAppStore } from './store'
 
 // Only the macOS desktop app has a Dock badge.
@@ -63,6 +64,18 @@ function App(): React.JSX.Element {
       isManagedAuthBlocked(s.orcaProfileAuthStatus) ||
       (window.api.orcaProfiles?.initialManagedDevice === true && s.orcaProfileAuthStatus === null)
   )
+  const authState = useAppStore((s) => s.orcaProfileAuthStatus?.state ?? null)
+  const zgfaAuthBlocked = !isWebClientLocation() && authState !== 'connected'
+  const startupAuthRefreshedRef = useRef(false)
+  useEffect(() => {
+    if (isWebClientLocation()) {
+      return
+    }
+    if (authState === 'connected' && !startupAuthRefreshedRef.current) {
+      startupAuthRefreshedRef.current = true
+      void useAppStore.getState().refreshCurrentOrcaProfileAuth()
+    }
+  }, [authState])
   const windowControlsWidth = tilingWindowMode ? '46px' : WINDOW_CONTROLS_WIDTH
   const compactWorkspaceChrome = tilingWindowMode && layout.workspaceChromeActive
   const windowControlsHeight = compactWorkspaceChrome
@@ -121,6 +134,8 @@ function App(): React.JSX.Element {
       <TooltipProvider>
         {managedAuthBlocked ? (
           <ManagedSignInGate />
+        ) : zgfaAuthBlocked ? (
+          <ZgfaSignInGate />
         ) : (
           <>
             <ConfirmationDialogProvider>
@@ -151,7 +166,7 @@ function App(): React.JSX.Element {
           document.body
         )}
       </TooltipProvider>
-      {!managedAuthBlocked && (
+      {!managedAuthBlocked && !zgfaAuthBlocked && (
         <>
           <SkillFreshnessNudge />
           {/* One account-link confirm at a time, over whatever screen the owner is on. */}

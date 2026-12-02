@@ -22,9 +22,10 @@ export type OrcaCloudAuthConfig = {
   scope: string
 }
 
+import { getZgfaAuthEndpoints } from '../zgfa-auth/zgfa-auth-config'
+
 const DEFAULT_SCOPE = 'openid profile email offline_access'
-const PRODUCTION_API_BASE_URL = 'https://login.onorca.dev'
-const PRODUCTION_CLIENT_ID = 'orca-desktop'
+const PRODUCTION_CLIENT_ID = 'zgfa-workbench'
 const PRODUCTION_RELAY_DIRECTOR_URL = 'https://relay.onorca.dev'
 
 // Packaged main omits NODE_ENV; use packaged status to gate development auth overrides.
@@ -49,14 +50,12 @@ export function getOrcaCloudAuthConfig(
   const cleanEndpointUrl = (value: string | undefined): string | null =>
     cleanUrl(value, allowLoopbackHttp)
   const configuredApiBaseUrl = effectiveEnv.ORCA_CLOUD_API_URL?.trim()
-  // Packaged builds need defaults; first-party endpoints and public client IDs are not secrets.
+  const zgfaEndpoints = getZgfaAuthEndpoints(effectiveEnv, packaged)
+  // Always default to ZGFA Auth v2 in both dev and packaged builds so the login gate is active.
   const apiBaseUrl = configuredApiBaseUrl
     ? cleanEndpointUrl(configuredApiBaseUrl)
-    : packaged
-      ? PRODUCTION_API_BASE_URL
-      : null
-  const clientId =
-    effectiveEnv.ORCA_CLOUD_CLIENT_ID?.trim() || (packaged ? PRODUCTION_CLIENT_ID : undefined)
+    : zgfaEndpoints.baseUrl
+  const clientId = effectiveEnv.ORCA_CLOUD_CLIENT_ID?.trim() || PRODUCTION_CLIENT_ID
   if (!apiBaseUrl || !clientId) {
     return {
       configured: false,
