@@ -100,6 +100,16 @@ def main() -> int:
         'mandatory ZGFA sign-in gate must remain wired in App.tsx',
     )
     require(
+        'src/renderer/src/components/settings/ssh/SshPane.tsx',
+        ['<ZgfaCloudHostImportDialog'],
+        'ZGFA Cloud SSH host import entry must remain wired in SshPane.tsx',
+    )
+    require(
+        'src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx',
+        ['onAddZgfaCloudHost'],
+        'ZGFA Cloud SSH host entry must remain wired in RunTargetSubmenus.tsx',
+    )
+    require(
         'config/electron-builder.config.cjs',
         ["owner: 'aier90'", "'zgfa_work'", "productName: '众高AI工作台'"],
         'electron-builder must preserve ZGFA branding and GitHub publish repo',

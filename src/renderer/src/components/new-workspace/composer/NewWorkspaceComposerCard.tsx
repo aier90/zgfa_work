@@ -327,6 +327,7 @@ export default function NewWorkspaceComposerCard(
           focusNameInput={focusNameInput}
           shouldShowRunTargetPicker={shouldShowRunTargetPicker}
           handleProjectHostSetupChange={(setupId) => onProjectHostSetupChange?.(setupId)}
+          handleAddZgfaCloudHost={() => handleRemoteHostModeChange('zgfa-cloud')}
           handleAddSshHost={() => handleRemoteHostModeChange('ssh')}
           handleAddRemoteServer={() => handleRemoteHostModeChange('server')}
           handleAddWslDistro={(distro) => {

@@ -39,6 +39,7 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useSshAddTargetIntent } from './targets/use-ssh-add-target-intent'
 import { syncSshConfigTargetsPassively } from '../../../runtime/hosts/ssh/ssh-config-passive-sync'
+import { ZgfaCloudHostImportDialog } from '../../ssh/ZgfaCloudHostImportDialog'
 import type { SshTarget } from '../../../../../shared/remote-runtime/ssh/ssh-types'
 
 type SshPaneProps = { addTargetIntentSignal?: number }
@@ -64,6 +65,7 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
   const mountedRef = useMountedRef()
   const [filter, setFilter] = useState('')
   const [restoreOpen, setRestoreOpen] = useState(false)
+  const [zgfaCloudOpen, setZgfaCloudOpen] = useState(false)
   const visibleTargets = useMemo(() => filterSshTargets(targets, filter), [targets, filter])
   const visibleIds = useMemo(() => sshTargetDisplayOrder(visibleTargets), [visibleTargets])
   const selection = useSshTargetSelection(visibleIds)
@@ -269,6 +271,7 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
           syncing={syncing}
           onSync={() => void sync()}
           onAdd={openAddTargetForm}
+          onImportZgfaCloud={() => setZgfaCloudOpen(true)}
           onRestoreRemoved={() => setRestoreOpen(true)}
         />
       </SshHostsHeaderPortal>
@@ -299,7 +302,7 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
               onRemoveSelected={() => requestRemoveSelected(requestBulkRemove, requestRemove)}
             />
             {targets.length === 0 ? (
-              <SshTargetsEmptyState />
+              <SshTargetsEmptyState onImportZgfaCloud={() => setZgfaCloudOpen(true)} />
             ) : visibleTargets.length === 0 ? (
               <p className="px-1 py-4 text-center text-xs text-muted-foreground">
                 {t('auto.components.settings.SshPane.noFilterMatch', 'No hosts match.')}
@@ -323,6 +326,19 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
           </>
         )}
       </SshTargetDestructiveActions>
+
+      <ZgfaCloudHostImportDialog
+        open={zgfaCloudOpen}
+        onOpenChange={setZgfaCloudOpen}
+        existingTargets={targets}
+        onImported={(target) => {
+          void loadTargets().then(() => void testOne(target))
+        }}
+        onSwitchToManualSsh={() => {
+          setZgfaCloudOpen(false)
+          openAddTargetForm()
+        }}
+      />
 
       <SshRestoreRemovedHostsDialog
         open={restoreOpen}

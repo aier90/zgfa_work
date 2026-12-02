@@ -39,6 +39,11 @@ import {
   setDesktopBrowserBridgeHostStopped
 } from '../browser/desktop-browser-bridge-reconcile'
 import { isRemoteCliControlAllowed } from '../../../shared/remote-runtime/ssh/ssh-remote-cli-control'
+import {
+  importZgfaCloudHost,
+  listZgfaCloudHosts,
+  upgradeAndImportZgfaCloudHost
+} from '../../ssh/zgfa-cloud/zgfa-cloud-ecs-importer'
 
 // Add/import can re-adopt orphaned workspaces; report them so the renderer refreshes repo ownership.
 function takeRepoReadoptions(): SshRepoReadoption[] {
@@ -262,4 +267,20 @@ export function registerSshTargetCrudHandlers(handle: RegisterSshRequest): void 
   handle('ssh:resolveConfigHost', (args: { alias: string }) => {
     return resolveUserSshConfigHost(args.alias)
   })
+
+  handle('ssh:listZgfaCloudHosts', () => listZgfaCloudHosts())
+
+  handle('ssh:importZgfaCloudHost', (args: { instanceId?: unknown }) =>
+    importZgfaCloudHost(Number(args?.instanceId), {
+      addTarget: addSshTarget,
+      updateTarget: updateSshTarget
+    })
+  )
+
+  handle('ssh:upgradeAndImportZgfaCloudHost', (args: { instanceId?: unknown }) =>
+    upgradeAndImportZgfaCloudHost(Number(args?.instanceId), {
+      addTarget: addSshTarget,
+      updateTarget: updateSshTarget
+    })
+  )
 }

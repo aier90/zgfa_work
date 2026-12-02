@@ -14,6 +14,7 @@ import { AddRemoteHostSshConfigPicker } from './AddRemoteHostSshConfigPicker'
 import { AddRemoteHostSshFormPanel } from './AddRemoteHostSshFormPanel'
 import { AddRemoteHostServerFormPanel } from './AddRemoteHostServerFormPanel'
 import { AddWslHostDialogBody } from '../wsl/AddWslHostDialogBody'
+import { ZgfaCloudHostImportBody } from '@/components/ssh/ZgfaCloudHostImportDialog'
 import { remoteServerPairingFailureMessage } from '@/lib/remote-pairing/remote-server-pairing-error-copy'
 import {
   addAllSshConfigHostsToOrca,
@@ -23,7 +24,7 @@ import {
 } from './add-remote-host-ssh-actions'
 import { runWithFinally } from '@/lib/run-with-finally'
 
-export type AddRemoteHostMode = 'ssh' | 'server' | 'wsl'
+export type AddRemoteHostMode = 'ssh' | 'zgfa-cloud' | 'server' | 'wsl'
 
 export type AddRemoteHostDialogProps = {
   mode: AddRemoteHostMode | null
@@ -62,6 +63,7 @@ export function AddRemoteHostDialog({
   const [pairingCode, setPairingCode] = useState('')
   const [allowLoopback, setAllowLoopback] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [isZgfaCloudBusy, setIsZgfaCloudBusy] = useState(false)
   const configSearchGeneration = useRef(0)
   const configSearchQuery = useRef('')
   const configResolveGeneration = useRef(0)
@@ -76,7 +78,7 @@ export function AddRemoteHostDialog({
   const readRuntimeHostStatusSnapshots = useAppStore((s) => s.readRuntimeHostStatusSnapshots)
   const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
 
-  const busy = isSaving || isBulkImporting || resolvingConfigAlias !== null
+  const busy = isSaving || isBulkImporting || isZgfaCloudBusy || resolvingConfigAlias !== null
 
   // Invalidate pending resolution when navigation makes its form obsolete.
   const invalidatePendingConfigResolve = () => {
@@ -104,7 +106,7 @@ export function AddRemoteHostDialog({
 
   const close = () => {
     // A stuck resolve must not block closing; reset invalidates it.
-    if (isSaving || isBulkImporting) {
+    if (isSaving || isBulkImporting || isZgfaCloudBusy) {
       return
     }
     reset()
@@ -319,6 +321,7 @@ export function AddRemoteHostDialog({
   }
 
   const showSshConfigPicker = renderMode === 'ssh' && sshView === 'config-picker'
+  const showZgfaCloudPicker = renderMode === 'zgfa-cloud'
 
   return (
     <Dialog
@@ -331,12 +334,20 @@ export function AddRemoteHostDialog({
     >
       <DialogContent
         className={
-          showSshConfigPicker
-            ? 'flex max-h-[min(90vh,560px)] flex-col gap-0 overflow-hidden sm:max-w-xl'
-            : 'scrollbar-sleek max-h-[min(90vh,560px)] overflow-y-auto sm:max-w-xl'
+          showZgfaCloudPicker
+            ? 'flex max-h-[min(90vh,620px)] flex-col gap-0 overflow-hidden sm:max-w-2xl'
+            : showSshConfigPicker
+              ? 'flex max-h-[min(90vh,560px)] flex-col gap-0 overflow-hidden sm:max-w-xl'
+              : 'scrollbar-sleek max-h-[min(90vh,560px)] overflow-y-auto sm:max-w-xl'
         }
       >
-        {showSshConfigPicker ? (
+        {showZgfaCloudPicker ? (
+          <ZgfaCloudHostImportBody
+            onBusyChange={setIsZgfaCloudBusy}
+            onSwitchToManualSsh={() => onOpenChange('ssh')}
+            onClose={close}
+          />
+        ) : showSshConfigPicker ? (
           <div className="flex min-h-0 flex-1 flex-col">
             <AddRemoteHostSshConfigPicker
               hosts={configHosts}

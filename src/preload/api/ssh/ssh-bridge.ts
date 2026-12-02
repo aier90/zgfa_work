@@ -18,6 +18,11 @@ import {
   admitSshDetectedPorts
 } from '../../../shared/remote-runtime/ssh/ssh-retained-payload-admission'
 import type { FilesystemPathFlavor } from '../../../shared/file-access/filesystem-path-flavor'
+import type {
+  ZgfaCloudEcsImportArgs,
+  ZgfaCloudEcsImportResult,
+  ZgfaCloudEcsListResult
+} from '../../../shared/remote-runtime/ssh/zgfa-cloud-ecs-types'
 import type { PreloadApi } from '../../api-types'
 
 export const sshApi = {
@@ -46,6 +51,17 @@ export const sshApi = {
 
   resolveConfigHost: (args: { alias: string }): Promise<SshConfigHostResolution | null> =>
     ipcRenderer.invoke('ssh:resolveConfigHost', args),
+
+  listZgfaCloudHosts: (): Promise<ZgfaCloudEcsListResult> =>
+    ipcRenderer.invoke('ssh:listZgfaCloudHosts'),
+
+  importZgfaCloudHost: (args: ZgfaCloudEcsImportArgs): Promise<ZgfaCloudEcsImportResult> =>
+    ipcRenderer.invoke('ssh:importZgfaCloudHost', args),
+
+  upgradeAndImportZgfaCloudHost: (
+    args: ZgfaCloudEcsImportArgs
+  ): Promise<ZgfaCloudEcsImportResult> =>
+    ipcRenderer.invoke('ssh:upgradeAndImportZgfaCloudHost', args),
 
   connect: async (args: {
     targetId: string

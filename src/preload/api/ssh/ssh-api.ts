@@ -13,6 +13,11 @@ import type {
   SshTargetUpdateInput
 } from '../../../shared/remote-runtime/ssh/ssh-types'
 import type { FilesystemPathFlavor } from '../../../shared/file-access/filesystem-path-flavor'
+import type {
+  ZgfaCloudEcsImportArgs,
+  ZgfaCloudEcsImportResult,
+  ZgfaCloudEcsListResult
+} from '../../../shared/remote-runtime/ssh/zgfa-cloud-ecs-types'
 
 export type SshApi = {
   listTargets: () => Promise<SshTarget[]>
@@ -26,6 +31,9 @@ export type SshApi = {
   importConfig: (args?: { reAdopt?: boolean }) => Promise<SshConfigImportResult>
   listConfigHosts: (args?: SshConfigHostListArgs) => Promise<SshConfigHostListResult>
   resolveConfigHost: (args: { alias: string }) => Promise<SshConfigHostResolution | null>
+  listZgfaCloudHosts: () => Promise<ZgfaCloudEcsListResult>
+  importZgfaCloudHost: (args: ZgfaCloudEcsImportArgs) => Promise<ZgfaCloudEcsImportResult>
+  upgradeAndImportZgfaCloudHost: (args: ZgfaCloudEcsImportArgs) => Promise<ZgfaCloudEcsImportResult>
   /** `automatic`: a connect no user asked for; it never lifts a cancelled sign-in. */
   connect: (args: { targetId: string; automatic?: boolean }) => Promise<SshConnectionState | null>
   disconnect: (args: { targetId: string }) => Promise<void>

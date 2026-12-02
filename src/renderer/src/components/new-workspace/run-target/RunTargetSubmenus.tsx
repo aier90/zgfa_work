@@ -110,6 +110,7 @@ export function AddHostSubmenuRow({
   armed,
   optionId,
   onArm,
+  onAddZgfaCloudHost,
   onAddSshHost,
   onAddRemoteServer,
   onAddWslDistro
@@ -121,6 +122,7 @@ export function AddHostSubmenuRow({
   armed: boolean
   optionId: string | undefined
   onArm: () => void
+  onAddZgfaCloudHost?: () => void
   onAddSshHost?: () => void
   onAddRemoteServer?: () => void
   /** Sets up a distro found on this PC; shown only where WSL hosts take new work (Windows, setting on). */
@@ -255,6 +257,19 @@ export function AddHostSubmenuRow({
                   ?.focus()
               }
               onPickDistro={onAddWslDistro}
+            />
+          ) : null}
+          {onAddZgfaCloudHost ? (
+            <RunTargetRow
+              icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
+              label="添加众高云主机"
+              detail="默认托管密钥一键接入"
+              armed={hoveredKey === 'zgfa-cloud'}
+              current={false}
+              keyboardFocusable
+              optionId={undefined}
+              onArm={() => armOther('zgfa-cloud')}
+              onCommit={onAddZgfaCloudHost}
             />
           ) : null}
           {onAddSshHost ? (

@@ -58,6 +58,8 @@ jobs:
             /config/zgfa/verify-zgfa-customizations.py
             /src/renderer/src/App.tsx
             /src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx
+            /src/renderer/src/components/settings/ssh/SshPane.tsx
+            /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
             /src/shared/settings/default-experimental-settings.ts
             /src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.ts
             /src/shared/updater/release-channel.ts

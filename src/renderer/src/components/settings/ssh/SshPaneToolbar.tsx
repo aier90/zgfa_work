@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import {
+  Cloud,
   Loader2,
   MoreHorizontal,
   PlugZap,
@@ -24,11 +25,13 @@ export function SshHostsHeaderActions({
   syncing,
   onSync,
   onAdd,
+  onImportZgfaCloud,
   onRestoreRemoved
 }: {
   syncing: boolean
   onSync: () => void
   onAdd: () => void
+  onImportZgfaCloud: () => void
   onRestoreRemoved: () => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -69,6 +72,10 @@ export function SshHostsHeaderActions({
 
   return (
     <>
+      <Button variant="default" size="sm" onClick={onImportZgfaCloud}>
+        <Cloud />
+        众高云主机
+      </Button>
       <Button variant="outline" size="sm" onClick={onSync} disabled={syncing}>
         {syncing ? <Loader2 className="animate-spin" /> : <RefreshCw />}
         {t('auto.components.settings.SshPaneToolbar.sync', 'Sync ~/.ssh/config')}

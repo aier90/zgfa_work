@@ -30,6 +30,7 @@ type RunTargetComboboxProps = {
   recipeValue?: string | null
   onRecipeChange?: (recipeId: string | null) => void
   onAddRemoteServer?: () => void
+  onAddZgfaCloudHost?: () => void
   onAddSshHost?: () => void
   /** A distro picked under Add host › WSL distro. */
   onAddWslDistro?: (distro: WslHostDistro) => void
@@ -55,6 +56,7 @@ export default function RunTargetCombobox({
   recipeValue = null,
   onRecipeChange,
   onAddRemoteServer,
+  onAddZgfaCloudHost,
   onAddSshHost,
   onAddWslDistro,
   onManageHosts,
@@ -68,7 +70,9 @@ export default function RunTargetCombobox({
   const [submenu, setSubmenu] = useState<'recipes' | 'add-host' | 'add-host-keyboard' | null>(null)
   const addHostOpen = submenu === 'add-host' || submenu === 'add-host-keyboard'
 
-  const hasAddHost = Boolean(onAddSshHost || onAddRemoteServer || onAddWslDistro)
+  const hasAddHost = Boolean(
+    onAddZgfaCloudHost || onAddSshHost || onAddRemoteServer || onAddWslDistro
+  )
   const hasManageHosts = Boolean(onManageHosts)
   const deriveRowKeys = useCallback(
     (query: string): string[] =>
@@ -314,6 +318,14 @@ export default function RunTargetCombobox({
                       setSubmenu('add-host')
                     }
                   }}
+                  {...(onAddZgfaCloudHost
+                    ? {
+                        onAddZgfaCloudHost: () => {
+                          close()
+                          onAddZgfaCloudHost()
+                        }
+                      }
+                    : {})}
                   {...(onAddSshHost
                     ? {
                         onAddSshHost: () => {

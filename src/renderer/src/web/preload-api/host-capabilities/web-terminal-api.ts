@@ -172,6 +172,21 @@ export function createSshApi(): NonNullable<Partial<PreloadApi>['ssh']> {
         hasMore: false
       }),
     resolveConfigHost: () => Promise.resolve(null),
+    listZgfaCloudHosts: async () => ({
+      ok: false,
+      code: 'unsupported',
+      message: '网页端不支持导入众高云主机'
+    }),
+    importZgfaCloudHost: async () => ({
+      ok: false,
+      code: 'unsupported',
+      message: '网页端不支持导入众高云主机'
+    }),
+    upgradeAndImportZgfaCloudHost: async () => ({
+      ok: false,
+      code: 'unsupported',
+      message: '网页端不支持导入众高云主机'
+    }),
     connect: async (args) => {
       const { state } = await callRuntimeResult<{ state: SshConnectionState | null }>(
         'ssh.connect',
