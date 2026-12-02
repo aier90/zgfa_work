@@ -1,9 +1,10 @@
 // A comment in an item's Activity: one quiet surface for every author, with avatar, name and time, then
 // the text as Markdown, its images and its file links. An agent's Needs you question is a comment too:
 // its body and attachments, then its question footer (BotItemQuestionLines). A reply to a question quotes it, and leads back to it.
-// Its text always shows whole, with no Show more: an open ask's context reads muted over the bold question and
-// its reply rows, a Needs you tag by its name. Answered, a one-question ask folds to
-// "Answered <answer>", which opens the whole comment again.
+// Plain comments clamp to 3 lines behind an Underlined Show more control. Asks always show whole:
+// an open ask's context reads muted over the bold question and its reply rows, a Needs you tag by its name.
+// Answered, a one-question ask folds to "Answered <question>", which opens the whole comment again;
+// the owner's answer stays its own card.
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ChevronRight, CornerDownRight } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
@@ -25,10 +26,11 @@ import { stripSentImagePromptMarkers } from '../../../../../shared/native-chat/t
 import { botInitial } from '../../../../../shared/bots/bot-avatar-fallback'
 import { BotAvatar, BotAvatarTile } from '../BotAvatar'
 import { BotOwnerAvatar } from '../bot-connector-people'
+import { BotItemClampedText } from './BotItemClampedText'
 import { BotItemMarkdown } from './BotItemMarkdown'
 import type { BotItemActivityEntry } from '../../../../../shared/bots/bot-item-activity'
 import { botItemActorName } from '../../../../../shared/bots/bot-item-actor-name'
-import { botItemQuestionShape } from '../../../../../shared/bots/bot-item-ask'
+import { botItemQuestionLine, botItemQuestionShape } from '../../../../../shared/bots/bot-item-ask'
 import { botItemAnswerWords } from '../../../../../shared/bots/bot-item-answer-lines'
 import { BotItemQuestionLines } from './BotItemQuestionLines'
 import { BOT_ITEM_COMMENT_ATTRIBUTE } from './bot-item-comment-reveal'
@@ -156,9 +158,8 @@ export function BotItemCommentCard({
   const jump =
     'rounded-sm outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/50'
   return (
-    // Opaque under the surface's tint so the Activity rail never shows through. It bleeds past the
-    // column so the avatar and time sit on the event rows' glyph and time edges.
-    <div className="relative -mx-2 my-1 rounded-[10px] bg-sidebar">
+    // Opaque under the surface's tint so the Activity rail never shows through.
+    <div className="relative my-1.5 rounded-[12px] bg-sidebar">
       <div
         ref={article}
         {...{ [BOT_ITEM_COMMENT_ATTRIBUTE]: event.id }}
@@ -170,13 +171,11 @@ export function BotItemCommentCard({
         })}
         className={cn(
           // In dark, the muted surface: a tint alone lost the card's edge on the page.
-          'rounded-[10px] bg-foreground/[0.035] px-2 pt-1.5 outline-none focus:ring-2 focus:ring-ring/50 dark:bg-muted',
+          'rounded-[12px] bg-foreground/[0.035] p-5 outline-none focus:ring-2 focus:ring-ring/50 dark:bg-muted',
           // A hairline (an inset ring, so its size and padding hold); an answered card goes without.
           !done && 'inset-ring inset-ring-border',
           // Shown from "Replying to": a full ring and tint, easing out as it ends.
-          'data-[flash=on]:bg-foreground/8 data-[flash=on]:ring-2 data-[flash=on]:ring-ring data-[flash=fading]:transition-[box-shadow,background-color] data-[flash=fading]:duration-600 dark:data-[flash=on]:bg-foreground/8',
-          // A question's rows end the card: more room under them.
-          shape.decisions.length > 0 && !folded ? (rows ? 'pb-2' : 'pb-4') : 'pb-2'
+          'data-[flash=on]:bg-foreground/8 data-[flash=on]:ring-2 data-[flash=on]:ring-ring data-[flash=fading]:transition-[box-shadow,background-color] data-[flash=fading]:duration-600 dark:data-[flash=on]:bg-foreground/8'
         )}
       >
         <div className="mb-1 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
@@ -227,11 +226,13 @@ export function BotItemCommentCard({
             {total === 1 ? (
               <>
                 <span className="shrink-0">{t('bots.items.ask.answered', 'Answered')}</span>
-                <span className="min-w-0 truncate font-medium text-foreground">{lineWords[0]}</span>
+                <span className="min-w-0 truncate font-medium text-foreground">
+                  {botItemQuestionLine(shape.decisions[0]!.question)}
+                </span>
               </>
             ) : (
               <span className="min-w-0 truncate">
-                {t('bots.items.ask.sentCount', 'Sent {{count}} of {{total}}', {
+                {t('bots.items.ask.answeredCount', '{{count}} of {{total}} answered', {
                   count: answeredCount,
                   total
                 })}
@@ -243,15 +244,19 @@ export function BotItemCommentCard({
         {/* An open ask's rows, and its folded line, start on the avatar's edge, as wide as the card allows. */}
         <div ref={body} className={cn(rows ? undefined : 'pl-7', folded && 'hidden')}>
           {words.trim() ? (
-            <BotItemMarkdown
-              text={words}
-              // On the card's edge: list markers stay inside it.
-              className={
-                rows
-                  ? 'mb-2.5 text-muted-foreground [&_*]:text-muted-foreground [&_ol]:pl-4 [&_ul]:pl-4'
-                  : undefined
-              }
-            />
+            total === 0 && !waiting ? (
+              <BotItemClampedText text={words} clampClassName="max-h-[57px]" variant="underlined" />
+            ) : (
+              <BotItemMarkdown
+                text={words}
+                // On the card's edge: list markers stay inside it.
+                className={
+                  rows
+                    ? 'mb-2.5 text-muted-foreground [&_*]:text-muted-foreground [&_ol]:pl-4 [&_ul]:pl-4'
+                    : undefined
+                }
+              />
+            )
           ) : null}
           <BotItemCommentImages images={images} />
           <BotItemCommentFiles paths={files} />
