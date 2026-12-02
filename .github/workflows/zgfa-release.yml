@@ -49,13 +49,27 @@ jobs:
       build_macos: ${{ steps.meta.outputs.build_macos }}
       prerelease: ${{ steps.meta.outputs.prerelease }}
     steps:
-      - name: Checkout package metadata
+      - name: Checkout package metadata and ZGFA guard files
         uses: actions/checkout@v6
         with:
           sparse-checkout: |
             /package.json
+            /config/electron-builder.config.cjs
+            /config/zgfa/verify-zgfa-customizations.py
+            /src/renderer/src/App.tsx
+            /src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx
+            /src/shared/updater/release-channel.ts
+            /src/main/updater/lifecycle/updater-setup.ts
+            /src/main/updater/releases/updater-latest-stable-release.ts
+            /src/main/updater/releases/updater-release-readiness.ts
+            /src/main/updater/releases/updater-changelog.ts
+            /src/main/updater/nudges/nudge-campaign.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
+
+      - name: Verify ZGFA customizations
+        shell: bash
+        run: python3 config/zgfa/verify-zgfa-customizations.py
 
       - name: Resolve release tag and version
         id: meta
