@@ -1,4 +1,5 @@
 import type { ZgfaAuthUser } from '../../../shared/orca-profiles/zgfa-auth-types'
+import { getMainHttpClient } from '../../network/http-client'
 import { getZgfaAuthEndpoints, type ZgfaDeviceMeta } from './zgfa-auth-config'
 
 const ZGFA_REQUEST_TIMEOUT_MS = 15_000
@@ -36,7 +37,7 @@ async function requestZgfaJson<T>(
   options: { method: 'GET' | 'POST'; body?: unknown; token?: string }
 ): Promise<ZgfaApiResult<T>> {
   try {
-    const response = await fetch(url, {
+    const response = await getMainHttpClient().fetch(url, {
       method: options.method,
       headers: {
         accept: 'application/json',
@@ -49,6 +50,7 @@ async function requestZgfaJson<T>(
     })
     const contentType = response.headers.get('content-type')?.toLowerCase() ?? ''
     if (!contentType.includes('application/json')) {
+      await response.body?.cancel().catch(() => undefined)
       return {
         ok: false,
         code: `http_${response.status}`,
@@ -218,6 +220,9 @@ export async function zgfaPollWechatStatus(
     }
     return { ok: true, data: { status: 'success', user, token } }
   }
+  if (status === 'expired') {
+    return { ok: false, code: 'expired', message: '二维码已过期，请刷新重试' }
+  }
   return { ok: true, data: { status: 'pending' } }
 }
 
@@ -263,11 +268,15 @@ export async function zgfaFetchCurrentUser(
 export async function zgfaTouchTokenRenewal(token: string): Promise<void> {
   const { verifyTokenUrl } = getZgfaAuthEndpoints()
   try {
-    await fetch(`${verifyTokenUrl}?token=${encodeURIComponent(token)}`, {
-      method: 'GET',
-      redirect: 'error',
-      signal: AbortSignal.timeout(10_000)
-    })
+    const response = await getMainHttpClient().fetch(
+      `${verifyTokenUrl}?token=${encodeURIComponent(token)}`,
+      {
+        method: 'GET',
+        redirect: 'error',
+        signal: AbortSignal.timeout(10_000)
+      }
+    )
+    await response.body?.cancel().catch(() => undefined)
   } catch {
     // Best-effort sliding window renewal.
   }
