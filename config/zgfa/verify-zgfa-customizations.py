@@ -109,6 +109,11 @@ def main() -> int:
         ['onAddZgfaCloudHost'],
         'ZGFA Cloud SSH host entry must remain wired in RunTargetSubmenus.tsx',
     )
+    forbid(
+        'src/renderer/src/components/onboarding/landing/landing-layout.tsx',
+        ['#12181e'],
+        'landing logo must not render with the legacy dark tile background',
+    )
     require(
         'config/electron-builder.config.cjs',
         ["owner: 'aier90'", "'zgfa_work'", "productName: '众高AI工作台'"],

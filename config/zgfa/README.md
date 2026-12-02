@@ -20,6 +20,7 @@ git checkout --ours -- `
   resources/build/icon.icns resources/app-icons resources/tray `
   src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx `
   src/renderer/src/components/sidebar/chrome/help-menu-controller.tsx `
+  src/renderer/src/components/onboarding/landing/landing-layout.tsx `
   src/shared/settings/default-experimental-settings.ts `
   src/renderer/src/components/ssh/ZgfaCloudHostImportDialog.tsx `
   src/shared/updater/release-channel.ts `

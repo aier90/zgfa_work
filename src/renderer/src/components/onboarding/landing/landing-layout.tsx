@@ -16,16 +16,11 @@ export function LandingBrand(): React.JSX.Element {
   const t = useTranslate()
   return (
     <>
-      <div
-        className="flex items-center justify-center size-20 rounded-2xl border border-border/80 shadow-lg shadow-black/40"
-        style={{ backgroundColor: '#12181e' }}
-      >
-        <img
-          src={logo}
-          alt={t('auto.components.Landing.520304a067', 'ZGFA logo')}
-          className="size-12 object-contain"
-        />
-      </div>
+      <img
+        src={logo}
+        alt={t('auto.components.Landing.520304a067', 'ZGFA logo')}
+        className="size-16 object-contain"
+      />
       <h1 className="text-4xl font-bold text-foreground tracking-tight">
         {t('auto.components.Landing.6ca6ff404e', 'ZGFA')}
       </h1>
