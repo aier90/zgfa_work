@@ -2,6 +2,7 @@ import { net } from 'electron'
 import { parse } from 'yaml'
 import {
   getUpdateManifestNamesForPlatform,
+  MAIN_RELEASE_REPO,
   normalizeTagToVersion,
   WINDOWS_ARM64_UPDATE_CHANNEL
 } from '../../../shared/updater/release-channel'
@@ -11,10 +12,12 @@ import { isWindowsArm64 } from '../../windows-arm64'
 import { compareVersions, isValidVersion } from './updater-fallback'
 import { raceWithAbort, type DatedReleaseTag } from './updater-release-delay'
 
-const ATOM_FEED_URL = 'https://github.com/stablyai/orca/releases.atom'
+const ATOM_FEED_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases.atom`
 // Atom includes stable and prerelease tags without channel filtering.
 const ENTRY_RE = /<entry>([\s\S]*?)<\/entry>/g
-const TAG_HREF_RE = /href="https:\/\/github\.com\/stablyai\/orca\/releases\/tag\/([^"]+)"/
+const TAG_HREF_RE = new RegExp(
+  `href="https://github\\.com/${MAIN_RELEASE_REPO}/releases/tag/([^"]+)"`
+)
 const ENTRY_UPDATED_RE = /<updated>([^<]+)<\/updated>/
 let inFlightFeedFetch: Promise<DatedReleaseTag[] | null> | null = null
 const inFlightAssetHeads = new Map<string, Promise<ReleaseReadiness>>()
@@ -63,7 +66,7 @@ export async function fetchReleaseFeedTags(
   return raceWithAbort(load, signal)
 }
 
-const RELEASES_DOWNLOAD_BASE = 'https://github.com/stablyai/orca/releases/download'
+const RELEASES_DOWNLOAD_BASE = `https://github.com/${MAIN_RELEASE_REPO}/releases/download`
 export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {
@@ -195,7 +198,7 @@ async function getReleaseAssetReadiness(
     forceManualRedirect ||
     (process.platform === 'win32' &&
       (isRelativeAsset ||
-        /^https:\/\/github\.com\/stablyai\/orca\/releases\/download\//i.test(assetName)))
+        assetName.toLowerCase().startsWith(`${RELEASES_DOWNLOAD_BASE.toLowerCase()}/`)))
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, assetName.split('/').findLast(Boolean) ?? assetName)
     : assetName
