@@ -65,6 +65,7 @@ def main() -> int:
         'src/shared/updater/release-channel.ts',
         'src/main/updater/lifecycle/updater-setup.ts',
         'src/main/updater/releases/updater-latest-stable-release.ts',
+        'src/main/updater/releases/updater-release-feed-fetch.ts',
         'src/main/updater/releases/updater-release-readiness.ts',
     ]:
         forbid(

@@ -24,7 +24,9 @@ export type OrcaProfilesAuthActions = {
     profiles: OrcaProfileSummary[]
   }) => void
   refreshCurrentOrcaProfileAuth: () => Promise<RefreshCurrentOrcaProfileAuthResult | null>
-  signOutCurrentOrcaProfile: () => Promise<SignOutCurrentOrcaProfileResult | null>
+  signOutCurrentOrcaProfile: (options?: {
+    suppressSuccessToast?: boolean
+  }) => Promise<SignOutCurrentOrcaProfileResult | null>
   selectOrcaProfileOrg: (orgId: string) => Promise<SelectOrcaProfileOrgResult | null>
 }
 
@@ -193,7 +195,7 @@ export const createOrcaProfilesAuthActions: StateCreator<
       }
     },
 
-    signOutCurrentOrcaProfile: async () => {
+    signOutCurrentOrcaProfile: async (options) => {
       nextConnectAttempt += 1
       appliedConnectAttempt = nextConnectAttempt
       try {
@@ -203,7 +205,7 @@ export const createOrcaProfilesAuthActions: StateCreator<
           orcaProfiles: result.profiles,
           orcaProfileAuthStatus: result.auth
         })
-        if (result.auth.state !== 'connected') {
+        if (!options?.suppressSuccessToast && result.auth.state !== 'connected') {
           toast.success(
             translate('auto.store.slices.orca.profiles.a37b5e6d37', 'Signed out of Orca')
           )
