@@ -8,8 +8,8 @@ describe('sidebar Mobile item visibility', () => {
     expect(shouldShowMobileButton({})).toBe(false)
   })
 
-  it('follows a saved choice', () => {
-    expect(shouldShowMobileButton({ showMobileButton: true })).toBe(true)
+  it('stays hidden even when showMobileButton is saved as true', () => {
+    expect(shouldShowMobileButton({ showMobileButton: true })).toBe(false)
     expect(shouldShowMobileButton({ showMobileButton: false })).toBe(false)
   })
 })

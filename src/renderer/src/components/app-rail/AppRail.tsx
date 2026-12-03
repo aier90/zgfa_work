@@ -228,9 +228,9 @@ export function AppRail({
     }
   }
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)
-  // Every page but Workspaces, in rail order, shown or not.
+  // Every page but Workspaces, in rail order, shown or not (Mobile is hidden in ZGFA desktop).
   const customizeRows: AppRailCustomizeRow[] = APP_RAIL_DESTINATION_IDS.filter(
-    (id) => id !== 'plugins' || !isWebClientLocation()
+    (id) => (id !== 'plugins' || !isWebClientLocation()) && id !== 'mobile'
   ).map((id) => ({
     id,
     label: destinationLabel(id),

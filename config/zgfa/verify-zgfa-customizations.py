@@ -114,6 +114,37 @@ def main() -> int:
         ['#12181e'],
         'landing logo must not render with the legacy dark tile background',
     )
+    # 4. Mobile companion UI entry points stay hidden until ZGFA mobile client and relay ship.
+    forbid(
+        'src/renderer/src/components/sidebar/chrome/SidebarNav.tsx',
+        ['settings?.showMobileButton === true'],
+        'Mobile button must stay hidden in sidebar and app rail',
+    )
+    require(
+        'src/renderer/src/components/app-rail/AppRail.tsx',
+        ["id !== 'mobile'"],
+        'Mobile must stay excluded from App Rail customize menu',
+    )
+    forbid(
+        'src/renderer/src/components/settings/navigation/settings-navigation-capability-sections.ts',
+        ["id: 'mobile'", 'getMobileSettingsPaneSearchEntries'],
+        'Mobile section must stay hidden from Settings navigation',
+    )
+    forbid(
+        'src/renderer/src/components/settings/page/settings-page-renderer.tsx',
+        ['renderMobileSettingsSection'],
+        'Mobile section must not be rendered in Settings page',
+    )
+    forbid(
+        'src/renderer/src/components/settings/appearance/AppearanceWindowSidebarSection.tsx',
+        ['Show Orca Mobile button', 'showMobileButton'],
+        'Show Mobile button toggle must stay hidden in Appearance settings',
+    )
+    forbid(
+        'src/main/menu/register-app-menu.ts',
+        ['menu.showMobileButton', 'Show Orca Mobile Button'],
+        'Show Mobile button menu item must stay hidden in app menu',
+    )
     require(
         'config/electron-builder.config.cjs',
         ["owner: 'aier90'", "'zgfa_work'", "productName: '众高AI工作台'"],
