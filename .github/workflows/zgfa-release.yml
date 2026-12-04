@@ -273,7 +273,7 @@ jobs:
   build-macos:
     needs: [prepare, orcad-template]
     if: needs.prepare.outputs.build_macos == 'true'
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 90
     steps:
       - name: Checkout
