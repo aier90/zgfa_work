@@ -38,7 +38,7 @@ BRAND_ZH_IDE_RE = re.compile(r'(?<![A-Za-z0-9_/.:])(?:Orca|ORCA)\s+IDE(?![A-Za-z
 ORCA_SCHEME_RE = re.compile(r'\borca://')
 
 
-def replace_brand_in_text(text: str, is_zh: bool) -> str:
+def replace_brand_in_text(text: str, is_zh: bool, preserve_orca_scheme: bool = False) -> str:
     if 'Orca' not in text and 'ORCA' not in text and 'orca://' not in text:
         return text
     parts = PROTECTED_RE.split(text)
@@ -47,7 +47,7 @@ def replace_brand_in_text(text: str, is_zh: bool) -> str:
         if i % 2 == 1:
             out.append(part)
             continue
-        seg = ORCA_SCHEME_RE.sub('zgfa://', part)
+        seg = part if preserve_orca_scheme else ORCA_SCHEME_RE.sub('zgfa://', part)
         if is_zh:
             seg = BRAND_ZH_IDE_RE.sub('众高AI工作台', seg)
             seg = BRAND_EN_RE.sub('众高AI工作台', seg)
@@ -57,9 +57,15 @@ def replace_brand_in_text(text: str, is_zh: bool) -> str:
     return ''.join(out)
 
 
-def transform_tree(node, is_zh: bool, prefix: str = '', changed: dict | None = None):
+def transform_tree(
+    node,
+    is_zh: bool,
+    prefix: str = '',
+    changed: dict | None = None,
+    preserve_orca_scheme: bool = False,
+):
     if isinstance(node, str):
-        new_val = replace_brand_in_text(node, is_zh)
+        new_val = replace_brand_in_text(node, is_zh, preserve_orca_scheme=preserve_orca_scheme)
         if changed is not None and new_val != node:
             changed[prefix] = new_val
         return new_val
@@ -67,10 +73,25 @@ def transform_tree(node, is_zh: bool, prefix: str = '', changed: dict | None = N
         result = {}
         for k, v in node.items():
             child_key = f'{prefix}.{k}' if prefix else k
-            result[k] = transform_tree(v, is_zh, child_key, changed)
+            result[k] = transform_tree(
+                v,
+                is_zh,
+                child_key,
+                changed,
+                preserve_orca_scheme=preserve_orca_scheme,
+            )
         return result
     if isinstance(node, list):
-        return [transform_tree(item, is_zh, f'{prefix}[{idx}]', changed) for idx, item in enumerate(node)]
+        return [
+            transform_tree(
+                item,
+                is_zh,
+                f'{prefix}[{idx}]',
+                changed,
+                preserve_orca_scheme=preserve_orca_scheme,
+            )
+            for idx, item in enumerate(node)
+        ]
     return node
 
 
@@ -126,6 +147,28 @@ def main() -> None:
     for fname, count in summary:
         print(f'{fname}: {count} keys updated')
     print(f'en-runtime-required.json: synced {len(en_changed)} en keys ({len(req_existing_changed)} existing updated)')
+
+    mobile_locales_dir = os.path.join(repo_root, 'mobile', 'src', 'i18n', 'locales')
+    if os.path.isdir(mobile_locales_dir):
+        for fname in sorted(os.listdir(mobile_locales_dir)):
+            if not fname.endswith('.json'):
+                continue
+            fpath = os.path.join(mobile_locales_dir, fname)
+            is_zh = fname in ('zh.json', 'zh-Hant.json')
+            with open(fpath, 'r', encoding='utf-8') as f:
+                m_data = json.load(f)
+            m_changed = {}
+            m_new = transform_tree(
+                m_data,
+                is_zh=is_zh,
+                changed=m_changed,
+                preserve_orca_scheme=True,
+            )
+            if m_changed:
+                with open(fpath, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump(m_new, f, ensure_ascii=False, indent=2)
+                    f.write('\n')
+            print(f'mobile/{fname}: {len(m_changed)} keys updated')
 
 
 if __name__ == '__main__':

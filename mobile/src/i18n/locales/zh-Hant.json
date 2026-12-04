@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "發起這次登入的裝置已停止回應。",
         "superseded": "此主機上的帳戶變更中斷了登入。請重新開始。",
-        "noPrompt": "伺服器的登入指令在一分鐘內沒有顯示登入連結。請更新伺服器上的 Orca，然後再試一次。",
+        "noPrompt": "伺服器的登入指令在一分鐘內沒有顯示登入連結。請更新伺服器上的 众高AI工作台，然後再試一次。",
         "failed": "登入失敗。請再試一次。"
       },
       "starting": "正在 {{host}} 上啟動登入…",
@@ -72,7 +72,7 @@
       "showDetails": "顯示詳情",
       "loading": "正在載入代理程式工作階段…",
       "showAllAgents": "顯示所有代理程式",
-      "needsNewerOrca": "代理程式工作階段歷史需要較新版本的 Orca。",
+      "needsNewerOrca": "代理程式工作階段歷史需要較新版本的 众高AI工作台。",
       "missingResumeId": "此工作階段缺少恢復識別碼。",
       "noSearchResults": "沒有符合搜尋條件的工作階段。",
       "noSessions": "沒有代理程式工作階段",
@@ -157,7 +157,7 @@
       "stepProgress": "第 {{step}} 步，共 {{total}} 步"
     },
     "notifications": {
-      "description": "即使關閉應用程式，仍可收到代理程式提醒。通知透過 Orca 的推播服務與 Apple 或 Google 傳送。"
+      "description": "即使關閉應用程式，仍可收到代理程式提醒。通知透過 众高AI工作台 的推播服務與 Apple 或 Google 傳送。"
     },
     "pair": {
       "backToHome": "返回首頁",
@@ -175,20 +175,20 @@
     "pairScan": {
       "connecting": "連線中…",
       "invalidPairingCode": "配對碼無效，請從電腦複製後重新貼上",
-      "invalidQrCode": "無效的 Orca QR Code",
+      "invalidQrCode": "無效的 众高AI工作台 QR Code",
       "openSettings": "開啟設定",
       "pairingFailed": "配對失敗：{{error}}",
       "pasteCodeMessage": "複製電腦上 QR Code 下方顯示的配對碼。",
       "pasteCodePlaceholder": "orca://pair?code=... 或貼上配對碼",
       "pasteCodeTitle": "貼上配對碼",
-      "runtimeAccessLink": "此連結是給另一個 Orca App 使用的。請在電腦上的「設定」→「行動版」中掃描 QR Code，或在伺服器上執行 orca pair --mobile。",
+      "runtimeAccessLink": "此連結是給另一個 众高AI工作台 App 使用的。請在電腦上的「設定」→「行動版」中掃描 QR Code，或在伺服器上執行 orca pair --mobile。",
       "couldNotPair": "無法配對",
       "pasteCode": "貼上配對碼",
       "retry": "重試",
       "cameraOff": "相機已關閉",
       "allowCameraOrPaste": "請允許使用相機掃描，或貼上配對碼。",
       "allowCamera": "允許使用相機",
-      "pointAtCode": "對準電腦上 Orca 顯示的 QR Code",
+      "pointAtCode": "對準電腦上 众高AI工作台 顯示的 QR Code",
       "scanCode": "掃描 QR Code",
       "downloadCodeScanned": "這是下載用的 QR Code。請掃描電腦上「設定」→「行動版」中的配對 QR Code。"
     },
@@ -214,7 +214,7 @@
       "weightMedium": "中等",
       "fontPickerTitle": "終端機字型",
       "fontsOnDevice": "此裝置上",
-      "fontsIncluded": "Orca 內建",
+      "fontsIncluded": "众高AI工作台 內建",
       "systemMono": "系統等寬",
       "defaultFont": "預設",
       "resetFont": "重設字型設定",
@@ -236,15 +236,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Orca 現已上架 Google Play",
+      "title": "众高AI工作台 現已上架 Google Play",
       "description": "此 App 仍可繼續使用，但之後的更新將透過 Google Play 提供。切換只需要幾分鐘。",
-      "installTitle": "從 Google Play 安裝 Orca",
+      "installTitle": "從 Google Play 安裝 众高AI工作台",
       "installDescription": "現在就能安裝，無論你在哪裡。",
       "openGooglePlay": "開啟 Google Play",
       "cantUseGooglePlay": "我無法使用 Google Play"
     },
     "download": {
-      "title": "取得新版 Orca App",
+      "title": "取得新版 众高AI工作台 App",
       "description": "此 App 仍可繼續使用，但之後的更新與安全性修正將透過新 App 提供。切換只需要幾分鐘。",
       "installTitle": "下載新 App",
       "installDescription": "如果手機詢問，請允許瀏覽器安裝 App。",
@@ -253,7 +253,7 @@
       "keepThisVersionNote": "你將收不到安全性修正。我們會在一週後再提醒你。"
     },
     "pairTitle": "與電腦配對",
-    "pairDescription": "在電腦上的 Orca 中，前往「設定」→「行動版」，然後掃描 QR Code。",
+    "pairDescription": "在電腦上的 众高AI工作台 中，前往「設定」→「行動版」，然後掃描 QR Code。",
     "deleteTitle": "刪除此 App",
     "deleteDescription": "等新 App 顯示你的代理程式後再刪除。在那之前，請繼續使用此 App。",
     "dataKept": "你的代理程式、聊天和工作區都儲存在電腦上，因此在新 App 中也能全部看到。",
@@ -301,7 +301,7 @@
       "typingFailed": "輸入內容未能送達網頁"
     },
     "stream": {
-      "updateApp": "請更新 Orca App，才能在這裡串流瀏覽器分頁。",
+      "updateApp": "請更新 众高AI工作台 App，才能在這裡串流瀏覽器分頁。",
       "hostCannotStream": "此主機無法在這裡串流瀏覽器分頁。",
       "checking": "正在檢查電腦是否支援瀏覽器串流。",
       "pageUnavailable": "瀏覽器頁面尚未就緒。",
@@ -313,13 +313,13 @@
       "connectionNotSecure": "連線不安全",
       "certificateNameMismatch": "憑證與 {{value0}} 不相符。",
       "certificateDateInvalid": "{{value0}} 的憑證在目前日期和時間無效。",
-      "certificateAuthorityInvalid": "Orca 不信任簽發 {{value0}} 憑證的機構。",
-      "certificateVerificationFailed": "Orca 無法驗證 {{value0}} 的憑證。",
+      "certificateAuthorityInvalid": "众高AI工作台 不信任簽發 {{value0}} 憑證的機構。",
+      "certificateVerificationFailed": "众高AI工作台 無法驗證 {{value0}} 的憑證。",
       "proceedUnsafe": "仍然繼續（不安全）",
       "connecting": "正在連線…",
       "certificateChallengeExpired": "此憑證的核准已過期。請重試此頁面以重新要求核准。",
       "certificateChallengeChanged": "憑證要求已變更。請重試該頁面並檢視新的警告。",
-      "certificateProceedFailed": "Orca 無法核准此憑證要求。請重試該頁面後再試。",
+      "certificateProceedFailed": "众高AI工作台 無法核准此憑證要求。請重試該頁面後再試。",
       "certificateChallengeUnavailable": "此憑證要求已無法使用。請重試該頁面以提出新的要求。"
     },
     "pagePrompt": {
@@ -448,7 +448,7 @@
       "copyFailed": "無法複製圖片",
       "saveFailed": "無法儲存影像",
       "shareFailed": "無法分享影像",
-      "photosAccessDenied": "請在「設定」中允許 Orca 加入照片",
+      "photosAccessDenied": "請在「設定」中允許 众高AI工作台 加入照片",
       "imageTooLarge": "影像過大",
       "previousImage": "上一張圖片",
       "nextImage": "下一張圖片"
@@ -528,30 +528,30 @@
     },
     "orcaStop": {
       "canContinue": "你可以在此對話中繼續。",
-      "crash": "此回覆進行期間，{{machine}} 上的 Orca 意外停止。",
-      "quit": "此回覆進行期間，{{machine}} 上的 Orca 已關閉。",
+      "crash": "此回覆進行期間，{{machine}} 上的 众高AI工作台 意外停止。",
+      "quit": "此回覆進行期間，{{machine}} 上的 众高AI工作台 已關閉。",
       "reboot": "{{machine}} 在此回覆進行期間重新啟動了。",
       "rebootUnnamed": "遠端伺服器在此回覆進行期間重新啟動了。",
-      "remote": "此回覆進行期間，{{machine}} 上的 Orca 已停止。",
+      "remote": "此回覆進行期間，{{machine}} 上的 众高AI工作台 已停止。",
       "unnamedServer": "遠端伺服器",
-      "update": "此回覆進行期間，{{machine}} 上的 Orca 為更新而重新啟動。"
+      "update": "此回覆進行期間，{{machine}} 上的 众高AI工作台 為更新而重新啟動。"
     },
     "interruptedContinue": {
       "failed": "無法繼續此聊天。請重試，或傳送一則訊息。",
       "explanation": "繼續後，代理程式會先檢查其上一步是否已完成。"
     },
     "restartNote": {
-      "continued": "Orca 在重新啟動後已請此代理程式繼續。你自己的提示詞未重新傳送。",
-      "refused": "Orca 在重新啟動後無法繼續此聊天。請傳送訊息以繼續。",
-      "unconfirmed": "Orca 在重新啟動後已請此代理程式繼續，但無法確認它是否照做。傳送其他訊息前，請先查看它的最新回覆。",
-      "notConnected": "Orca 在重新啟動後無法重新連線到此聊天，因此未請代理程式繼續。"
+      "continued": "众高AI工作台 在重新啟動後已請此代理程式繼續。你自己的提示詞未重新傳送。",
+      "refused": "众高AI工作台 在重新啟動後無法繼續此聊天。請傳送訊息以繼續。",
+      "unconfirmed": "众高AI工作台 在重新啟動後已請此代理程式繼續，但無法確認它是否照做。傳送其他訊息前，請先查看它的最新回覆。",
+      "notConnected": "众高AI工作台 在重新啟動後無法重新連線到此聊天，因此未請代理程式繼續。"
     },
     "sendError": {
       "dismiss": "關閉"
     },
     "permission": {
       "needsAccessTo": "需要存取： ",
-      "newerVersionRequired": "此請求需要更新版本的 Orca。",
+      "newerVersionRequired": "此請求需要更新版本的 众高AI工作台。",
       "planFile": "計畫檔案：{{filePath}}",
       "reason": "原因： "
     },
@@ -581,7 +581,7 @@
       "waitingFor": "{{host}} 恢復連線後傳送",
       "waiting": "電腦恢復連線後傳送",
       "behind": "等待中 — 前面的訊息需要處理",
-      "closed": "Orca 關閉前未傳送"
+      "closed": "众高AI工作台 關閉前未傳送"
     },
     "receipt": {
       "cancelled": "已取消",
@@ -810,9 +810,9 @@
       "autoContinueCancel": "不要繼續",
       "statusResetAt": "已於 {{time}} 重設",
       "statusResetsAt": "將於 {{time}} 重設",
-      "statusContinuesShortly": "Orca 即將繼續",
-      "statusContinuesThen": "Orca 屆時會繼續",
-      "statusWontContinue": "Orca 不會自動繼續"
+      "statusContinuesShortly": "众高AI工作台 即將繼續",
+      "statusContinuesThen": "众高AI工作台 屆時會繼續",
+      "statusWontContinue": "众高AI工作台 不會自動繼續"
     },
     "useImageUpload": {
       "attachFailed": "附加失敗",
@@ -905,10 +905,10 @@
       "historyLimit": "此對話過長，無法回溯。未做任何更改。",
       "providerRefused": "代理程式無法返回到此訊息。",
       "proofMismatch": "代理程式的歷史記錄與此聊天不符。請在繼續前檢查對話。",
-      "outcomeUnknown": "Orca 無法確認對話是否已返回到更早的訊息。它會在傳送你的下一則訊息前進行檢查。",
-      "refused": "Orca 無法返回到此訊息。請在繼續前檢查對話。",
+      "outcomeUnknown": "众高AI工作台 無法確認對話是否已返回到更早的訊息。它會在傳送你的下一則訊息前進行檢查。",
+      "refused": "众高AI工作台 無法返回到此訊息。請在繼續前檢查對話。",
       "unavailable": "請等待聊天完成連線。",
-      "outcomeUnknownReturned": "Orca 無法確認對話是否已返回到此訊息。你的訊息已回到輸入框中，Orca 會在傳送你的下一則訊息前檢查對話。",
+      "outcomeUnknownReturned": "众高AI工作台 無法確認對話是否已返回到此訊息。你的訊息已回到輸入框中，众高AI工作台 會在傳送你的下一則訊息前檢查對話。",
       "timeout": "返回到此訊息後聊天未更新。請重新開啟以檢視最新內容。",
       "pending": "請等待對話回溯到更早的訊息。"
     },
@@ -1030,7 +1030,7 @@
           "guideHere": "在這裡指導我",
           "guideBrowser": "在我的瀏覽器中指導我",
           "doItNote": "由 {{bot}} 替你點選完成",
-          "guideHereNote": "你在 Orca 中點選操作",
+          "guideHereNote": "你在 众高AI工作台 中點選操作",
           "guideBrowserNote": "你在瀏覽器中點選操作"
         },
         "notNow": "暫時不要",
@@ -1057,7 +1057,7 @@
         "connect": {
           "titleAccount": "登入以連線 {{email}}",
           "title": "登入以連線",
-          "onComputer": "請在電腦上的 Orca 中登入 Google。",
+          "onComputer": "請在電腦上的 众高AI工作台 中登入 Google。",
           "signIn": "登入 Google"
         },
         "movedDown": "已在下方繼續。",
@@ -1067,7 +1067,7 @@
         },
         "copied": "已複製。請傳送給你的 Google 管理員。",
         "action": {
-          "onComputer": "如需「{{action}}」，請使用電腦上的 Orca。",
+          "onComputer": "如需「{{action}}」，請使用電腦上的 众高AI工作台。",
           "makeNewKey": "新增金鑰",
           "importKey": "匯入金鑰檔案",
           "allow": "授權 {{services}}",
@@ -1117,7 +1117,7 @@
           },
           "branding": {
             "start": "點選<b>開始</b>。",
-            "name": "應用程式名稱填寫 <b>Orca</b>，使用者支援電子郵件選擇你的電子郵件位址。",
+            "name": "應用程式名稱填寫 <b>众高AI工作台</b>，使用者支援電子郵件選擇你的電子郵件位址。",
             "external": "受眾群體：<b>外部</b>。",
             "internal": "受眾群體：<b>內部</b>。",
             "either": "受眾群體：Gmail 帳戶選擇<b>外部</b>，工作帳戶選擇<b>內部</b>。",
@@ -1136,7 +1136,7 @@
           "client": {
             "type": "應用程式類型選擇<b>桌面應用程式</b>，然後點選<b>建立</b>。",
             "agent": "如果看到 <b>Use this client for an AI-powered agent</b>，請勾選。",
-            "download": "點選<b>下載 JSON</b>。Orca 會儲存該金鑰。"
+            "download": "點選<b>下載 JSON</b>。众高AI工作台 會儲存該金鑰。"
           }
         },
         "blocker": {
@@ -1144,7 +1144,7 @@
           "stopped": "設定已停止。",
           "paused": "設定在「{{step}}」這一步暫停了。目前的進度都已儲存。",
           "yourTurn": "輪到你了：{{step}}。",
-          "noKey": "Orca 需要先取得應用程式金鑰。",
+          "noKey": "众高AI工作台 需要先取得應用程式金鑰。",
           "keyGone": "此應用程式的金鑰已失效：它已在 Google Cloud 中被刪除。",
           "keyOtherProject": "已儲存的金鑰屬於專案 {{keyProject}}，而不是 {{project}}。",
           "otherAccount": "你以 {{signedIn}} 身分登入；但此設定針對的是 {{wanted}}。",
@@ -1152,7 +1152,7 @@
           "needsPermission": "快完成了：請授權 {{services}}。Google 會為每項服務顯示一個核取方塊，請全部勾選。",
           "apiOff": "{{services}} 已在 Google Cloud 中停用。",
           "adminBlocked": "你公司的 Google 管理員已阻止 {{services}}。",
-          "checkFailed": "Orca 無法檢查 {{services}}。"
+          "checkFailed": "众高AI工作台 無法檢查 {{services}}。"
         },
         "ownerStep": "第 {{step}} 步，共 3 步",
         "adminRequest": "請在 Google 管理控制台（安全性 › API 控制元件 › 管理第三方應用程式存取權限）中將此 Google 應用程式標記為「可信」：{{clientId}}"
@@ -1164,7 +1164,7 @@
         "stayed": "保留在 {{app}}：{{things}}。{{app}} 中的內容皆未變更。",
         "unchanged": "{{app}} 中的內容皆未變更。",
         "paused": "自動化已暫停，以免重複執行。請在 {{app}} 中關閉舊機器人後再開啟它們。",
-        "soulOnComputer": "請在電腦上的 Orca 中開啟靈魂與記憶。"
+        "soulOnComputer": "請在電腦上的 众高AI工作台 中開啟靈魂與記憶。"
       },
       "importPlan": {
         "comes": "將匯入",
@@ -1192,8 +1192,8 @@
         "checkAgain": "重新檢查",
         "connectTitle": "連線 {{app}}",
         "connecting": "正在等待你在瀏覽器中完成登入",
-        "connectKeyNote": "將開啟 Composio，以輸入你的 {{app}} API 金鑰。該金鑰由 Composio 保管，而非 Orca。",
-        "connectNote": "將在瀏覽器中開啟 Composio 提供的 {{app}} 登入頁面。此登入資訊由 Composio 保管，而非 Orca。",
+        "connectKeyNote": "將開啟 Composio，以輸入你的 {{app}} API 金鑰。該金鑰由 Composio 保管，而非 众高AI工作台。",
+        "connectNote": "將在瀏覽器中開啟 Composio 提供的 {{app}} 登入頁面。此登入資訊由 Composio 保管，而非 众高AI工作台。",
         "signInOnComposio": "請在 Composio 頁面上登入 {{app}}。",
         "openAgain": "再次開啟",
         "cancel": "取消",
@@ -1203,10 +1203,10 @@
         "byHandPaste": "在 Composio 中開啟專案設定，進入 Webhooks，然後貼上該位址。",
         "byHandOpen": "開啟 Composio",
         "byHandDone": "完成",
-        "byHandDoneNote": "隨後 Orca 會啟用 {{trigger}}，並儲存 Composio 的簽名金鑰。",
+        "byHandDoneNote": "隨後 众高AI工作台 會啟用 {{trigger}}，並儲存 Composio 的簽名金鑰。",
         "eventsTitle": "讓 Composio 在 {{trigger}} 觸發時呼叫 {{bot}}",
         "eventsReplaceNote": "你的 Composio 專案已將事件傳送到另一個位址。完成此設定後，事件將改為傳送到這裡，原位址將不再收到事件。",
-        "eventsOneAddressNote": "Orca 會為你登入的帳戶啟用 {{trigger}}。你的 Composio 專案的事件都會傳送到 Orca 的同一個位址，再分別轉給對應的機器人。",
+        "eventsOneAddressNote": "众高AI工作台 會為你登入的帳戶啟用 {{trigger}}。你的 Composio 專案的事件都會傳送到 众高AI工作台 的同一個位址，再分別轉給對應的機器人。",
         "eventsDone": "✓ 已設定",
         "eventsChosenByHand": "在 Composio 中手動設定",
         "eventsReplace": "取代並設定",
@@ -1233,7 +1233,7 @@
         "goneDetail": "請在機器人的「工具」中重新設定。",
         "readyAs": "已以 {{label}} 身分連線。你的應用程式登入資訊由 Composio 保管。",
         "custody": "你的應用程式登入資訊由 Composio 保管。",
-        "browseOnComputer": "在電腦上的 Orca 中，從機器人的「工具」瀏覽更多應用程式。",
+        "browseOnComputer": "在電腦上的 众高AI工作台 中，從機器人的「工具」瀏覽更多應用程式。",
         "browse": "瀏覽更多應用程式"
       },
       "webhookSetup": {
@@ -1347,7 +1347,7 @@
       "pasteHint": "當瀏覽器前往無法載入的頁面時，請複製網址並貼到這裡。",
       "manage": "管理 MCP 伺服器",
       "stillFailing": "重新連線後仍然失敗。",
-      "needsNewerOrca": "請更新 {{host}} 上的 Orca，才能在此管理 MCP 伺服器。"
+      "needsNewerOrca": "請更新 {{host}} 上的 众高AI工作台，才能在此管理 MCP 伺服器。"
     }
   },
   "common": {
@@ -1381,7 +1381,7 @@
     "offline": {
       "waitingFor": "正在等待 {{host}}",
       "waiting": "正在等待主機",
-      "message": "確認主機已喚醒，且 Orca 正在執行。",
+      "message": "確認主機已喚醒，且 众高AI工作台 正在執行。",
       "reconnect": "重新連線"
     },
     "noMatch": {
@@ -1410,7 +1410,7 @@
       "repair": "重新配對"
     },
     "desktopLinkPairing": {
-      "message": "這支手機是使用給另一個 Orca App 的連結配對的，因此其聊天已隱藏。請使用電腦上「設定」→「行動版」中的 QR Code 重新配對，或在伺服器上執行 orca pair --mobile。",
+      "message": "這支手機是使用給另一個 众高AI工作台 App 的連結配對的，因此其聊天已隱藏。請使用電腦上「設定」→「行動版」中的 QR Code 重新配對，或在伺服器上執行 orca pair --mobile。",
       "repair": "重新配對",
       "title": "這支手機上的聊天已隱藏"
     },
@@ -1606,13 +1606,13 @@
     },
     "jiraConnectPrompt": {
       "checkAgain": "再次檢查",
-      "connectHint": "在 Orca 桌面版的「設定 → 整合」中新增 Jira 網站，然後再次檢查。",
+      "connectHint": "在 众高AI工作台 桌面版的「設定 → 整合」中新增 Jira 網站，然後再次檢查。",
       "connectOnDesktop": "在電腦上連線至 Jira",
       "credentialUnreadable": "Jira 憑證已儲存，但無法讀取：{{credentialError}}",
       "connectTitle": "連接你的 Jira 帳號",
       "connectMessage": "直接在「任務」中瀏覽指派給你的 Jira 問題並開始工作。",
       "connect": "連接 Jira",
-      "needsNewerOrca": "Jira 需要較新版本的 Orca。"
+      "needsNewerOrca": "Jira 需要較新版本的 众高AI工作台。"
     },
     "markdownBlocks": {
       "copyCode": "複製程式碼",
@@ -1691,21 +1691,21 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "返回主機清單",
-      "getVersion": "取得 Orca {{version}}",
-      "mobileTooOldAppStore": "此主機需要較新版本的 Orca Mobile。請從 App Store 更新 Orca Mobile，再重新連線至此主機。",
-      "mobileTooOldGooglePlay": "此主機需要較新版本的 Orca Mobile。請從 Google Play 更新 Orca Mobile，再重新連線至此主機。",
-      "mobileTooOldGitHubReleases": "此主機需要較新版本的 Orca Mobile。請從 GitHub Releases 更新 Orca Mobile，再重新連線至此主機。",
+      "getVersion": "取得 众高AI工作台 {{version}}",
+      "mobileTooOldAppStore": "此主機需要較新版本的 众高AI工作台 Mobile。請從 App Store 更新 众高AI工作台 Mobile，再重新連線至此主機。",
+      "mobileTooOldGooglePlay": "此主機需要較新版本的 众高AI工作台 Mobile。請從 Google Play 更新 众高AI工作台 Mobile，再重新連線至此主機。",
+      "mobileTooOldGitHubReleases": "此主機需要較新版本的 众高AI工作台 Mobile。請從 GitHub Releases 更新 众高AI工作台 Mobile，再重新連線至此主機。",
       "openAppStore": "開啟 App Store",
       "openGooglePlay": "開啟 Google Play",
       "openGitHubReleases": "開啟 GitHub Releases",
       "refreshRecoveryNote": "如果仍顯示此訊息，請移除此主機並重新配對。",
       "refreshWorkspaceBody": "此主機的工作區快取版本低於主機要求的版本。請重新連線至此主機，以下載目前版本。",
       "refreshWorkspaceTitle": "重新整理行動版工作區",
-      "updateMobileTitle": "更新 Orca Mobile",
+      "updateMobileTitle": "更新 众高AI工作台 Mobile",
       "updateRecoveryNote": "已經更新了嗎？請返回「主機」並重新整理連線。如果仍顯示此訊息，請移除此主機並重新配對。",
-      "workspaceNeedsUpdateAppStore": "此主機的行動版工作區需要較新版本的 Orca Mobile。請從 App Store 更新 Orca Mobile，再重新連線至此主機。",
-      "workspaceNeedsUpdateGooglePlay": "此主機的行動版工作區需要較新版本的 Orca Mobile。請從 Google Play 更新 Orca Mobile，再重新連線至此主機。",
-      "workspaceNeedsUpdateGitHubReleases": "此主機的行動版工作區需要較新版本的 Orca Mobile。請從 GitHub Releases 更新 Orca Mobile，再重新連線至此主機。"
+      "workspaceNeedsUpdateAppStore": "此主機的行動版工作區需要較新版本的 众高AI工作台 Mobile。請從 App Store 更新 众高AI工作台 Mobile，再重新連線至此主機。",
+      "workspaceNeedsUpdateGooglePlay": "此主機的行動版工作區需要較新版本的 众高AI工作台 Mobile。請從 Google Play 更新 众高AI工作台 Mobile，再重新連線至此主機。",
+      "workspaceNeedsUpdateGitHubReleases": "此主機的行動版工作區需要較新版本的 众高AI工作台 Mobile。請從 GitHub Releases 更新 众高AI工作台 Mobile，再重新連線至此主機。"
     },
     "richMarkdownEditor": {
       "imageUrl": "圖片網址",
@@ -2010,7 +2010,7 @@
       "disconnected": "已中斷連線",
       "hostFallback": "主機",
       "hostOffline": "{{host}} 已離線",
-      "hostOfflineDetail": "確認電腦已喚醒、Orca 正在執行，且你已登入",
+      "hostOfflineDetail": "確認電腦已喚醒、众高AI工作台 正在執行，且你已登入",
       "labelWithHint": "{{label}} — {{hint}}",
       "pairingInvalid": "配對已失效，請重新與電腦配對",
       "relayAccessRefreshDetail": "請在與 {{host}} 相同的網路上連線一次以更新 Relay 存取權。如果 Relay 仍然拒絕，請重新配對",
@@ -2019,7 +2019,7 @@
       "relayAccessRefused": "Relay 拒絕了對 {{host}} 的存取",
       "relayConnectFailed": "無法透過 Relay 連線",
       "relayUnreachable": "無法連上 Relay",
-      "signInDetail": "在電腦上登入 Orca 即可重新連線",
+      "signInDetail": "在電腦上登入 众高AI工作台 即可重新連線",
       "signInRequired": "請在 {{host}} 上登入",
       "tailscaleHint": "檢查 Tailscale"
     },
@@ -2063,7 +2063,7 @@
         "reconnecting": "重新連線中",
         "authFailed": "需要重新配對"
       },
-      "sendReport": "傳送報告給 Orca",
+      "sendReport": "傳送報告給 众高AI工作台",
       "sendHint": "已遮蔽敏感資訊：絕不包含終端機內容或憑證。",
       "connectionLog": "連線記錄",
       "pickComputer": "{{name}} 的連線記錄，選擇電腦",
@@ -2090,25 +2090,25 @@
       "title": "工作區更新"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "確認系統設定允許 Orca 傳送通知，且「專注模式」或「勿擾模式」已關閉。",
+      "allowNotifications": "確認系統設定允許 众高AI工作台 傳送通知，且「專注模式」或「勿擾模式」已關閉。",
       "checkTailnet": "確認電腦未進入睡眠，且在你的 tailnet 中顯示為已連線。",
       "disableVpn": "停用該 VPN，或啟用分割通道／「允許 LAN」。",
       "notificationsIssue": "收不到通知",
       "wifiIssue": "未連上同一個 Wi-Fi",
-      "desktopIssue": "Orca 未在電腦上執行",
+      "desktopIssue": "众高AI工作台 未在電腦上執行",
       "timeoutIssue": "連線逾時",
       "tailscaleIssue": "無法透過 Tailscale 連線",
       "vpnIssue": "已開啟其他 VPN",
       "firewallIssue": "連接埠 {{port}} 遭封鎖",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "100.x.x.x 或 *.ts.net 等主機位址會透過 Tailscale 連線，請保持 Tailscale 開啟。",
-      "macosFirewall": "macOS：「系統設定」→「網路」→「防火牆」，允許 Orca 連線。",
+      "macosFirewall": "macOS：「系統設定」→「網路」→「防火牆」，允許 众高AI工作台 連線。",
       "notificationNetwork": "試著改用行動網路或其他 Wi-Fi 網路。若切換後能收到通知，原本的網路可能導致通知延遲送達。",
-      "openDesktop": "必須在電腦上開啟 Orca，才能接受連線。",
+      "openDesktop": "必須在電腦上開啟 众高AI工作台，才能接受連線。",
       "pairAfterUpdate": "更新後，可能需要透過 QR Code 重新配對。",
       "reconnectWifi": "試著讓兩部裝置重新連上 WiFi。",
       "restartBothApps": "若持續逾時，請重新啟動兩端的應用程式。",
-      "restartDesktop": "試著重新啟動 Orca，行動版連線伺服器會隨之啟動。",
+      "restartDesktop": "試著重新啟動 众高AI工作台，行動版連線伺服器會隨之啟動。",
       "restartTailscale": "iOS/Android 可能導致通道卡住而沒有任何提示。請在 Tailscale 應用程式中關閉 Tailscale，再重新開啟。",
       "restrictedNetwork": "公司或學校的網路可能封鎖 P2P，請試著改用個人熱點。",
       "retryHost": "返回主機清單，點一下主機以重試。",
@@ -2117,7 +2117,7 @@
       "updateTailscale": "請更新 Tailscale 應用程式，近期版本已修正重新連線的錯誤。",
       "vpnRouting": "Tailscale 以外的 VPN 可能將本機網路流量導向遠端伺服器。",
       "wifiSignal": "檢查手機的 WiFi 訊號強度。",
-      "windowsFirewall": "Windows：「Defender 防火牆」→「允許應用程式」，勾選 Orca 的「私人」選項。"
+      "windowsFirewall": "Windows：「Defender 防火牆」→「允許應用程式」，勾選 众高AI工作台 的「私人」選項。"
     },
     "troubleshootView": {
       "commonIssues": "常見問題",
@@ -2192,15 +2192,15 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "電腦或另一支手機正在使用聽寫功能。請更新電腦上的 Orca，以便在多台裝置上同時聽寫。",
+      "alreadyActive": "電腦或另一支手機正在使用聽寫功能。請更新電腦上的 众高AI工作台，以便在多台裝置上同時聽寫。",
       "cloudModelNeedsKey": "需要 OpenAI 金鑰",
       "deleteFailed": "無法刪除模型",
-      "desktopUpdateRequired": "請更新已配對電腦上的 Orca 桌面版，以使用行動版語音設定。",
+      "desktopUpdateRequired": "請更新已配對電腦上的 众高AI工作台 桌面版，以使用行動版語音設定。",
       "downloadFailed": "無法開始下載",
       "loadFailed": "無法載入聽寫模型",
       "modelBusy": "另一台裝置正在使用不同的語音模型聽寫。請等它結束後再試。",
       "repairRequired": "請將這支手機與電腦重新配對，以使用聽寫功能。",
-      "serverUpdateRequired": "請更新此伺服器上的 Orca，以使用語音聽寫。",
+      "serverUpdateRequired": "請更新此伺服器上的 众高AI工作台，以使用語音聽寫。",
       "sessionLimit": "這台電腦上正在聽寫的裝置過多。請等其中一台結束後再試。",
       "sessionLost": "聽寫功能與電腦的連線已中斷。請再試一次。",
       "updateFailed": "無法更新聽寫設定"
@@ -2312,7 +2312,7 @@
       "share": "分享",
       "shareFailed": "無法分享 {{name}}",
       "shareTooLarge": "大於 256 MB 的檔案無法從手機分享",
-      "shareHostOutdated": "請更新執行此工作區的 Orca 以分享檔案",
+      "shareHostOutdated": "請更新執行此工作區的 众高AI工作台 以分享檔案",
       "uploadHere": "上傳到這裡",
       "uploadFiles": "上傳檔案",
       "noFreeCopyName": "沒有可用於 {{name}} 副本的名稱"
@@ -2424,7 +2424,7 @@
       "open": "開啟 PDF",
       "openFailed": "無法開啟此 PDF",
       "opening": "正在開啟 PDF…",
-      "updateRequired": "請更新 Orca Mobile 以開啟 PDF",
+      "updateRequired": "請更新 众高AI工作台 Mobile 以開啟 PDF",
       "needsNewerOrca": "開啟 PDF 需要更新的版本。"
     },
     "unsavedEditsOffer": {
@@ -2441,14 +2441,14 @@
   },
   "home": {
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "關閉 Orca {{version}} 更新提示",
+      "dismissAccessibilityLabel": "關閉 众高AI工作台 {{version}} 更新提示",
       "update": "更新",
-      "title": "Orca {{version}} 已推出",
-      "updateAccessibilityLabel": "Orca {{version}} 已推出，點一下即可更新"
+      "title": "众高AI工作台 {{version}} 已推出",
+      "updateAccessibilityLabel": "众高AI工作台 {{version}} 已推出，點一下即可更新"
     },
     "emptyState": {
       "connectComputer": "連線至你的電腦",
-      "openSettingsMobile": "在電腦上開啟 Orca，然後前往「設定」→「行動版」。"
+      "openSettingsMobile": "在電腦上開啟 众高AI工作台，然後前往「設定」→「行動版」。"
     },
     "automationsTab": {
       "connectDesktop": "請連線 {{desktop}}，才能檢視及執行自動化。",
@@ -2458,7 +2458,7 @@
       "showFor": "選擇要顯示自動化的電腦",
       "toggleFailed": "無法更新 {{name}}",
       "pairComputer": "請先配對電腦，才能檢視及執行自動化。",
-      "needsNewerOrca": "自動化需要較新版本的 Orca。"
+      "needsNewerOrca": "自動化需要較新版本的 众高AI工作台。"
     },
     "listFooter": {
       "openTasksOn": "選擇開啟任務的主機"
@@ -2516,10 +2516,10 @@
     "bots": {
       "noBotsTitle": "還沒有機器人",
       "seeAll": "查看所有機器人",
-      "offOneBody": "若要啟用，請在 {{host}} 上開啟 Orca，前往「設定 › Bots › 啟用機器人」。",
-      "offServerBody": "若要啟用，請在 {{desktop}} 上開啟 Orca，前往「設定 › Bots › 在 {{host}} 上啟用機器人」。",
+      "offOneBody": "若要啟用，請在 {{host}} 上開啟 众高AI工作台，前往「設定 › Bots › 啟用機器人」。",
+      "offServerBody": "若要啟用，請在 {{desktop}} 上開啟 众高AI工作台，前往「設定 › Bots › 在 {{host}} 上啟用機器人」。",
       "offManyTitle": "你的電腦已關閉機器人功能",
-      "offManyBody": "若要啟用，請在每台電腦上開啟 Orca，前往「設定 › Bots › 啟用機器人」。",
+      "offManyBody": "若要啟用，請在每台電腦上開啟 众高AI工作台，前往「設定 › Bots › 啟用機器人」。",
       "waits": {
         "questions_other": "{{count}} 個問題",
         "access_other": "{{count}} 個存取要求",
@@ -2527,7 +2527,7 @@
         "items_other": "{{count}} 個項目"
       },
       "pairComputer": "請先配對電腦，才能在這裡查看其機器人。",
-      "needsNewerOrca": "機器人需要較新版本的 Orca。"
+      "needsNewerOrca": "機器人需要較新版本的 众高AI工作台。"
     },
     "computers": {
       "pairComputer": "配對電腦"
@@ -2554,8 +2554,8 @@
       "connectionPreview": "將連線至 {{endpoint}}",
       "updateStepsServiceManager": "請使用其套件管理員或服務管理員更新。",
       "updateStepsSourceCheckout": "請在其原始碼檢出目錄中更新。",
-      "updateStepsServer": "請更新伺服器上的 Orca，然後重新啟動。",
-      "orcaVersion": "Orca 版本",
+      "updateStepsServer": "請更新伺服器上的 众高AI工作台，然後重新啟動。",
+      "orcaVersion": "众高AI工作台 版本",
       "computerNotFound": "這支手機上沒有此主機。",
       "goBack": "返回",
       "name": "名稱",
@@ -2565,7 +2565,7 @@
       "couldNotSave": "無法儲存主機資料。",
       "save": "儲存",
       "removeComputer": "移除主機",
-      "updateStepsDesktop": "請在電腦上開啟 Orca 並檢查更新。"
+      "updateStepsDesktop": "請在電腦上開啟 众高AI工作台 並檢查更新。"
     },
     "updates": {
       "cliFailedTitle": "{{product}} 更新失敗",
@@ -2586,17 +2586,17 @@
       "title": "更新",
       "updateAll": "全部更新",
       "doneNote": "下次開啟此畫面時，已更新的項目會從清單中移除。",
-      "orca": "Orca",
+      "orca": "众高AI工作台",
       "updatingTo": "正在更新至 {{version}}…",
       "hide": "隱藏",
       "version": "版本",
-      "updateOrca": "更新 Orca",
-      "restarting": "正在重新啟動 {{host}} 上的 Orca…",
+      "updateOrca": "更新 众高AI工作台",
+      "restarting": "正在重新啟動 {{host}} 上的 众高AI工作台…",
       "notBack": "{{host}} 尚未恢復連線",
       "mayStillInstall": "可能仍在安裝中。",
       "checkAgain": "重新檢查",
       "couldntUpdate": "無法更新",
-      "restartOrca": "重新啟動 Orca",
+      "restartOrca": "重新啟動 众高AI工作台",
       "downloading": "正在下載",
       "percent": "{{percent}}%",
       "download": "下載",
@@ -2606,7 +2606,7 @@
       "failedDownload": "下載已中斷。",
       "failedTimeout": "電腦已停止回報更新狀態。",
       "failedOffline": "與電腦的連線已中斷。",
-      "impactUnknown": "無法檢查電腦上正在執行的內容。由 Orca 自行執行的代理程式和終端機將會停止。",
+      "impactUnknown": "無法檢查電腦上正在執行的內容。由 众高AI工作台 自行執行的代理程式和終端機將會停止。",
       "willRestart": "將重新啟動",
       "moreRestart": "還有 {{number}} 個",
       "sshTerminal": "SSH 終端機",
@@ -2616,10 +2616,10 @@
       "updateComputerFirst": "請先更新 {{computer}}"
     },
     "updateNotice": {
-      "toast": "{{host}} 需要較新版本的 Orca",
+      "toast": "{{host}} 需要較新版本的 众高AI工作台",
       "update": "更新",
       "howToUpdate": "如何更新",
-      "title": "更新 {{host}} 上的 Orca"
+      "title": "更新 {{host}} 上的 众高AI工作台"
     }
   },
   "hostScreen": {
@@ -2658,12 +2658,12 @@
       "ignoredNamesCount": "{{names}} 及另外 {{value0}} 個",
       "ignoredUnchecked": "無法完整檢查 Git 忽略的檔案",
       "removeTitle": "移除工作區",
-      "removeFolderMessage": "要從 Orca 移除「{{name}}」嗎？磁碟上的資料夾會保留。"
+      "removeFolderMessage": "要從 众高AI工作台 移除「{{name}}」嗎？磁碟上的資料夾會保留。"
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "要刪除「{{name}}」（{{branch}}）嗎？",
-      "deleteDestroysEnvironment": "這也會銷毀 Orca 為其建立的環境「{{environment}}」，包括其中未提交的變更和正在執行的終端機。",
-      "deleteKeepsEnvironment": "Orca 為其建立的環境「{{environment}}」會繼續執行：其範本沒有銷毀步驟。",
+      "deleteDestroysEnvironment": "這也會銷毀 众高AI工作台 為其建立的環境「{{environment}}」，包括其中未提交的變更和正在執行的終端機。",
+      "deleteKeepsEnvironment": "众高AI工作台 為其建立的環境「{{environment}}」會繼續執行：其範本沒有銷毀步驟。",
       "pin": "固定",
       "removeHost": "移除主機",
       "removeHostMessage": "要移除「{{name}}」嗎？之後可重新配對。",
@@ -2687,7 +2687,7 @@
       "closed": "已關閉",
       "createdByAutomation": "由自動化建立",
       "createdByNamedAutomation": "由自動化「{{name}}」建立",
-      "createdFromCli": "透過 Orca CLI 建立",
+      "createdFromCli": "透過 众高AI工作台 CLI 建立",
       "draft": "草稿",
       "merged": "已合併",
       "openLink": "開啟 {{label}}",
@@ -2772,7 +2772,7 @@
       "hostNotFound": "找不到主機"
     },
     "serverOwnPairing": {
-      "updateDesktop": "請更新 {{desktop}} 上的 Orca，讓 {{server}} 保持可連線。",
+      "updateDesktop": "請更新 {{desktop}} 上的 众高AI工作台，讓 {{server}} 保持可連線。",
       "failed": "無法連線至 {{server}}。請在 {{desktop}} 處於喚醒狀態時重試。",
       "thisServer": "此伺服器",
       "keepReachable": "讓 {{server}} 保持可連線",
@@ -2811,7 +2811,7 @@
       "loading": "載入中"
     },
     "createdSetupReview": {
-      "hostUnsupported": "已核准。請更新工作區主機上的 Orca，才能為既有工作區執行設定指令碼。",
+      "hostUnsupported": "已核准。請更新工作區主機上的 众高AI工作台，才能為既有工作區執行設定指令碼。",
       "changedAgain": "設定指令碼未執行：你審查後，此工作區的 orca.yaml 又有變更。",
       "runFailed": "無法執行設定指令碼。"
     },
@@ -2823,7 +2823,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "桌面通知",
-      "silentName": "Orca 靜音通知"
+      "silentName": "众高AI工作台 靜音通知"
     },
     "notificationDeliverySection": {
       "onlyWhenAgentNeedsInput": "僅在代理程式需要我時",
@@ -2852,7 +2852,7 @@
       "sessionViewTitle": "如何開啟工作階段？",
       "skipNotifications": "暫不啟用通知",
       "sessionViewLine": "你可以隨時在「設定」→「聊天」中變更此設定。",
-      "notificationsLine": "電腦閒置時，若代理程式完成工作或需要你，Orca 的推播服務會通知此手機。",
+      "notificationsLine": "電腦閒置時，若代理程式完成工作或需要你，众高AI工作台 的推播服務會通知此手機。",
       "useChatUi": "使用聊天介面"
     }
   },
@@ -3234,8 +3234,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "此 {{agent}} 對話已在聊天中開啟。請重新整理工作階段歷史記錄以開啟它。",
-      "ownershipUnknown": "Orca 無法確認此 {{agent}} 對話的歸屬。請重新整理工作階段歷史記錄並重試。",
-      "preparationRefused": "Orca 無法準備此 {{agent}} 對話。請開啟新聊天以繼續。",
+      "ownershipUnknown": "众高AI工作台 無法確認此 {{agent}} 對話的歸屬。請重新整理工作階段歷史記錄並重試。",
+      "preparationRefused": "众高AI工作台 無法準備此 {{agent}} 對話。請開啟新聊天以繼續。",
       "prepareFailed": "無法準備此舊版 Codex 工作階段。請再次嘗試恢復。"
     },
     "backgroundTask": {
@@ -3326,7 +3326,7 @@
       "committedDiffUnavailable": "無法取得已提交的差異",
       "commitLoadFailed": "無法載入此提交",
       "commitDiffUnavailable": "無法取得提交的差異",
-      "needsNewerOrca": "審查需要較新版本的 Orca。",
+      "needsNewerOrca": "審查需要較新版本的 众高AI工作台。",
       "diffLoadFailed": "無法載入差異",
       "reviewNotesLoadFailed": "無法載入審查備註"
     },
@@ -3354,7 +3354,7 @@
       "forkOriginalLatestOnly": "{{agent}} 只能從原始聊天的最新回覆建立分支。請開啟該聊天，待最新回覆完成後再從中建立分支。",
       "forkOriginalLatestOnlyNamed": "{{agent}} 只能從「{{detail}}」的最新回覆建立分支。請開啟該聊天，待最新回覆完成後再從中建立分支。",
       "accountSwitchInProgress": "{{agent}} 在此主機上的設定正在變更。請在完成後重試。",
-      "agentCommandNotRunnable": "{{agent}} 在「設定 → 代理程式」中的命令必須是 Orca 能找到的程式路徑或名稱，且不能包含引數或變數。請修改或重設。",
+      "agentCommandNotRunnable": "{{agent}} 在「設定 → 代理程式」中的命令必須是 众高AI工作台 能找到的程式路徑或名稱，且不能包含引數或變數。請修改或重設。",
       "agentCommandFailed": "{{agent}} 在「設定 → 代理程式」中的命令未能啟動 {{agent}}：{{detail}}。請修改或重設。",
       "agentCommandNotSignedIn": "請在執行此聊天的電腦上使用 `{{loginCommand}}` 登入 {{agent}}。",
       "agentNotSignedIn": "請登入 {{agent}}。",
@@ -3417,16 +3417,16 @@
       "emptyMessage": "此訊息為空，因此未傳送。",
       "fullAccessAsRoot": "{{agent}} 以 root 身分執行時不會使用「完整存取權」。請在執行此聊天的電腦上，前往「設定 → 代理程式」為 {{agent}} 選擇其他權限，然後開始新的聊天。",
       "botToolsNeedStatusHooks": "{{agent}} 機器人需要代理程式狀態鉤子：機器人的工具正是透過它們以機器人身分運作。請在「設定 → 代理程式」中為 {{agent}} 開啟，然後開始新的聊天。",
-      "botToolsGatewayOutdated": "{{agent}} 的閘道仍在執行舊版 Orca 外掛，因此此機器人的工具無法以機器人身分運作。請執行 `hermes gateway stop`，然後開始新的聊天。",
+      "botToolsGatewayOutdated": "{{agent}} 的閘道仍在執行舊版 众高AI工作台 外掛，因此此機器人的工具無法以機器人身分運作。請執行 `hermes gateway stop`，然後開始新的聊天。",
       "historyInOtherAccount": "此聊天的歷史記錄位於另一個 Claude 帳戶中。請切換回該帳戶以繼續此聊天。",
       "historyTooLarge": "此對話的歷史記錄過大，無法在此恢復。",
-      "hostFault": "Orca 遇到問題，因此此操作未完成。",
-      "hostFaultTryAgain": "Orca 遇到問題，因此此操作未完成。請重試。",
-      "hostRestarted": "此訊息傳送前 Orca 已重新啟動。",
-      "hostStopped": "{{agent}} 始終未完成啟動，因此 Orca 已將其停止。",
+      "hostFault": "众高AI工作台 遇到問題，因此此操作未完成。",
+      "hostFaultTryAgain": "众高AI工作台 遇到問題，因此此操作未完成。請重試。",
+      "hostRestarted": "此訊息傳送前 众高AI工作台 已重新啟動。",
+      "hostStopped": "{{agent}} 始終未完成啟動，因此 众高AI工作台 已將其停止。",
       "interactiveAgentNotSignedIn": "請在執行此聊天的電腦上啟動 `{{loginCommand}}` 並使用 `{{slashCommand}}` 登入 {{agent}}。",
       "launchFolderMissing": "此聊天執行所在的資料夾已不存在。請恢復該資料夾以繼續此聊天。",
-      "launchPreparationFailed": "Orca 無法在執行此聊天的電腦上準備啟動 {{agent}}。",
+      "launchPreparationFailed": "众高AI工作台 無法在執行此聊天的電腦上準備啟動 {{agent}}。",
       "managedAccountEnvOverride": "此次 Claude 啟動設定了自己的 Anthropic 登入變數。請移除這些變數以使用受管理的 Claude 帳戶。",
       "managedAccountUnsupported": "雖然已在 WSL 中新增 Claude 帳戶，Claude 聊天仍需要 Windows Claude 帳戶。",
       "modelUnavailable": "{{agent}} 無法使用 {{detail}}。請選擇其他模型並重新傳送。",
@@ -3459,7 +3459,7 @@
       "quitTerminalAgent": "請結束該代理程式，以便在此處繼續聊天。",
       "runCommandAgain": "請重新執行 /{{command}}。",
       "runCommandWhenDone": "完成後再執行 /{{command}}。",
-      "runtimeNotInstalled": "執行此聊天的電腦上未安裝 {{agent}}。請在新版 Orca 中從聊天裡安裝。",
+      "runtimeNotInstalled": "執行此聊天的電腦上未安裝 {{agent}}。請在新版 众高AI工作台 中從聊天裡安裝。",
       "sendAgainToTryOnceMore": "請重新傳送你的訊息，再試一次。",
       "sendToTryAgain": "請傳送你的訊息以重試。",
       "sessionNotRestored": "{{agent}} 無法重新開啟之前的工作階段，因此此聊天將在新工作階段中繼續。{{agent}} 不記得之前的訊息。",
@@ -3484,7 +3484,7 @@
       "usageLimitWindowWeeklyModel": "模型每週",
       "waitForBackgroundTasks": "請等待背景任務完成。",
       "waitForStart": "請等待代理程式完成啟動。",
-      "writeFailed": "Orca 無法將此訊息交給代理程式，因此訊息未傳送。",
+      "writeFailed": "众高AI工作台 無法將此訊息交給代理程式，因此訊息未傳送。",
       "pluginInputRequired": "{{agent}} 已停止，因為「{{plugin}}」外掛正在終端機窗格中等待輸入。請在聊天工作階段中停用此外掛，或在 {{agent}} 終端機中執行任務。"
     },
     "fileReader": {
@@ -3763,7 +3763,7 @@
     },
     "useCloseActions": {
       "closeFailed": "無法關閉分頁。請再試一次。",
-      "closeFailedDesktopNotReady": "無法關閉分頁。電腦上的 Orca 仍在載入中，請稍後再試。",
+      "closeFailedDesktopNotReady": "無法關閉分頁。電腦上的 众高AI工作台 仍在載入中，請稍後再試。",
       "chatNameEmpty": "聊天名稱不可空白"
     },
     "useContentCreateActions": {
@@ -3789,7 +3789,7 @@
     },
     "useDiffReviewController": {
       "loadFailed": "無法載入審查",
-      "commitMissing": "請更新 Orca 應用程式，以便在此開啟提交中的檔案。",
+      "commitMissing": "請更新 众高AI工作台 應用程式，以便在此開啟提交中的檔案。",
       "missingWorktree": "找不到工作樹"
     },
     "useDiffReviewDiffLoading": {
@@ -3867,7 +3867,7 @@
       "liveInputInterrupted": "即時輸入已中斷，輸入框已清空。繼續前請檢查終端機。"
     },
     "useStartup": {
-      "wakeAgents": "請在主機上開啟 Orca，以喚醒休眠中的代理程式。"
+      "wakeAgents": "請在主機上開啟 众高AI工作台，以喚醒休眠中的代理程式。"
     },
     "useTerminalCreateActions": {
       "createFailed": "建立終端機失敗",
@@ -3902,10 +3902,10 @@
       "attachmentExpired": "此附件已過期。",
       "backgroundTasksRunning": "背景任務仍在執行。",
       "cancelNotSaved": "無法取消此問題或核准要求。",
-      "cannotRunHere": "Orca 無法在此處以聊天方式執行此代理程式。",
-      "capacity": "執行此聊天的電腦上的 Orca 已達到請求上限。請在那臺電腦上更新 Orca，然後重試。",
-      "chatNotFound": "Orca 找不到此聊天。",
-      "chatSavedByNewerOrca": "此聊天由更新版本的 Orca 儲存。",
+      "cannotRunHere": "众高AI工作台 無法在此處以聊天方式執行此代理程式。",
+      "capacity": "執行此聊天的電腦上的 众高AI工作台 已達到請求上限。請在那臺電腦上更新 众高AI工作台，然後重試。",
+      "chatNotFound": "众高AI工作台 找不到此聊天。",
+      "chatSavedByNewerOrca": "此聊天由更新版本的 众高AI工作台 儲存。",
       "clearAfterAnswer": "請先回答代理程式的問題或回應核准要求，然後再執行 /clear。",
       "clearAfterRetry": "請先重試你之前的訊息，然後再執行 /clear。",
       "clearAfterSending": "你之前的訊息仍在傳送中。傳送完成後再執行 /clear。",
@@ -3917,13 +3917,13 @@
       "continuationSuperseded": "此聊天已有後續進展。請先查看最新訊息再繼續。",
       "conversationCleared": "此對話已被清除。",
       "goalsUnsupported": "此代理程式不支援目標。",
-      "historyUnavailable": "Orca 目前無法開啟此聊天的歷史記錄。",
+      "historyUnavailable": "众高AI工作台 目前無法開啟此聊天的歷史記錄。",
       "diskFull": "執行此聊天的電腦磁碟已滿。",
       "freeDiskSpace": "請釋放該磁碟空間後重試。",
       "savedInOtherFolder": "此對話儲存在另一個資料夾中。",
-      "historyUnreadable": "Orca 無法讀取此聊天的已儲存歷史記錄。",
+      "historyUnreadable": "众高AI工作台 無法讀取此聊天的已儲存歷史記錄。",
       "historyUnusable": "無法載入此聊天。",
-      "hostReconciling": "Orca 重啟後仍在檢查此聊天。",
+      "hostReconciling": "众高AI工作台 重啟後仍在檢查此聊天。",
       "messageNotSaved": "無法儲存你的訊息。",
       "messageTooLarge": "已超過每則訊息 256 KB 的上限。",
       "messagesUnsettled": "你之前傳送的一則訊息尚未確認。",
@@ -3940,7 +3940,7 @@
       "notDoneStopTasks": "背景任務未停止。",
       "openCurrentConversation": "請開啟目前對話以繼續。",
       "optionRejected": "代理程式未接受此設定。",
-      "outcomeUnknown": "Orca 無法確認發生了什麼。請檢視聊天。",
+      "outcomeUnknown": "众高AI工作台 無法確認發生了什麼。請檢視聊天。",
       "ownerUnproven": "此聊天之前的代理程式可能仍在執行。",
       "pendingWork": "請等候待處理的工作和訊息處理完畢，再使用此命令。",
       "promptPending": "代理程式正在等待你回答問題或回應核准要求。",
@@ -3949,15 +3949,15 @@
       "quitTerminalAgent": "請結束該代理程式，以便在此處繼續聊天。",
       "reattachFile": "請將其移除後重新附加。",
       "reattachFiles": "請將它們移除後重新附加。",
-      "recordFailed": "Orca 無法將此內容儲存到聊天歷史記錄中。",
-      "recordUnreadable": "Orca 無法讀取此聊天的已儲存狀態。",
-      "mailOwnerUnconfirmed": "Orca 無法確認此訊息是否仍應送往此聊天。",
+      "recordFailed": "众高AI工作台 無法將此內容儲存到聊天歷史記錄中。",
+      "recordUnreadable": "众高AI工作台 無法讀取此聊天的已儲存狀態。",
+      "mailOwnerUnconfirmed": "众高AI工作台 無法確認此訊息是否仍應送往此聊天。",
       "reopenChat": "請重新開啟聊天以再次檢查。",
       "restartFailed": "代理程式無法重新啟動。",
       "runClearWhenDone": "完成後再執行 /clear。",
       "runCompactWhenDone": "完成後再執行 /compact。",
-      "savedByNewerOrca": "這些聊天由更新版本的 Orca 儲存。",
-      "sendOutcomeLost": "Orca 無法確認你的訊息已送達代理程式。請檢視聊天，如有需要請重新傳送。",
+      "savedByNewerOrca": "這些聊天由更新版本的 众高AI工作台 儲存。",
+      "sendOutcomeLost": "众高AI工作台 無法確認你的訊息已送達代理程式。請檢視聊天，如有需要請重新傳送。",
       "settleEarlierMessage": "請等待之前的訊息送達，或重試該訊息。",
       "shortenMessage": "請縮短或分割內容後再重新傳送。",
       "shrinkQueue": "請刪除一則排隊的訊息，或等待其送達，然後重試。",
@@ -3966,10 +3966,10 @@
       "tryAgain": "請重試。",
       "tryAgainComposerSend": "請重新傳送。",
       "turnActive": "代理程式仍在回覆。",
-      "unreachable": "Orca 無法連線到代理程式。",
-      "unsupported": "執行此聊天的電腦需要更新版本的 Orca。請在該電腦上更新 Orca 後重試。",
-      "updateOrcaToKeepUsing": "請更新 Orca 以繼續使用這些聊天。",
-      "updateOrcaToOpenChat": "請更新 Orca 以開啟它。",
+      "unreachable": "众高AI工作台 無法連線到代理程式。",
+      "unsupported": "執行此聊天的電腦需要更新版本的 众高AI工作台。請在該電腦上更新 众高AI工作台 後重試。",
+      "updateOrcaToKeepUsing": "請更新 众高AI工作台 以繼續使用這些聊天。",
+      "updateOrcaToOpenChat": "請更新 众高AI工作台 以開啟它。",
       "waitForBackgroundTasks": "請等待背景任務完成。",
       "waitForCommand": "請等待 /compact 或 /clear 完成。",
       "waitForStart": "請等待代理程式完成啟動。",
@@ -4025,15 +4025,15 @@
     "structuredOpen": {
       "goneGeneric": "代理程式的聊天已不在此主機上，因此無法在此重新開啟。",
       "unknownGeneric": "在此主機上找不到代理程式的聊天。請重新連線至其所在的電腦，然後再試一次。",
-      "unsupportedGeneric": "必須更新 Orca，才能重新開啟代理程式的聊天。",
+      "unsupportedGeneric": "必須更新 众高AI工作台，才能重新開啟代理程式的聊天。",
       "unreachableGeneric": "代理程式的聊天尚無法使用。請稍後重試。",
       "gone": "{{agent}} 的聊天已不在此主機上，因此無法在此重新開啟。",
       "unknown": "在此主機上找不到 {{agent}} 的聊天。請重新連線至其所在的電腦，然後再試一次。",
-      "unsupported": "必須更新 Orca，才能重新開啟 {{agent}} 的聊天。",
+      "unsupported": "必須更新 众高AI工作台，才能重新開啟 {{agent}} 的聊天。",
       "unreachable": "{{agent}} 的聊天尚無法使用。請稍後重試。",
       "paneUnavailable": "代理程式的窗格不再可用。",
       "worktreeDeleted": "工作樹已刪除。",
-      "projectRemoved": "專案已從 Orca 移除。",
+      "projectRemoved": "專案已從 众高AI工作台 移除。",
       "folderWorkspaceRemoved": "資料夾工作區已移除。"
     },
     "nativeChatView": {
@@ -4057,7 +4057,7 @@
       "outsideWorkspace": "此檔案位於工作區之外。請在電腦上開啟以檢視。"
     },
     "linkActionSheet": {
-      "openInOrca": "在 Orca 瀏覽器中開啟",
+      "openInOrca": "在 众高AI工作台 瀏覽器中開啟",
       "openInBrowser": "在系統瀏覽器中開啟",
       "copyLink": "複製連結"
     },
@@ -4135,21 +4135,21 @@
       "failed": "無法在聊天中繼續。{{detail}}",
       "failedAfterClose": "無法在聊天中繼續。{{detail}} 對話在代理程式歷史紀錄中。",
       "otherJob": "此終端機中正在執行 {{process}}。請先結束它，然後在聊天中繼續。",
-      "terminalChanged": "Orca 檢查時此終端機已變更。請再試一次。",
+      "terminalChanged": "众高AI工作台 檢查時此終端機已變更。請再試一次。",
       "tryAgain": "請再試一次。",
       "unavailable": "此電腦上無法使用 {{agent}} 聊天。",
-      "uncheckable": "Orca 無法檢查此終端機中正在執行的內容。請再試一次。",
-      "unconfirmed": "Orca 無法確認聊天已開啟。再試一次前請檢查你的分頁。"
+      "uncheckable": "众高AI工作台 無法檢查此終端機中正在執行的內容。請再試一次。",
+      "unconfirmed": "众高AI工作台 無法確認聊天已開啟。再試一次前請檢查你的分頁。"
     }
   },
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "無法開啟連結，請再試一次。",
-      "socialProfile": "Orca 的 X 帳號",
-      "sourceCode": "Orca 原始碼",
+      "socialProfile": "众高AI工作台 的 X 帳號",
+      "sourceCode": "众高AI工作台 原始碼",
       "tagline": "助開發者發揮 100 倍效率的開源代理程式 IDE",
       "title": "關於",
-      "website": "Orca 網站"
+      "website": "众高AI工作台 網站"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "無法檢查",
@@ -4165,7 +4165,7 @@
       "lastCheckedMinutes_other": "上次檢查：{{count}} 分鐘前",
       "neverChecked": "從未",
       "upToDate": "已是最新",
-      "updateToVersion": "更新至 Orca {{version}}"
+      "updateToVersion": "更新至 众高AI工作台 {{version}}"
     },
     "appearance": {
       "language": {
@@ -4190,7 +4190,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "每次詢問",
-      "desktopBrowser": "電腦上的 Orca 瀏覽器",
+      "desktopBrowser": "電腦上的 众高AI工作台 瀏覽器",
       "loadFailed": "無法載入瀏覽器偏好設定，請再試一次。",
       "openLinks": "開啟連結",
       "askHint": "選擇瀏覽器或複製連結",
@@ -4244,19 +4244,19 @@
     "nativeNotificationDeliverySettings": {
       "loadFailed": "無法載入通知傳送設定。請重新開啟此畫面再試一次。",
       "saveFailed": "無法儲存通知傳送設定，請再試一次。",
-      "updateDesktopHint": "請配對已更新 Orca 的主機，即可在此手機上接收通知。",
+      "updateDesktopHint": "請配對已更新 众高AI工作台 的主機，即可在此手機上接收通知。",
       "needsNewerOrca": "在此手機上接收通知需要更新的版本。"
     },
     "notificationDisplayTest": {
-      "accepted": "Orca 的推播服務已接受請求。請查看是否收到通知。",
+      "accepted": "众高AI工作台 的推播服務已接受請求。請查看是否收到通知。",
       "connectDesktop": "請先連線至電腦，再試一次。",
       "description": "測試推播送達；推播無法使用時，測試本機通知。",
       "desktopUnreachable": "無法連線至電腦，請再試一次。",
       "loadFailed": "無法載入已配對的電腦。",
       "pairDesktop": "請先配對電腦，再試一次。",
-      "pushServiceFailed": "無法透過 Orca 的推播服務傳送，請再試一次。",
-      "hostClockSkew": "{{host}} 的時鐘偏差了 {{seconds}} 秒，因此 Orca 的推播服務拒絕了它。請將時鐘設定為正確時間後再試一次。",
-      "hostClockSkewDuration": "{{host}} 的時鐘偏差了 {{duration}}，因此 Orca 的推播服務拒絕了它。請將時鐘設定為正確時間後再試一次。",
+      "pushServiceFailed": "無法透過 众高AI工作台 的推播服務傳送，請再試一次。",
+      "hostClockSkew": "{{host}} 的時鐘偏差了 {{seconds}} 秒，因此 众高AI工作台 的推播服務拒絕了它。請將時鐘設定為正確時間後再試一次。",
+      "hostClockSkewDuration": "{{host}} 的時鐘偏差了 {{duration}}，因此 众高AI工作台 的推播服務拒絕了它。請將時鐘設定為正確時間後再試一次。",
       "rateLimited": "通知過多，請稍後再試。",
       "sendButton": "傳送測試通知",
       "sendFailed": "無法傳送測試推播。",
@@ -4266,11 +4266,11 @@
       "localTitle": "測試通知",
       "localBody": "來自此手機的本機通知測試。",
       "localScheduled": "{{reason}} 已安排本機測試。請檢查通知。此測試僅驗證顯示，不驗證代理程式提醒是否送達。",
-      "disabled": "Orca 中的通知已關閉。請啟用通知後再試。",
+      "disabled": "众高AI工作台 中的通知已關閉。請啟用通知後再試。",
       "osDisabled": "系統設定中的通知已關閉。請允許通知後再試。",
       "noToken": "此手機上沒有可用的推播權杖。",
       "registrationPending": "此電腦的推播註冊尚未就緒。請稍後再試。",
-      "liveFallbackScheduled": "{{reason}} 已安排本機測試。請檢查通知。Orca 執行且保持連線時，可接收即時提醒。",
+      "liveFallbackScheduled": "{{reason}} 已安排本機測試。請檢查通知。众高AI工作台 執行且保持連線時，可接收即時提醒。",
       "needsNewerOrca": "推播通知需要更新的版本。"
     },
     "notificationSettingsScreen": {
@@ -4352,12 +4352,12 @@
         "empty": "還沒有更改。"
       },
       "githubStatus": {
-        "notInstalled": "未安裝 Orca",
+        "notInstalled": "未安裝 众高AI工作台",
         "unlinked": "未連結"
       },
       "linearStatus": {
         "unlinked": "未連結",
-        "notInstalled": "未安裝 Orca"
+        "notInstalled": "未安裝 众高AI工作台"
       }
     },
     "sharedLinks": {
@@ -4609,7 +4609,7 @@
     },
     "loaders": {
       "loadFailed": "無法載入原始碼控制",
-      "needsNewerOrca": "原始碼控制需要較新版本的 Orca。"
+      "needsNewerOrca": "原始碼控制需要較新版本的 众高AI工作台。"
     },
     "modals": {
       "discardButton": "放棄",
@@ -4636,14 +4636,14 @@
       "createFailed": "無法在 {{repo}} 中建立工作樹。",
       "loadReposRetry": "載入存放庫",
       "setupChoiceTitle": "要略過設定並重試嗎？",
-      "setupChoiceMessage": "Orca 無法確認上次在 {{repo}} 中的建立作業。重試時需要選擇設定方式；工作樹將在不執行存放庫設定的情況下建立。",
+      "setupChoiceMessage": "众高AI工作台 無法確認上次在 {{repo}} 中的建立作業。重試時需要選擇設定方式；工作樹將在不執行存放庫設定的情況下建立。",
       "setupChoiceSkip": "略過設定並重試",
       "checking": "{{repo}} 的工作樹可能已建立。正在檢查資料夾…"
     },
     "prCreate": {
       "authRequired": "請在建立 {{reviewLabel}} 之前完成身分驗證。",
       "baseNotOnRemote": "建立 {{reviewLabel}} 前，請先推送基準分支。",
-      "createdNotRefreshed": "{{titleLabel}} 已建立，但 Orca 尚無法重新整理其資訊。",
+      "createdNotRefreshed": "{{titleLabel}} 已建立，但 众高AI工作台 尚無法重新整理其資訊。",
       "defaultBranch": "請在建立 {{reviewLabel}} 之前切換到功能分支。",
       "detachedHead": "請在建立 {{reviewLabel}} 之前檢出分支。",
       "dirty": "請在建立 {{reviewLabel}} 之前提交變更。",
@@ -4651,7 +4651,7 @@
       "existingNumber": "{{titleLabel}} #{{number}} 已開啟。",
       "existingReview": "此分支已有 {{reviewLabel}}。",
       "forkHeadUnsupported": "不支援從此分叉存放庫建立 {{reviewLabel}}。",
-      "lookupUnconfirmed": "Orca 無法確認此分支是否已有 {{reviewLabel}}。請稍後再試。",
+      "lookupUnconfirmed": "众高AI工作台 無法確認此分支是否已有 {{reviewLabel}}。請稍後再試。",
       "needsSync": "請在建立 {{reviewLabel}} 之前同步此分支。",
       "noUpstream": "請在建立 {{reviewLabel}} 之前發布提交。",
       "notReady": "此分支尚未準備好建立 {{reviewLabel}}。",
@@ -4804,7 +4804,7 @@
       "kimiSessionNotFound": "Kimi 找不到要求的工作階段。請使用現有的工作階段或啟動新的工作階段。",
       "kimiSessionOccupied": "Kimi 無法使用此工作階段，因為它正在另一個用戶端中使用。請在該用戶端停止工作階段或結束該用戶端，然後再試一次。",
       "kimiSessionOtherDirectory": "此 Kimi 工作階段屬於另一個目錄。請在該目錄中繼續工作階段，或使用為此工作區建立的工作階段。",
-      "kimiUnreadableOutput": "Kimi 傳回 Orca 無法讀取的輸出。請再試一次。",
+      "kimiUnreadableOutput": "Kimi 傳回 众高AI工作台 無法讀取的輸出。請再試一次。",
       "noBranchChanges": "沒有可供產生摘要的分支變更。",
       "noModelForAgent": "{{label}} 沒有可用的模型。",
       "noStagedChanges": "沒有可供產生摘要的已暫存變更。",
@@ -4825,7 +4825,7 @@
       "sourceControlCustomCommandEmpty": "自訂命令為空白。請在「設定 -> Git -> 原始碼控制 AI」中新增。",
       "stagedChangesReadFailed": "無法讀取已暫存的變更。",
       "timedOut": "產生作業在 {{seconds}} 秒後逾時。",
-      "windowsBatchUnsafeArguments": "{{label}} 透過 Windows 批次指令碼執行，該指令碼無法將多行提示詞作為引數接收。請在「設定」中指定代理程式的執行檔，或使用不含 {prompt} 的自訂命令，讓 Orca 透過 stdin 傳送提示詞。"
+      "windowsBatchUnsafeArguments": "{{label}} 透過 Windows 批次指令碼執行，該指令碼無法將多行提示詞作為引數接收。請在「設定」中指定代理程式的執行檔，或使用不含 {prompt} 的自訂命令，讓 众高AI工作台 透過 stdin 傳送提示詞。"
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "無法啟動代理程式"
@@ -4843,7 +4843,7 @@
     },
     "conflictActions": {
       "resolveFile": "{{action}}：{{path}}",
-      "needsNewerHost": "請更新執行此工作區的電腦上的 Orca，才能從手機解決合併衝突。",
+      "needsNewerHost": "請更新執行此工作區的電腦上的 众高AI工作台，才能從手機解決合併衝突。",
       "markResolved": "標記為已解決",
       "keepFile": "保留檔案",
       "keepDeletion": "保留刪除",
@@ -5066,7 +5066,7 @@
       "searchProjects": "搜尋專案",
       "subtitle": "選擇要在「任務」頁面使用的專案檢視。",
       "title": "GitHub 專案",
-      "unsupportedLayout": "Orca 尚不支援此 GitHub 專案版面配置。",
+      "unsupportedLayout": "众高AI工作台 尚不支援此 GitHub 專案版面配置。",
       "view": "專案檢視"
     },
     "githubViewControls": {
@@ -5151,7 +5151,7 @@
     },
     "listSurface": {
       "connectLinearButton": "連線 Linear",
-      "needsNewerOrca": "「任務」需要較新版本的 Orca。",
+      "needsNewerOrca": "「任務」需要較新版本的 众高AI工作台。",
       "connectLinearMessage": "直接從「任務」瀏覽並開始處理指派給你的 Linear 議題。",
       "connectLinearTitle": "連線你的 Linear 帳戶",
       "jiraStatusFailed": "無法讀取 Jira 狀態"
@@ -5251,7 +5251,7 @@
       "show": "顯示"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} 尚未新增至 Orca。請先從桌面版應用程式新增此存放庫，再重新整理行動版的「任務」頁面。",
+      "addRepositoryFromDesktop": "{{repository}} 尚未新增至 众高AI工作台。請先從桌面版應用程式新增此存放庫，再重新整理行動版的「任務」頁面。",
       "clearType": "清除類型",
       "closeItem": "關閉項目",
       "copyGitHubLink": "複製 GitHub 連結",
@@ -5262,7 +5262,7 @@
       "issueType": "議題類型",
       "loadingIssueTypes": "正在載入議題類型…",
       "mergePullRequest": "合併 PR",
-      "mergeRepositoryRequirement": "必須先將此存放庫新增至 Orca，才能合併。",
+      "mergeRepositoryRequirement": "必須先將此存放庫新增至 众高AI工作台，才能合併。",
       "noIssueTypes": "此存放庫尚未設定議題類型。",
       "noType": "無類型",
       "openInGitHub": "在 GitHub 中開啟",
@@ -5270,11 +5270,11 @@
       "projectSubtitle": "GitHub 專案 · {{repository}}{{itemNumber}}",
       "pullRequest": "PR",
       "reopenItem": "重新開啟項目",
-      "repositoryNotInOrca": "存放庫不在 Orca 中",
+      "repositoryNotInOrca": "存放庫不在 众高AI工作台 中",
       "status": "狀態",
       "type": "類型",
       "workspaceCreationRequirement": "僅能從 GitHub 議題和 PR 建立工作區。",
-      "notInOrca": "不在 Orca 中",
+      "notInOrca": "不在 众高AI工作台 中",
       "cloneTo": "複製到 {{host}}",
       "chooseItsFolder": "選擇其資料夾…"
     },
@@ -5468,7 +5468,7 @@
       "storageHint": "你的權杖儲存在此主機上，並在其系統支援時加密。",
       "createToken": "建立 API 權杖",
       "failed": "連線失敗",
-      "serverNeedsUpdate": "此伺服器需要先更新 Orca。請改為在 Orca 桌面版中連接 Jira。"
+      "serverNeedsUpdate": "此伺服器需要先更新 众高AI工作台。請改為在 众高AI工作台 桌面版中連接 Jira。"
     },
     "github": {
       "needsNewerOrca": "編輯 GitHub 項目需要更新的版本。",
@@ -5533,13 +5533,13 @@
       "downloadingLatestApp": "正在下載最新版應用程式",
       "hostProfileUnreadable": "裝置無法讀取此主機的資料。請重試。",
       "isolationUnavailable": "此裝置的 WebView 版本過舊，無法安全開啟工作區。",
-      "isolationUnavailableAndroid": "Orca 需要 Android System WebView 或 Chrome 99 以上版本。請從 Play 商店更新，或在「開發人員選項」>「WebView 實作」中選擇較新的版本。",
+      "isolationUnavailableAndroid": "众高AI工作台 需要 Android System WebView 或 Chrome 99 以上版本。請從 Play 商店更新，或在「開發人員選項」>「WebView 實作」中選擇較新的版本。",
       "webViewInUse": "此裝置使用的是 {{name}} {{version}}。",
       "openingWorkspace": "正在開啟工作區",
       "renderProcessGone": "工作區已停止回應。",
       "statusUnreadable": "無法讀取此主機的狀態。請返回後重新開啟。",
       "tryAgain": "重試",
-      "sameBuildFailed": "你的電腦仍在提供相同的應用程式建置版本。請在電腦上更新 Orca 或查看診斷資訊。",
+      "sameBuildFailed": "你的電腦仍在提供相同的應用程式建置版本。請在電腦上更新 众高AI工作台 或查看診斷資訊。",
       "generationUnreadableDetail": "無法讀取已快取的應用程式檔案。",
       "pageFaultDetail": "開啟應用程式時發生錯誤。",
       "documentLoadTimeoutDetail": "應用程式載入時間過長。",
@@ -5548,16 +5548,16 @@
       "diagnostics": "診斷"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "更新 Orca",
-      "updateMessage": "此畫面需要在手機或 {{host}} 上使用較新版本的 Orca。",
-      "updateMessageNoHost": "此畫面需要較新版本的 Orca。",
+      "updateTitle": "更新 众高AI工作台",
+      "updateMessage": "此畫面需要在手機或 {{host}} 上使用較新版本的 众高AI工作台。",
+      "updateMessageNoHost": "此畫面需要較新版本的 众高AI工作台。",
       "serverTitle": "無法連線至此伺服器",
       "serverMessage": "你的手機無法透過 {{host}} 連線至此工作區的伺服器。"
     },
     "iosTooOld": {
-      "update": "Orca 需要 iOS {{version}} 以上版本。請在「設定」>「一般」>「軟體更新」中更新。",
-      "cannotUpdate": "Orca 需要 iOS {{version}} 以上版本，但此裝置無法安裝。",
-      "noUpdateOffered": "如果沒有顯示可用的更新，Orca 將無法在此裝置上執行。"
+      "update": "众高AI工作台 需要 iOS {{version}} 以上版本。請在「設定」>「一般」>「軟體更新」中更新。",
+      "cannotUpdate": "众高AI工作台 需要 iOS {{version}} 以上版本，但此裝置無法安裝。",
+      "noUpdateOffered": "如果沒有顯示可用的更新，众高AI工作台 將無法在此裝置上執行。"
     }
   },
   "workspace": {
@@ -5596,12 +5596,12 @@
       "working": "執行中"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "確認電腦已喚醒，且 Orca 正在執行",
+      "checkHost": "確認電腦已喚醒，且 众高AI工作台 正在執行",
       "empty": "沒有工作區",
       "tapPlusToStart": "點按 + 新增一個",
       "loadFailed": "無法從此主機載入工作區",
       "pairingRefused": "配對遭拒絕",
-      "pairAgain": "請從電腦上的 Orca 重新配對。",
+      "pairAgain": "請從電腦上的 众高AI工作台 重新配對。",
       "clearFilters": "清除篩選",
       "noFilterMatches": "沒有符合篩選條件的工作區",
       "reopen": "重新開啟以更新",
@@ -5719,7 +5719,7 @@
       "invalidDestination": "此管理端不再提供該主機。請選擇主機後再試。",
       "agentDiscoveryUnavailable": "此專案主機無法探索代理程式。已儲存的代理程式選擇會保留。",
       "agentVerificationUnavailable": "此主機無法驗證此專案的代理程式。請更新主機後再試。",
-      "hostUnavailable": "此主機無法使用自動化。請更新該主機上的 Orca 後重新連線。",
+      "hostUnavailable": "此主機無法使用自動化。請更新該主機上的 众高AI工作台 後重新連線。",
       "hostUnreachable": "無法連線至此主機。請重新連線並重新整理以檢查其目前狀態。",
       "actionFailed": "無法在主機上完成此操作。請重新整理後再試。",
       "dispatched": "已派送",
@@ -5794,19 +5794,19 @@
       "workspaceHostAmbiguous": "其工作區跨越多個主機，因此沒有唯一的擁有者。"
     },
     "runFailures": {
-      "noDispatchHost": "沒有可用來啟動自動化的 Orca 視窗。",
-      "unevaluableSchedule": "Orca 無法評估此自動化，已略過此次執行。",
+      "noDispatchHost": "沒有可用來啟動自動化的 众高AI工作台 視窗。",
+      "unevaluableSchedule": "众高AI工作台 無法評估此自動化，已略過此次執行。",
       "noRunnableHost": "此自動化沒有可供執行的主機。",
-      "wslMoveInProgress": "此自動化的專案正在移至其 WSL 主機，因此 Orca 略過了此次執行。移動完成後便會恢復執行。",
-      "wslMoveOwnedByHost": "此自動化的專案現在在其 WSL 主機上執行，自動化本身也由該主機執行。Orca 不再執行這個本機副本。",
+      "wslMoveInProgress": "此自動化的專案正在移至其 WSL 主機，因此 众高AI工作台 略過了此次執行。移動完成後便會恢復執行。",
+      "wslMoveOwnedByHost": "此自動化的專案現在在其 WSL 主機上執行，自動化本身也由該主機執行。众高AI工作台 不再執行這個本機副本。",
       "managedHostServer": "需要遷移到 {{host}}",
-      "missedGraceWindow": "Orca 再次檢查時，此次執行的補執行寬限期已過。",
+      "missedGraceWindow": "众高AI工作台 再次檢查時，此次執行的補執行寬限期已過。",
       "targetMissing": "自動化主機已不在註冊清單中，因此已無處執行此自動化。",
       "targetReplaced": "自動化主機已被移除並重新註冊，因此必須為此自動化重新建立關聯後才能執行。",
-      "workspaceHostAmbiguous": "自動化工作區橫跨多個主機，因此 Orca 無法判斷應在哪個主機上執行。",
-      "legacyTwinHosts": "此自動化是在 Orca 開始記錄執行主機之前儲存的，且其專案位於多個主機上。請開啟自動化，選擇應執行它的主機。",
+      "workspaceHostAmbiguous": "自動化工作區橫跨多個主機，因此 众高AI工作台 無法判斷應在哪個主機上執行。",
+      "legacyTwinHosts": "此自動化是在 众高AI工作台 開始記錄執行主機之前儲存的，且其專案位於多個主機上。請開啟自動化，選擇應執行它的主機。",
       "targetUnavailable": "自動化執行目標已無法使用。",
-      "remoteSchedulingUnavailable": "此 Orca 用戶端尚無法設定遠端伺服器上的自動化排程。請在遠端伺服器上執行此自動化，或等支援持久性遠端排程後再更新 Orca。",
+      "remoteSchedulingUnavailable": "此 众高AI工作台 用戶端尚無法設定遠端伺服器上的自動化排程。請在遠端伺服器上執行此自動化，或等支援持久性遠端排程後再更新 众高AI工作台。",
       "projectSetupMissing": "所選自動化主機上已沒有此專案的設定。",
       "targetSetupMismatch": "自動化執行目標與專案所選主機的設定已不相符。",
       "repoUnavailable": "所選自動化主機的存放庫已無法使用。",
@@ -5818,7 +5818,7 @@
       "agentNeverStarted": "送出提示詞後，自動化代理程式始終未啟動。",
       "agentNoCompletion": "自動化代理程式未回報完成。",
       "agentInterrupted": "代理程式在完成此次執行前被中斷。",
-      "watchTimedOut": "6 小時內未收到完成訊號，Orca 已停止監看此次執行。",
+      "watchTimedOut": "6 小時內未收到完成訊號，众高AI工作台 已停止監看此次執行。",
       "projectSetupState": {
         "notSetUp": "專案尚未在所選自動化主機上完成設定。",
         "settingUp": "專案仍在所選自動化主機上進行設定。",
@@ -5826,17 +5826,17 @@
         "unsupported": "所選自動化主機不支援此專案。"
       },
       "wslDistroStopped": "WSL 發行版 {{distro}} 已停止，因此這次排程執行沒有啟動它。請啟動該發行版或使用「立即執行」；它執行期間，之後的排程會照常進行。",
-      "botsOff": "設定中已關閉機器人，因此 Orca 略過了這次執行。",
-      "botsOffByTeam": "你的團隊已關閉機器人，因此 Orca 略過了這次執行。",
+      "botsOff": "設定中已關閉機器人，因此 众高AI工作台 略過了這次執行。",
+      "botsOffByTeam": "你的團隊已關閉機器人，因此 众高AI工作台 略過了這次執行。",
       "botMissing": "執行這個自動化的機器人已不存在。",
       "botFolderMissing": "機器人的資料夾已無法使用。",
-      "botPaused": "{{bot}} 已暫停，因此 Orca 略過了這次執行。",
-      "earlierRunQueued": "先前的排程執行仍在等待啟動，因此 Orca 略過了這次執行。",
+      "botPaused": "{{bot}} 已暫停，因此 众高AI工作台 略過了這次執行。",
+      "earlierRunQueued": "先前的排程執行仍在等待啟動，因此 众高AI工作台 略過了這次執行。",
       "precheckDidNotExit": "預檢未在 {{seconds}} 秒內結束。",
       "newWorkspaceDidNotStart": "新工作區及其代理未在 {{seconds}} 秒內啟動。",
       "chatDidNotTakeRun": "代理的聊天未在 {{seconds}} 秒內接收此執行。",
       "terminalDidNotStart": "代理的終端機未在 {{seconds}} 秒內啟動。",
-      "runCancelled": "在 Orca 確認其完成之前已取消。"
+      "runCancelled": "在 众高AI工作台 確認其完成之前已取消。"
     },
     "botTarget": {
       "fieldLabel": "機器人或專案",
@@ -5990,7 +5990,7 @@
             "cursor": {
               "expired": {
                 "label": "登入已過期",
-                "message": "請在執行 Orca 的電腦上的終端機中執行 cursor-agent login，然後重新整理用量。"
+                "message": "請在執行 众高AI工作台 的電腦上的終端機中執行 cursor-agent login，然後重新整理用量。"
               }
             },
             "usage": {
@@ -6001,8 +6001,8 @@
             "7ad719c4bf": "受限",
             "e740f92596": "重新整理失敗",
             "2c35eca8d4": "無法取得用量",
-            "d1b7f509ac": "在執行 Orca 的電腦上的終端機中執行 grok，並等待其啟動。如有提示，請完成登入，然後重試用量檢查。你無需傳送聊天訊息。",
-            "a37e8c15d4": "在執行 Orca 的電腦上的終端機中執行 kimi，等待其啟動，然後重試用量檢查。",
+            "d1b7f509ac": "在執行 众高AI工作台 的電腦上的終端機中執行 grok，並等待其啟動。如有提示，請完成登入，然後重試用量檢查。你無需傳送聊天訊息。",
+            "a37e8c15d4": "在執行 众高AI工作台 的電腦上的終端機中執行 kimi，等待其啟動，然後重試用量檢查。",
             "3d3c9c0c1f": "正在執行的 Claude 終端機輪替憑證後，Claude 用量會重新整理。",
             "42fdd4da1d": "正在重新整理 Claude 登入。代理程式工作階段可能仍處於登入狀態。",
             "c06c1d215d": "由於網路請求失敗，無法重新整理 Claude 用量。",
@@ -6038,7 +6038,7 @@
           "kimiCredentialsMissingToken": "Kimi 憑證檔案缺少存取權杖",
           "kimiQuotaWindowsMissing": "Kimi 用量回應未包含配額週期",
           "wslKimiHomeUnavailable": "無法取得 {{distro}} 的 WSL Kimi 主目錄",
-          "kimiSessionExpiredLocal": "Kimi 工作階段已過期。請在執行 Orca 的電腦上執行 kimi，然後重新讀取用量。",
+          "kimiSessionExpiredLocal": "Kimi 工作階段已過期。請在執行 众高AI工作台 的電腦上執行 kimi，然後重新讀取用量。",
           "kimiSessionExpiredWsl": "Kimi 工作階段已過期。請在 WSL（{{distro}}）中執行 kimi，然後重新讀取用量。",
           "kimiSessionExpiredWslDefault": "Kimi 工作階段已過期。請在預設 WSL 發行版中執行 kimi，然後重新讀取用量。",
           "kimiUsageUnauthorizedHttp": "Kimi 用量請求未獲授權（HTTP {{status}}）",
@@ -6046,7 +6046,7 @@
           "grokNotSignedIn": "尚未登入 Grok：請執行 grok login",
           "grokAuthInvalid": "Grok 驗證檔案無效",
           "grokAuthUnreadable": "無法讀取 Grok 驗證檔案",
-          "grokSignInExpired": "Grok 登入已過期：請在執行 Orca 的電腦上執行 grok，若出現提示就登入。不需要傳送聊天訊息。",
+          "grokSignInExpired": "Grok 登入已過期：請在執行 众高AI工作台 的電腦上執行 grok，若出現提示就登入。不需要傳送聊天訊息。",
           "grokBillingConfigMissing": "Grok 的計費回應未包含設定資料",
           "grokBillingUsageMissing": "Grok 的計費回應未包含額度使用量",
           "grokUsageUnauthorizedHttp": "Grok 用量請求未獲授權（HTTP {{status}}）",
@@ -6169,7 +6169,7 @@
       "clear": "清除"
     },
     "activity": {
-      "needsWindow": "無法更新。請在 {{desktop}} 上開啟 Orca。",
+      "needsWindow": "無法更新。請在 {{desktop}} 上開啟 众高AI工作台。",
       "failed": "無法更新代理程式清單。"
     },
     "filterSheet": {
@@ -6185,7 +6185,7 @@
   },
   "bots": {
     "link": {
-      "updateOrca": "更新 Orca",
+      "updateOrca": "更新 众高AI工作台",
       "openRequestFailed": "無法開啟請求",
       "botNotFound": "找不到機器人",
       "openOn": "選擇開啟 {{name}} 的位置",
@@ -6193,20 +6193,20 @@
       "pairRequired": "若要開啟此連結，請將這部手機與電腦配對，然後重新開啟該連結。",
       "pairAction": "配對電腦",
       "openFailed": "無法開啟此連結",
-      "ambiguous": "此 bot 位於 {{names}}。請在你想用的電腦上透過 Orca 開啟聊天。",
-      "ambiguousUnnamed": "此 bot 位於多台電腦上。請在你想用的電腦上透過 Orca 開啟聊天。",
+      "ambiguous": "此 bot 位於 {{names}}。請在你想用的電腦上透過 众高AI工作台 開啟聊天。",
+      "ambiguousUnnamed": "此 bot 位於多台電腦上。請在你想用的電腦上透過 众高AI工作台 開啟聊天。",
       "computer": "你的電腦",
-      "updateNeeded": "請更新 {{names}} 上的 Orca 以開啟此連結。",
-      "updateNeededUnnamed": "請更新你電腦上的 Orca 以開啟此連結。",
-      "unreachable": "無法連線至 {{names}}。請確認其中一台電腦正在執行 Orca，然後重試。",
-      "unreachableUnnamed": "無法連線至你的電腦。請確認該電腦正在執行 Orca，然後重試。",
-      "unreachableUnnamedMany": "無法連線至你的電腦。請確認其中一台電腦正在執行 Orca，然後重試。",
+      "updateNeeded": "請更新 {{names}} 上的 众高AI工作台 以開啟此連結。",
+      "updateNeededUnnamed": "請更新你電腦上的 众高AI工作台 以開啟此連結。",
+      "unreachable": "無法連線至 {{names}}。請確認其中一台電腦正在執行 众高AI工作台，然後重試。",
+      "unreachableUnnamed": "無法連線至你的電腦。請確認該電腦正在執行 众高AI工作台，然後重試。",
+      "unreachableUnnamedMany": "無法連線至你的電腦。請確認其中一台電腦正在執行 众高AI工作台，然後重試。",
       "missing": "你配對的電腦上都沒有此 bot。",
       "offline": "{{name}} 已離線。請在它重新上線後再次開啟連結。",
       "offlineUnnamed": "你的電腦已離線。請在它重新上線後再次開啟連結。",
       "chatOpenFailed": "{{name}} 無法開啟此聊天。請重試此連結。",
       "chatOpenFailedUnnamed": "你的電腦無法開啟此聊天。請重試此連結。",
-      "unreachableSingle": "無法連線至 {{name}}。請確認該電腦正在執行 Orca，然後重試。",
+      "unreachableSingle": "無法連線至 {{name}}。請確認該電腦正在執行 众高AI工作台，然後重試。",
       "workspaceUnavailable": "此聊天的工作區在 {{name}} 上已無法使用。",
       "workspaceUnavailableUnnamed": "此聊天的工作區在你的電腦上已無法使用。",
       "needsNewerOrca": "開啟此連結需要更新的版本。"
@@ -6249,8 +6249,8 @@
       "whoCanAsk": "誰可以提問",
       "deleteBot": "刪除機器人…",
       "accountChecking": "檢查中…",
-      "signedOut": "已登出 Orca",
-      "orcaAccount": "Orca 帳戶",
+      "signedOut": "已登出 众高AI工作台",
+      "orcaAccount": "众高AI工作台 帳戶",
       "folder": "資料夾",
       "copyPath": "複製路徑",
       "pathCopied": "已複製路徑",
@@ -6263,7 +6263,7 @@
       "model": "模型",
       "effort": "推理強度",
       "modelDefault": "預設",
-      "signInChanged": "Orca 登入已變更",
+      "signInChanged": "众高AI工作台 登入已變更",
       "whoCanAskName": "誰可以向 {{name}} 提問",
       "you": "你",
       "owner": "擁有者",
@@ -6333,10 +6333,10 @@
     },
     "connectorOffer": {
       "connected": "已連線",
-      "paused": "已暫停，直到 {{host}} 登入 Orca 為止。",
-      "onComputer": "請在電腦上的 Orca 中，透過此聊天中的卡片連線。",
-      "addGitHubAccess": "請在電腦上的 Orca 中，透過此聊天中的卡片新增存放庫或組織。",
-      "addWorkspace": "請在電腦上的 Orca 中，透過此聊天中的卡片新增其他工作區。",
+      "paused": "已暫停，直到 {{host}} 登入 众高AI工作台 為止。",
+      "onComputer": "請在電腦上的 众高AI工作台 中，透過此聊天中的卡片連線。",
+      "addGitHubAccess": "請在電腦上的 众高AI工作台 中，透過此聊天中的卡片新增存放庫或組織。",
+      "addWorkspace": "請在電腦上的 众高AI工作台 中，透過此聊天中的卡片新增其他工作區。",
       "slack": "在 Slack 頻道和私訊中與機器人聊天。",
       "google": "讓機器人在你的 Gmail、行事曆和 Drive 中工作，並在收到新郵件時啟動自動化。",
       "linear": "透過 @ 提及機器人或將議題分配給它來交辦工作，並在 Linear 事件發生時啟動自動化。",
@@ -6402,7 +6402,7 @@
       "remoteMayAnswer": "可能仍會在 {{computer}} 上回答。",
       "remoteShortened": "已縮短。完整回答在 {{computer}} 上。",
       "needsLocalBot": "此群組至少需要一個位於這台電腦上的機器人。",
-      "remoteOnComputer": "請在 {{host}} 上的 Orca 中新增或移除其他電腦上的機器人。",
+      "remoteOnComputer": "請在 {{host}} 上的 众高AI工作台 中新增或移除其他電腦上的機器人。",
       "handoffsPaused": "移交 {{count}} 次後已暫停。回覆即可繼續。",
       "deleteTitle": "要刪除 {{name}} 嗎？",
       "deleteDescription": "其中的機器人不會被刪除。",
@@ -6438,7 +6438,7 @@
       "title": "機器人範本",
       "blank": "空白機器人",
       "blankLine": "在第一次聊天中告訴它用途。",
-      "byOrca": "{{category}} · 由 Orca 提供",
+      "byOrca": "{{category}} · 由 众高AI工作台 提供",
       "useTemplate": "使用範本…",
       "firstChat": "它首先要做的事",
       "needsSetup": "需要設定",
@@ -6498,13 +6498,13 @@
       "showPausedAction": "顯示已暫停"
     },
     "list": {
-      "updateOrcaOn": "更新 {{host}} 上的 Orca",
+      "updateOrcaOn": "更新 {{host}} 上的 众高AI工作台",
       "cantReach": "無法連線至 {{host}}。恢復連線後會顯示其機器人。",
       "noBotsYet": "還沒有機器人。",
       "offline": "離線",
       "offEnd": "{{host}} 已關閉機器人功能。",
       "readFailed": "無法載入 {{host}} 上的機器人。",
-      "updateToSee": "請更新 {{host}} 上的 Orca，以檢視其機器人。",
+      "updateToSee": "請更新 {{host}} 上的 众高AI工作台，以檢視其機器人。",
       "showMore": "再顯示 {{count}} 個",
       "showMoreBots_other": "再顯示 {{count}} 個機器人"
     },
@@ -6865,8 +6865,8 @@
     },
     "accessDecide": {
       "expired": "此請求已被回覆或已過期。",
-      "grantedNotAdded": "已授予存取權限，但 {{person}} 還未列出。Orca 會新增他們。",
-      "signedOut": "請在電腦上登入 Orca 以回覆請求。",
+      "grantedNotAdded": "已授予存取權限，但 {{person}} 還未列出。众高AI工作台 會新增他們。",
+      "signedOut": "請在電腦上登入 众高AI工作台 以回覆請求。",
       "whatTheyCanDoMany": "他們可以做什麼"
     },
     "tabs": {
@@ -6890,7 +6890,7 @@
       "resume": "繼續",
       "pause": "暫停",
       "more": "更多操作",
-      "orphanedNote": "{{bot}} 的 Orca 已不再列出此自動化，因此呼叫不會執行。",
+      "orphanedNote": "{{bot}} 的 众高AI工作台 已不再列出此自動化，因此呼叫不會執行。",
       "url": "網址",
       "copy": "複製",
       "copyUrl": "複製網址",
@@ -6927,9 +6927,9 @@
         "changeTitle": "更改簽名金鑰",
         "addTitle": "新增簽名金鑰",
         "sender": "傳送方",
-        "modeGenerate": "由 Orca 產生",
+        "modeGenerate": "由 众高AI工作台 產生",
         "modePaste": "貼上傳送方的金鑰",
-        "generateNote": "此金鑰由 Orca 產生。接下來請把它複製到 {{sender}}。",
+        "generateNote": "此金鑰由 众高AI工作台 產生。接下來請把它複製到 {{sender}}。",
         "paste": "{{sender}} 金鑰",
         "save": "儲存",
         "saved": "簽名金鑰已儲存",
@@ -7049,9 +7049,9 @@
       "reading": "正在瞭解你的環境…",
       "read": "正在瞭解你的環境",
       "namesMore": "{{names}} 等另外 {{count}} 個",
-      "projectsReading": "專案：正在檢視你在 Orca 中有什麼…",
+      "projectsReading": "專案：正在檢視你在 众高AI工作台 中有什麼…",
       "projectsDone": "已檢視你的專案",
-      "projectsNone": "Orca 中還沒有專案",
+      "projectsNone": "众高AI工作台 中還沒有專案",
       "projectsOne": "找到 1 個專案：{{names}}",
       "projectsMany": "找到 {{count}} 個專案：{{names}}",
       "githubReading": "GitHub：正在讀取你未關閉的 PR…",
@@ -7081,7 +7081,7 @@
     "picture": {
       "invalid": "無法使用該圖片。請選擇 PNG 或 JPG 圖片。",
       "permissionDenied": "照片存取權限遭拒",
-      "unreadable": "Orca 無法讀取該圖片。請嘗試 PNG 或 JPEG。",
+      "unreadable": "众高AI工作台 無法讀取該圖片。請嘗試 PNG 或 JPEG。",
       "colorSky": "天藍",
       "colorWhite": "白色",
       "colorPink": "粉色的",
@@ -7153,7 +7153,7 @@
         "needsSignIn": "需要登入",
         "finishInBrowser": "在瀏覽器中完成",
         "finishing": "正在完成登入…",
-        "updateHost": "更新 {{host}} 上的 Orca",
+        "updateHost": "更新 {{host}} 上的 众高AI工作台",
         "cantReach": "無法連線",
         "unsupported": "暫不支援此應用程式"
       },
@@ -7172,7 +7172,7 @@
         "step2": "複製網址",
         "step2Detail": "最後一個頁面無法載入。這是正常情況。請複製該頁面的網址。",
         "step3": "在此貼上",
-        "step3Detail": "Orca 會在 {{host}} 上完成登入。",
+        "step3Detail": "众高AI工作台 會在 {{host}} 上完成登入。",
         "title": "登入 {{app}}",
         "pastePlaceholder": "貼上網址",
         "open": "開啟登入頁面",
@@ -7219,7 +7219,7 @@
         "unsupported": "尚不支援此應用程式。",
         "unavailable": "無法連線到此應用程式。請檢查網址後再試一次。",
         "noTool": "這個機器人已經沒有那個工具了。",
-        "desktopOnly": "請在 {{host}} 上的 Orca 中登入。",
+        "desktopOnly": "請在 {{host}} 上的 众高AI工作台 中登入。",
         "denied": "未獲准存取。",
         "expired": "登入已逾期。請再試一次。",
         "couldNotSignIn": "無法登入。請再試一次。"
@@ -7294,9 +7294,9 @@
     },
     "host": {
       "errors": {
-        "signedOut": "要連線 {{service}}，請先讓 {{host}} 登入 Orca Cloud。",
-        "accountChanged": "{{host}} 的 Orca 登入已變更。請重新開始。",
-        "notRouted": "{{service}} 的頁面必須在 Orca 中 {{host}} 的瀏覽器裡開啟。請重新連線 {{host}}，然後重新開始。"
+        "signedOut": "要連線 {{service}}，請先讓 {{host}} 登入 众高AI工作台 Cloud。",
+        "accountChanged": "{{host}} 的 众高AI工作台 登入已變更。請重新開始。",
+        "notRouted": "{{service}} 的頁面必須在 众高AI工作台 中 {{host}} 的瀏覽器裡開啟。請重新連線 {{host}}，然後重新開始。"
       }
     },
     "slack": {
@@ -7307,10 +7307,10 @@
         "slackUnavailable": "Slack 未回應。請重試。",
         "slackRefused": "Slack 拒絕設定該應用程式。",
         "slackRefusedReason": "Slack 拒絕設定該應用程式：{{reason}}",
-        "unknownBot": "Orca Cloud 尚未識別此機器人。請過一分鐘後重試。",
+        "unknownBot": "众高AI工作台 Cloud 尚未識別此機器人。請過一分鐘後重試。",
         "wrongWorkspace": "此機器人的 Slack 應用程式位於另一個工作區。請先將其從 Slack 中移除。",
         "notInstalled": "請先將此機器人新增到 Slack。",
-        "unreachable": "無法連線到 Orca Cloud。請檢查網路連線，然後重試。"
+        "unreachable": "無法連線到 众高AI工作台 Cloud。請檢查網路連線，然後重試。"
       },
       "setup": {
         "checking": "正在檢查 Slack…",
@@ -7327,7 +7327,7 @@
         "approve": "在 Slack 中核准",
         "waiting": "正在等待 Slack…",
         "newLink": "取得新連結",
-        "uncertain": "Slack 可能已建立一個名為 {{name}} 的應用程式，但 Orca 無法使用它。如果該應用程式存在，請在 Slack 應用程式設定中將其刪除，然後重新設定。",
+        "uncertain": "Slack 可能已建立一個名為 {{name}} 的應用程式，但 众高AI工作台 無法使用它。如果該應用程式存在，請在 Slack 應用程式設定中將其刪除，然後重新設定。",
         "uncertainChecked": "我已檢查 Slack：沒有這個應用程式，或我已將其刪除",
         "again": "重新設定",
         "tryIt": "在任意頻道或私訊中試試",
@@ -7357,10 +7357,10 @@
       "postAs": {
         "title": "發布身分",
         "changeOn": "在 {{host}} 上更改",
-        "orcaUser": "Orca 使用者",
-        "viaOrca": "{{name}}（透過 Orca）",
+        "orcaUser": "众高AI工作台 使用者",
+        "viaOrca": "{{name}}（透過 众高AI工作台）",
         "sample": "那之後就發布吧",
-        "linePlain": "你從 Orca 回覆 Slack 討論串時，會以 {{name}} 的身分發布。",
+        "linePlain": "你從 众高AI工作台 回覆 Slack 討論串時，會以 {{name}} 的身分發布。",
         "approve": "在 Slack 中核准",
         "waitingOn": "切換為 {{name}} 需要 {{installer}} 在 Slack 中核准。",
         "waiting": "切換為 {{name}} 需要在 Slack 中獲得核准。"
@@ -7373,7 +7373,7 @@
         "label": "設定重新整理權杖",
         "paste": "貼上",
         "accessPasted": "這是 Access Token。請複製它旁邊的 Refresh Token。",
-        "kept": "Orca Cloud 會加密儲存此權杖，之後在此工作區新增機器人只需點選一下。",
+        "kept": "众高AI工作台 Cloud 會加密儲存此權杖，之後在此工作區新增機器人只需點選一下。",
         "step2Title": "選擇工作區",
         "step3Title": "貼上 Refresh Token"
       },
@@ -7387,7 +7387,7 @@
         "workspace": "工作區"
       },
       "reconnect": {
-        "whyNeeded": "Orca 沒有此工作區可用的 Slack 權杖。",
+        "whyNeeded": "众高AI工作台 沒有此工作區可用的 Slack 權杖。",
         "continue": "繼續",
         "stopped": "Slack 已不再接受 {{host}} 使用的權杖。"
       }
@@ -7501,7 +7501,7 @@
     "failures": {
       "lookUnfinished": "上次四處檢視沒有完成。",
       "lookTimedOut": "上次四處檢視在 {{minutes}} 分鐘後被停止。",
-      "lookInterrupted": "上次四處檢視期間 Orca 停止了。",
+      "lookInterrupted": "上次四處檢視期間 众高AI工作台 停止了。",
       "lookCouldNotStart": "上次四處檢視無法開始。",
       "lookAsleep": "這台電腦處於睡眠狀態，錯過了上次四處檢視。",
       "tidyUpUnfinished": "上次整理沒有完成。",
@@ -7510,11 +7510,11 @@
       "tidyUpAsleep": "這台電腦處於睡眠狀態，錯過了上次整理。",
       "tidyUpUnreadChats": "上次整理無法讀取它的聊天，因此沒有執行。",
       "tidyUpNoDraft": "上次整理沒有回覆新的 MEMORY.md。",
-      "tidyUpNoOps": "上次整理的回覆不是 Orca 能讀取的變更清單。",
-      "tidyUpAllSkipped": "Orca 略過了上次整理要求的所有變更，因此沒有任何變化。（{{detail}}）",
+      "tidyUpNoOps": "上次整理的回覆不是 众高AI工作台 能讀取的變更清單。",
+      "tidyUpAllSkipped": "众高AI工作台 略過了上次整理要求的所有變更，因此沒有任何變化。（{{detail}}）",
       "tidyUpNotListLines": "上次整理沒有執行：MEMORY.md 中有不少不是清單行的內容，而整理只讀取清單行。",
-      "tidyUpMovedOnly": "上次整理把狀態行移到了 memory/journal/，但 Orca 無法使用它回覆的其餘部分。（{{detail}}）",
-      "tidyUpBadTopic": "上次整理指定了 Orca 無法寫入的主題檔案，因此沒有任何變化。",
+      "tidyUpMovedOnly": "上次整理把狀態行移到了 memory/journal/，但 众高AI工作台 無法使用它回覆的其餘部分。（{{detail}}）",
+      "tidyUpBadTopic": "上次整理指定了 众高AI工作台 無法寫入的主題檔案，因此沒有任何變化。",
       "tidyUpTooLong": "上次整理的 MEMORY.md 超過 {{max}} 行且沒有變短，因此沒有任何變化。",
       "tidyUpTooManyRemoved": "上次整理一次刪去了太多行，因此沒有任何變化。",
       "tidyUpTooManyAdded": "上次整理一次新增了太多新行，因此沒有任何變化。",
@@ -7528,9 +7528,9 @@
       "toolSavedValueGone": "那個已儲存的值不再可用。請重新輸入，或刪除它所在的列。",
       "toolValueMissing": "請為每一列輸入值，或刪除該列。",
       "toolCredentialsUnreadable": "無法讀取機器人已儲存的工具憑證。請重新輸入該工具的值。",
-      "toolSignInManaged": "這個工具由 Orca 登入。請改為登入或登出它。",
-      "toolCredentialsRaced": "機器人的工具憑證已在另一個 Orca 中變更。請重試。",
-      "toolSourceManaged": "這個工具由 Orca 管理。請到你設定它的地方變更。",
+      "toolSignInManaged": "這個工具由 众高AI工作台 登入。請改為登入或登出它。",
+      "toolCredentialsRaced": "機器人的工具憑證已在另一個 众高AI工作台 中變更。請重試。",
+      "toolSourceManaged": "這個工具由 众高AI工作台 管理。請到你設定它的地方變更。",
       "toolValuesUnmoved": "有個工具仍保存著它的值。請重新開啟機器人的工具以移轉這些值。",
       "googleAccountsChanged": "自你開啟後，它的 Google 帳戶已變更。請檢查後再儲存一次。",
       "toolCodexCheckFailed": "Codex 無法檢查或連線這些工具。請檢查它的設定後重試。",
@@ -7546,7 +7546,7 @@
       "toolSignInEnded": "登入已經結束或逾時。請用「連線」重新開始。",
       "toolNotFound": "這個機器人沒有名為 {{name}} 的工具。",
       "toolNeedsNoSignIn": "{{name}} 使用已儲存的值，無需登入。",
-      "toolSignInAgentUnsupported": "Orca 只為 Claude Code 和 Codex 登入 {{name}}。請改為用它的登入值新增。",
+      "toolSignInAgentUnsupported": "众高AI工作台 只為 Claude Code 和 Codex 登入 {{name}}。請改為用它的登入值新增。",
       "toolCodexNoSignInPage": "Codex 沒有提供 {{name}} 的登入頁面。",
       "toolClaudeSignInFailed": "Claude 無法開始登入 {{name}}。",
       "toolClaudeNoSignInPage": "Claude 沒有開啟 {{name}} 的登入頁面。",
@@ -7565,7 +7565,7 @@
       "groupNeedsLocalBot": "這個群組至少需要一個在這台電腦上的機器人。",
       "groupNameTaken": "{{name}} 已在這個群組中。成員需要不同的名稱，提及才不會混淆。",
       "groupPostFromHost": "要在包含其他電腦上機器人的群組中發文，請使用 {{host}}。",
-      "groupPeerTooOld": "請更新 {{host}} 上的 Orca，才能把它的機器人加入群組。",
+      "groupPeerTooOld": "請更新 {{host}} 上的 众高AI工作台，才能把它的機器人加入群組。",
       "attachmentUnreadable": "無法讀取 {{name}}。",
       "attachmentTooLarge": "{{name}} 超過 {{maxMb}} MB。",
       "attachmentUploading": "{{name}} 仍在上傳。",
@@ -7591,7 +7591,7 @@
       "groupRemoteUnreachableRetry": "無法連線到 {{host}}。{{detail}} 重新發布即可重試。",
       "composioKeyCantCreateSessions": "此 Composio 金鑰無法建立工作階段。它需要 {{permission}}。",
       "composioKeyNeedsPermission": "此 Composio 金鑰缺少一項權限。它需要 {{permission}}。",
-      "composioKeyMissingPermission": "此 Composio 金鑰缺少 Orca 需要的權限。"
+      "composioKeyMissingPermission": "此 Composio 金鑰缺少 众高AI工作台 需要的權限。"
     },
     "pairedServers": {
       "heading": "已配對的伺服器",
@@ -7824,9 +7824,9 @@
       "safetyCheck": "安全檢查",
       "done": "完成",
       "waitingSignIn": "正在等待在瀏覽器中登入",
-      "signInFor": "讓 {{host}} 登入 Orca。",
+      "signInFor": "讓 {{host}} 登入 众高AI工作台。",
       "cancelSignIn": "取消登入",
-      "signIn": "請登入 Orca 以分享。",
+      "signIn": "請登入 众高AI工作台 以分享。",
       "signInToPublish": "登入以發布",
       "reload": "重新載入",
       "updateLink": "更新連結",
@@ -7881,11 +7881,11 @@
         "prepareAgain": "在此期間，此機器人已從另一個視窗分享。請重新開啟「分享機器人」。",
         "stopped": "此連結已停用。發布即可產生新連結。",
         "moved": "此連結已在其他地方更新。請重新開啟「分享機器人」檢視。",
-        "unavailable": "Orca Cloud 暫不支援分享機器人。",
-        "avatarRefused": "Orca Cloud 拒絕了此機器人的頭像。請換一張圖片後重試。",
+        "unavailable": "众高AI工作台 Cloud 暫不支援分享機器人。",
+        "avatarRefused": "众高AI工作台 Cloud 拒絕了此機器人的頭像。請換一張圖片後重試。",
         "tooLarge": "此機器人太大，無法分享。請去掉部分記憶或技能後重試。"
       },
-      "reconnect": "請重新登入 Orca 以分享。",
+      "reconnect": "請重新登入 众高AI工作台 以分享。",
       "flag": {
         "secret": "機密資訊",
         "pipeToShell": "執行下載的指令碼",
@@ -7975,7 +7975,7 @@
       "search": "搜尋專案",
       "noMatch": "沒有符合搜尋的專案。",
       "remoteShort": "位於另一台主機",
-      "missingShort": "已不在 Orca 中",
+      "missingShort": "已不在 众高AI工作台 中",
       "remove": "移除",
       "removeProject": "移除 {{project}}"
     },
@@ -8006,23 +8006,23 @@
       "errors": {
         "off": "Linear 即將推出。",
         "replaced": "Linear 連線未完成，可能已被之後發起的 Linear 或 GitHub 連線取代。請重新開始。",
-        "wrongAccount": "此登入是從另一個 Orca 帳戶發起的。請從目前帳戶重新連線 Linear。",
-        "alreadyLinked": "此 Orca 帳戶已連結到該工作區中的另一個 Linear 使用者。請先在 Linear 頁面的 ⋯ 中取消連結。",
+        "wrongAccount": "此登入是從另一個 众高AI工作台 帳戶發起的。請從目前帳戶重新連線 Linear。",
+        "alreadyLinked": "此 众高AI工作台 帳戶已連結到該工作區中的另一個 Linear 使用者。請先在 Linear 頁面的 ⋯ 中取消連結。",
         "notAMember": "只有該 Linear 工作區的正式成員才能從中選擇人員。",
         "rateLimited": "嘗試次數過多。請等待一分鐘，然後重試。",
         "unavailable": "Linear 未回應。請重試。"
       },
       "connection": {
-        "removeNote": "{{workspace}} 中的人將無法再把議題交給它，它的 Linear 人員名單也會被清除。Orca 不會從該工作區解除安裝。",
+        "removeNote": "{{workspace}} 中的人將無法再把議題交給它，它的 Linear 人員名單也會被清除。众高AI工作台 不會從該工作區解除安裝。",
         "removeConfirm": "移除",
         "finishSetup": "完成設定"
       },
-      "howToAskPlain": "在議題中提及 @Orca {{handle}}，或新增標籤 bot:{{handle}}。",
+      "howToAskPlain": "在議題中提及 @众高AI工作台 {{handle}}，或新增標籤 bot:{{handle}}。",
       "setup": {
         "isOn": "{{name}} 已在 Linear 上啟用",
         "checking": "正在檢查 Linear…",
         "retry": "重試",
-        "install": "Orca 尚未安裝到 {{workspace}}。Linear 管理員只需為所有人安裝一次。",
+        "install": "众高AI工作台 尚未安裝到 {{workspace}}。Linear 管理員只需為所有人安裝一次。",
         "copyForAdmin": "複製連結發給管理員",
         "installing": "正在等待安裝…",
         "copied": "已複製連結。",
@@ -8033,7 +8033,7 @@
       },
       "connect": {
         "another": "使用其他工作區",
-        "stuck": "卡在顯示「Could not find OAuth client」的 Linear 頁面上？Orca 的 Linear 應用程式尚未向此工作區開放。擁有該應用程式的工作區的管理員必須將其設為公開。",
+        "stuck": "卡在顯示「Could not find OAuth client」的 Linear 頁面上？众高AI工作台 的 Linear 應用程式尚未向此工作區開放。擁有該應用程式的工作區的管理員必須將其設為公開。",
         "pick": "選擇一個 Linear 工作區。",
         "handoffPick": "選擇工作區並點選 Authorize。",
         "signIn": "登入 Linear",
@@ -8057,8 +8057,8 @@
       "errors": {
         "off": "GitHub 即將推出。",
         "replaced": "GitHub 連線未完成，可能已被之後發起的 Linear 或 GitHub 連線取代。請重新開始。",
-        "wrongAccount": "此登入是從另一個 Orca 帳戶發起的。請從目前帳戶重新使用 GitHub 登入。",
-        "alreadyLinked": "此 Orca 帳戶已連結到另一個 GitHub 使用者。請先在 GitHub 頁面的 ⋯ 中取消連結。",
+        "wrongAccount": "此登入是從另一個 众高AI工作台 帳戶發起的。請從目前帳戶重新使用 GitHub 登入。",
+        "alreadyLinked": "此 众高AI工作台 帳戶已連結到另一個 GitHub 使用者。請先在 GitHub 頁面的 ⋯ 中取消連結。",
         "unavailable": "GitHub 未回應。請重試。"
       },
       "setup": {
@@ -8067,7 +8067,7 @@
         "checking": "正在檢查 GitHub…",
         "retry": "重試",
         "installing": "正在等待安裝完成或組織擁有者核准…",
-        "install": "安裝 Orca 應用程式",
+        "install": "安裝 众高AI工作台 應用程式",
         "finish": "完成",
         "connectTitle": "連線 GitHub",
         "close": "關閉",
@@ -8078,7 +8078,7 @@
         "pushesOnHost": "{{name}} 會在 {{host}} 上使用該電腦的 git 憑證推送程式碼。"
       },
       "connection": {
-        "removeNote": "大家將無法再在 GitHub 上向它提問，它的 GitHub 人員名單也會被清除。Orca 應用程式不會被解除安裝。",
+        "removeNote": "大家將無法再在 GitHub 上向它提問，它的 GitHub 人員名單也會被清除。众高AI工作台 應用程式不會被解除安裝。",
         "removeConfirm": "移除",
         "finishSetup": "完成設定",
         "refresh": "重新整理",
@@ -8093,9 +8093,9 @@
       "addMore": "新增存放庫或組織",
       "checkingInstalls": "正在檢查 GitHub 上的變更…",
       "connect": {
-        "readsOnly": "Orca 只會讀取你的 GitHub 使用者名稱和 ID。",
-        "requested": "已請求組織擁有者核准 Orca 應用程式。",
-        "notInstalled": "Orca 應用程式尚未安裝在你的任何存放庫上。",
+        "readsOnly": "众高AI工作台 只會讀取你的 GitHub 使用者名稱和 ID。",
+        "requested": "已請求組織擁有者核准 众高AI工作台 應用程式。",
+        "notInstalled": "众高AI工作台 應用程式尚未安裝在你的任何存放庫上。",
         "handoffPick": "登入並選擇存放庫。",
         "signIn": "登入 GitHub",
         "pickSubtitle": "選擇它可以使用的存放庫"
@@ -8107,13 +8107,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "請在 {{host}} 上的 Orca 中完成 {{service}} 的連線。",
+      "finishOnHost": "請在 {{host}} 上的 众高AI工作台 中完成 {{service}} 的連線。",
       "otherComputer": "另一台電腦上的機器人",
       "askEachTime": "詢問使用哪個機器人",
       "account": "帳戶",
       "linkedAs": "已連結為",
       "defaultBot": "處理我的請求的預設機器人",
-      "opensOnHost": "將在 {{host}} 上的 Orca 瀏覽器中開啟。",
+      "opensOnHost": "將在 {{host}} 上的 众高AI工作台 瀏覽器中開啟。",
       "signedInAs": "已以 {{who}} 身分登入",
       "continueOn": "在 {{host}} 上繼續",
       "openSignInPage": "開啟登入頁面",
@@ -8141,7 +8141,7 @@
         "description": "選擇 {{bot}} 登入你的 Gmail、日曆和雲端硬碟的方式。",
         "self": "自行託管",
         "selfNote": "使用你自己的 Google 應用程式。",
-        "orca": "Orca 託管",
+        "orca": "众高AI工作台 託管",
         "orcaNote": "使用 Google 登入。",
         "soon": "即將推出"
       },
@@ -8190,7 +8190,7 @@
       },
       "disconnect": {
         "title": "要中斷 {{email}} 的連線嗎？",
-        "revokeNote": "機器人將停止在此處使用此帳戶，Google 也會在所有已授權的地方撤銷 Orca 的存取權限。",
+        "revokeNote": "機器人將停止在此處使用此帳戶，Google 也會在所有已授權的地方撤銷 众高AI工作台 的存取權限。",
         "removeOneNote": "機器人將停止在此處使用此帳戶。",
         "removeNote": "機器人將停止在此處使用此帳戶。機器人設定會保留，之後點選「連線 Google」即可重新開啟。",
         "promotes": "{{email}} 將成為預設帳戶。",
@@ -8206,7 +8206,7 @@
       "addAccount": "新增另一個帳戶",
       "signIn": "登入 Google",
       "handoff": "選擇你的帳戶，然後選擇「允許」。",
-      "signInWarning": "由於此應用程式屬於你且是全新的，Google 會顯示警告。請選擇「進階」，再選擇「前往 Orca」，並在下一個畫面勾選所有方塊。",
+      "signInWarning": "由於此應用程式屬於你且是全新的，Google 會顯示警告。請選擇「進階」，再選擇「前往 众高AI工作台」，並在下一個畫面勾選所有方塊。",
       "signInRun": {
         "failed": "Google 登入失敗。請再試一次。"
       }
@@ -8235,7 +8235,7 @@
       "takesOverList": "接手 {{names}}。它們的代理程式會繼續執行。",
       "runsOn": "執行於",
       "cantReach": "無法連線至 {{host}}。請選擇其他電腦。",
-      "otherAccount": "{{host}} 使用自己的 Orca 帳戶（{{email}}）。其機器人會以該帳戶的身分發布內容和連線。",
+      "otherAccount": "{{host}} 使用自己的 众高AI工作台 帳戶（{{email}}）。其機器人會以該帳戶的身分發布內容和連線。",
       "agent": "代理程式",
       "computer": "電腦",
       "computerMessage": "機器人執行的位置。",
@@ -8243,14 +8243,14 @@
       "noAgent": "無",
       "noChatAgents": "{{host}} 上沒有可用的聊天代理程式。",
       "botsOffOn": "{{host}} 已關閉機器人功能",
-      "updateDesktopFirst": "請先更新 {{host}} 上的 Orca",
+      "updateDesktopFirst": "請先更新 {{host}} 上的 众高AI工作台",
       "checking": "檢查中…",
       "longerPurposeNeedsNewerOrca": "用途超過 200 個字元。請縮短，或更新以支援更長的內容。"
     }
   },
   "hostMutation": {
     "renameOffline": "{{host}} 已離線。你的文字會保留在這裡，直到可以儲存為止。",
-    "renameUnconfirmed": "尚未確認。{{host}} 恢復連線後，Orca 會檢查名稱。",
+    "renameUnconfirmed": "尚未確認。{{host}} 恢復連線後，众高AI工作台 會檢查名稱。",
     "saving": "儲存中",
     "serverUnreachable": "無法連線至其伺服器。"
   },
@@ -8316,8 +8316,8 @@
     "signIn": "登入",
     "projectsOnly": "僅限 {{projects}}",
     "moreFor": "{{name}} 的更多操作",
-    "moveToOrca": "移至 Orca",
-    "copyToOrca": "複製到 Orca",
+    "moveToOrca": "移至 众高AI工作台",
+    "copyToOrca": "複製到 众高AI工作台",
     "signInAgain": "重新登入",
     "signOut": "登出",
     "workspaces": "工作區",
@@ -8350,14 +8350,14 @@
     "restartSessions": "重新啟動 {{count}} 個工作階段",
     "restarted": "已重新啟動 {{count}} 個工作階段",
     "agentFileTitle": "要為 {{agent}} 開啟 {{server}} 嗎？",
-    "agentFileMessage": "Orca 會將你的 MCP 伺服器保存在 {{agent}} 的設定檔（{{file}}）中。你自己的項目會維持原狀。",
-    "agentFilesMessage": "Orca 會將你的 MCP 伺服器保存在各代理程式的設定檔中。你自己的項目會維持原狀。",
+    "agentFileMessage": "众高AI工作台 會將你的 MCP 伺服器保存在 {{agent}} 的設定檔（{{file}}）中。你自己的項目會維持原狀。",
+    "agentFilesMessage": "众高AI工作台 會將你的 MCP 伺服器保存在各代理程式的設定檔中。你自己的項目會維持原狀。",
     "allow": "允許",
     "removeTitle": "要移除 {{name}} 嗎？",
     "removeMessageSavedData": "使用此伺服器的工作階段可能會立即失去存取權。這可能會刪除為此伺服器儲存的標頭、環境變數或登入資訊。若是如此，你可能需要重新輸入這些資訊或重新登入，才能恢復存取權。",
     "remove": "移除",
-    "moveTitle": "要將 {{name}} 移至 Orca 嗎？",
-    "moveMessage": "Orca 會將它從 {{agents}} 的設定中移除，並保留備份。",
+    "moveTitle": "要將 {{name}} 移至 众高AI工作台 嗎？",
+    "moveMessage": "众高AI工作台 會將它從 {{agents}} 的設定中移除，並保留備份。",
     "move": "移動",
     "workspacesCount": "{{count}} 個工作區",
     "workspacesAllButCount": "全部（排除 {{count}} 個）",

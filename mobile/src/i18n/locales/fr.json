@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "L’appareil à l’origine de cette connexion ne répond plus.",
         "superseded": "Un changement de compte sur cet hôte a interrompu la connexion. Relancez-la.",
-        "noPrompt": "La commande de connexion du serveur n’a affiché aucun lien de connexion en une minute. Mettez à jour Orca sur le serveur, puis réessayez.",
+        "noPrompt": "La commande de connexion du serveur n’a affiché aucun lien de connexion en une minute. Mettez à jour ZGFA sur le serveur, puis réessayez.",
         "failed": "Échec de la connexion. Réessayez."
       },
       "starting": "Démarrage de la connexion sur {{host}}…",
@@ -161,7 +161,7 @@
       "stepProgress": "Étape {{step}} sur {{total}}"
     },
     "notifications": {
-      "description": "Recevez les alertes des agents même lorsque l'application est fermée. Elles passent par le service de notifications push d'Orca et par Apple ou Google."
+      "description": "Recevez les alertes des agents même lorsque l'application est fermée. Elles passent par le service de notifications push d'ZGFA et par Apple ou Google."
     },
     "pair": {
       "backToHome": "Retour à l'accueil",
@@ -179,20 +179,20 @@
     "pairScan": {
       "connecting": "Connexion…",
       "invalidPairingCode": "Code d'appairage invalide — copiez-le depuis votre ordinateur et collez-le à nouveau.",
-      "invalidQrCode": "QR code Orca invalide",
+      "invalidQrCode": "QR code ZGFA invalide",
       "openSettings": "Ouvrir les paramètres",
       "pairingFailed": "Échec de l'appairage : {{error}}",
       "pasteCodeMessage": "Copiez le code affiché sous le QR code sur votre ordinateur.",
       "pasteCodePlaceholder": "orca://pair?code=... ou collez le code",
       "pasteCodeTitle": "Coller le code d'appairage",
-      "runtimeAccessLink": "Ce lien est destiné à une autre app Orca. Scannez le code dans Paramètres → Mobile sur votre ordinateur, ou exécutez orca pair --mobile sur votre serveur.",
+      "runtimeAccessLink": "Ce lien est destiné à une autre app ZGFA. Scannez le code dans Paramètres → Mobile sur votre ordinateur, ou exécutez orca pair --mobile sur votre serveur.",
       "couldNotPair": "Échec de l’appairage",
       "pasteCode": "Coller le code",
       "retry": "Réessayer",
       "cameraOff": "Caméra désactivée",
       "allowCameraOrPaste": "Autorisez la caméra pour scanner, ou collez le code.",
       "allowCamera": "Autoriser la caméra",
-      "pointAtCode": "Visez le code dans Orca sur votre ordinateur",
+      "pointAtCode": "Visez le code dans ZGFA sur votre ordinateur",
       "scanCode": "Scanner le code",
       "downloadCodeScanned": "C’est le code de téléchargement. Scannez le code d’appairage dans Paramètres → Mobile sur votre ordinateur."
     },
@@ -221,7 +221,7 @@
       "weightMedium": "Moyenne",
       "fontPickerTitle": "Police du terminal",
       "fontsOnDevice": "Sur cet appareil",
-      "fontsIncluded": "Incluses avec Orca",
+      "fontsIncluded": "Incluses avec ZGFA",
       "systemMono": "Chasse fixe système",
       "defaultFont": "Par défaut",
       "resetFont": "Réinitialiser les paramètres de police",
@@ -243,15 +243,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Orca est maintenant sur Google Play",
+      "title": "ZGFA est maintenant sur Google Play",
       "description": "Cette app fonctionne toujours, mais les mises à jour arrivent désormais par Google Play. Le changement ne prend que quelques minutes.",
-      "installTitle": "Installez Orca depuis Google Play",
+      "installTitle": "Installez ZGFA depuis Google Play",
       "installDescription": "Vous pouvez le faire dès maintenant, où que vous soyez.",
       "openGooglePlay": "Ouvrir Google Play",
       "cantUseGooglePlay": "Je ne peux pas utiliser Google Play"
     },
     "download": {
-      "title": "Installez la nouvelle app Orca",
+      "title": "Installez la nouvelle app ZGFA",
       "description": "Cette app fonctionne toujours, mais les mises à jour et correctifs de sécurité arrivent désormais par la nouvelle app. Le changement ne prend que quelques minutes.",
       "installTitle": "Téléchargez la nouvelle app",
       "installDescription": "Si votre téléphone le demande, autorisez votre navigateur à installer des apps.",
@@ -260,7 +260,7 @@
       "keepThisVersionNote": "Vous ne recevrez plus les correctifs de sécurité. Nous vous le rappellerons dans une semaine."
     },
     "pairTitle": "Appairez-la avec votre ordinateur",
-    "pairDescription": "Dans Orca sur votre ordinateur, allez dans Paramètres → Mobile et scannez le code.",
+    "pairDescription": "Dans ZGFA sur votre ordinateur, allez dans Paramètres → Mobile et scannez le code.",
     "deleteTitle": "Supprimez cette app",
     "deleteDescription": "Une fois que la nouvelle app affiche vos agents. D'ici là, continuez d'utiliser celle-ci.",
     "dataKept": "Vos agents, discussions et espaces de travail sont enregistrés sur votre ordinateur : vous les retrouverez tous dans la nouvelle app.",
@@ -308,7 +308,7 @@
       "typingFailed": "La saisie n’est pas parvenue à la page"
     },
     "stream": {
-      "updateApp": "Mettez à jour l'app Orca pour diffuser ici les onglets du navigateur.",
+      "updateApp": "Mettez à jour l'app ZGFA pour diffuser ici les onglets du navigateur.",
       "hostCannotStream": "Cet hôte ne peut pas diffuser ici les onglets du navigateur.",
       "checking": "Vérification de la prise en charge de la diffusion du navigateur de l'ordinateur.",
       "pageUnavailable": "La page du navigateur n'est pas encore disponible.",
@@ -320,13 +320,13 @@
       "connectionNotSecure": "La connexion n'est pas sécurisée",
       "certificateNameMismatch": "Le certificat ne correspond pas à {{value0}}.",
       "certificateDateInvalid": "Le certificat de {{value0}} n'est pas valide à la date et à l'heure actuelles.",
-      "certificateAuthorityInvalid": "Orca ne fait pas confiance à l'autorité qui a émis le certificat de {{value0}}.",
-      "certificateVerificationFailed": "Orca n'a pas pu vérifier le certificat de {{value0}}.",
+      "certificateAuthorityInvalid": "ZGFA ne fait pas confiance à l'autorité qui a émis le certificat de {{value0}}.",
+      "certificateVerificationFailed": "ZGFA n'a pas pu vérifier le certificat de {{value0}}.",
       "proceedUnsafe": "Continuer quand même (non sécurisé)",
       "connecting": "Connexion…",
       "certificateChallengeExpired": "Cette approbation de certificat a expiré. Rechargez la page pour en demander une nouvelle.",
       "certificateChallengeChanged": "La demande de certificat a changé. Rechargez la page et examinez le nouvel avertissement.",
-      "certificateProceedFailed": "Orca n'a pas pu approuver cette demande de certificat. Rechargez la page et réessayez.",
+      "certificateProceedFailed": "ZGFA n'a pas pu approuver cette demande de certificat. Rechargez la page et réessayez.",
       "certificateChallengeUnavailable": "Cette demande de certificat n'est plus disponible. Rechargez la page pour en demander une nouvelle."
     },
     "pagePrompt": {
@@ -455,7 +455,7 @@
       "copyFailed": "Impossible de copier l'image",
       "saveFailed": "Impossible d'enregistrer l'image",
       "shareFailed": "Impossible de partager l'image",
-      "photosAccessDenied": "Autorisez Orca à ajouter des photos dans Réglages",
+      "photosAccessDenied": "Autorisez ZGFA à ajouter des photos dans Réglages",
       "imageTooLarge": "Cette image est trop volumineuse",
       "previousImage": "Image précédente",
       "nextImage": "Image suivante"
@@ -535,30 +535,30 @@
     },
     "orcaStop": {
       "canContinue": "Vous pouvez continuer dans cette conversation.",
-      "crash": "Orca sur {{machine}} s'est arrêté de manière inattendue pendant que cette réponse était en cours.",
-      "quit": "Orca sur {{machine}} a été fermé pendant que cette réponse était en cours.",
+      "crash": "ZGFA sur {{machine}} s'est arrêté de manière inattendue pendant que cette réponse était en cours.",
+      "quit": "ZGFA sur {{machine}} a été fermé pendant que cette réponse était en cours.",
       "reboot": "{{machine}} a redémarré pendant cette réponse.",
       "rebootUnnamed": "Le serveur distant a redémarré pendant cette réponse.",
-      "remote": "Orca sur {{machine}} s'est arrêté pendant que cette réponse était en cours.",
+      "remote": "ZGFA sur {{machine}} s'est arrêté pendant que cette réponse était en cours.",
       "unnamedServer": "le serveur distant",
-      "update": "Orca sur {{machine}} a redémarré pour une mise à jour pendant que cette réponse était en cours."
+      "update": "ZGFA sur {{machine}} a redémarré pour une mise à jour pendant que cette réponse était en cours."
     },
     "interruptedContinue": {
       "failed": "Impossible de poursuivre cette conversation. Réessayez ou envoyez un message.",
       "explanation": "Continuez, et l'agent vérifiera d'abord si sa dernière étape s'est terminée."
     },
     "restartNote": {
-      "continued": "Orca a demandé à cet agent de poursuivre après un redémarrage. Votre propre message n'a pas été renvoyé.",
-      "refused": "Orca n'a pas pu poursuivre ce chat après le redémarrage. Envoyez un message pour le poursuivre.",
-      "unconfirmed": "Orca a demandé à cet agent de poursuivre après le redémarrage, mais n'a pas pu confirmer qu'il l'a fait. Vérifiez sa dernière réponse avant d'envoyer un autre message.",
-      "notConnected": "Orca n'a pas pu reconnecter ce chat après le redémarrage et n'a donc pas demandé à l'agent de poursuivre."
+      "continued": "ZGFA a demandé à cet agent de poursuivre après un redémarrage. Votre propre message n'a pas été renvoyé.",
+      "refused": "ZGFA n'a pas pu poursuivre ce chat après le redémarrage. Envoyez un message pour le poursuivre.",
+      "unconfirmed": "ZGFA a demandé à cet agent de poursuivre après le redémarrage, mais n'a pas pu confirmer qu'il l'a fait. Vérifiez sa dernière réponse avant d'envoyer un autre message.",
+      "notConnected": "ZGFA n'a pas pu reconnecter ce chat après le redémarrage et n'a donc pas demandé à l'agent de poursuivre."
     },
     "sendError": {
       "dismiss": "Ignorer"
     },
     "permission": {
       "needsAccessTo": "Accès nécessaire à : ",
-      "newerVersionRequired": "Cette demande nécessite une version plus récente d'Orca.",
+      "newerVersionRequired": "Cette demande nécessite une version plus récente d'ZGFA.",
       "planFile": "Fichier du plan : {{filePath}}",
       "reason": "Motif : "
     },
@@ -589,7 +589,7 @@
       "waitingFor": "Sera envoyé au retour de {{host}}",
       "waiting": "Sera envoyé au retour de l'ordinateur",
       "behind": "En attente — un message précédent requiert votre attention",
-      "closed": "Non envoyé avant la fermeture d'Orca"
+      "closed": "Non envoyé avant la fermeture d'ZGFA"
     },
     "receipt": {
       "cancelled": "Annulé",
@@ -854,9 +854,9 @@
       "autoContinueCancel": "Ne pas reprendre",
       "statusResetAt": "Réinitialisé à {{time}}",
       "statusResetsAt": "Réinitialisation à {{time}}",
-      "statusContinuesShortly": "Orca reprendra sous peu",
-      "statusContinuesThen": "Orca reprendra à ce moment-là",
-      "statusWontContinue": "Orca ne reprendra pas automatiquement"
+      "statusContinuesShortly": "ZGFA reprendra sous peu",
+      "statusContinuesThen": "ZGFA reprendra à ce moment-là",
+      "statusWontContinue": "ZGFA ne reprendra pas automatiquement"
     },
     "useImageUpload": {
       "attachFailed": "Échec de l'ajout",
@@ -920,10 +920,10 @@
       "historyLimit": "Cette conversation est trop longue pour y revenir. Rien n'a été modifié.",
       "providerRefused": "L'agent n'a pas pu revenir à ce message.",
       "proofMismatch": "L'historique de l'agent ne correspondait pas à ce chat. Vérifiez la conversation avant de continuer.",
-      "outcomeUnknown": "Orca n'a pas pu confirmer si la conversation est revenue à un message antérieur. Orca vérifie la conversation avant l'envoi de votre prochain message.",
-      "refused": "Orca n'a pas pu revenir à ce message. Vérifiez la conversation avant de continuer.",
+      "outcomeUnknown": "ZGFA n'a pas pu confirmer si la conversation est revenue à un message antérieur. ZGFA vérifie la conversation avant l'envoi de votre prochain message.",
+      "refused": "ZGFA n'a pas pu revenir à ce message. Vérifiez la conversation avant de continuer.",
       "unavailable": "Attendez que le chat finisse de se connecter.",
-      "outcomeUnknownReturned": "Orca n'a pas pu confirmer si la conversation est revenue à ce message. Votre message est de retour dans le composer, et Orca vérifie la conversation avant l'envoi de votre prochain message.",
+      "outcomeUnknownReturned": "ZGFA n'a pas pu confirmer si la conversation est revenue à ce message. Votre message est de retour dans le composer, et ZGFA vérifie la conversation avant l'envoi de votre prochain message.",
       "timeout": "Le chat ne s'est pas actualisé après le retour à ce message. Rouvrez-le pour voir les derniers échanges.",
       "pending": "Attendez que la conversation revienne au message antérieur."
     },
@@ -1045,7 +1045,7 @@
           "guideHere": "Me guider ici",
           "guideBrowser": "Me guider dans mon navigateur",
           "doItNote": "{{bot}} fait les clics à votre place",
-          "guideHereNote": "Vous cliquez, dans Orca",
+          "guideHereNote": "Vous cliquez, dans ZGFA",
           "guideBrowserNote": "Vous cliquez, dans votre navigateur"
         },
         "notNow": "Pas maintenant",
@@ -1072,7 +1072,7 @@
         "connect": {
           "titleAccount": "Se connecter pour relier {{email}}",
           "title": "Se connecter pour relier le compte",
-          "onComputer": "Connectez-vous à Google dans Orca sur votre ordinateur.",
+          "onComputer": "Connectez-vous à Google dans ZGFA sur votre ordinateur.",
           "signIn": "Se connecter à Google"
         },
         "movedDown": "La suite est plus bas.",
@@ -1082,7 +1082,7 @@
         },
         "copied": "Copié. Envoyez-le à votre administrateur Google.",
         "action": {
-          "onComputer": "Pour « {{action}} », utilisez Orca sur votre ordinateur.",
+          "onComputer": "Pour « {{action}} », utilisez ZGFA sur votre ordinateur.",
           "makeNewKey": "Créer une nouvelle clé",
           "importKey": "Importer un fichier de clé",
           "allow": "Autoriser {{services}}",
@@ -1132,7 +1132,7 @@
           },
           "branding": {
             "start": "Cliquez sur <b>Commencer</b>.",
-            "name": "Nom de l’application : <b>Orca</b>, et votre adresse e-mail comme adresse d’assistance.",
+            "name": "Nom de l’application : <b>ZGFA</b>, et votre adresse e-mail comme adresse d’assistance.",
             "external": "Audience : <b>Externe</b>.",
             "internal": "Audience : <b>Interne</b>.",
             "either": "Audience : <b>Externe</b> pour un compte Gmail, <b>Interne</b> pour un compte professionnel.",
@@ -1151,7 +1151,7 @@
           "client": {
             "type": "Type d’application : <b>Application de bureau</b>, puis <b>Créer</b>.",
             "agent": "Si vous voyez <b>Utiliser ce client pour un agent basé sur l’IA</b>, cochez-le.",
-            "download": "Cliquez sur <b>Télécharger le fichier JSON</b>. Orca enregistre la clé."
+            "download": "Cliquez sur <b>Télécharger le fichier JSON</b>. ZGFA enregistre la clé."
           }
         },
         "blocker": {
@@ -1159,7 +1159,7 @@
           "stopped": "Configuration arrêtée.",
           "paused": "La configuration s’est mise en pause à l’étape « {{step}} ». Tout ce qui a été fait est enregistré.",
           "yourTurn": "À vous : {{step}}.",
-          "noKey": "Orca a d’abord besoin de la clé de l’app.",
+          "noKey": "ZGFA a d’abord besoin de la clé de l’app.",
           "keyGone": "La clé de cette app ne fonctionne plus : elle a été supprimée dans Google Cloud.",
           "keyOtherProject": "La clé enregistrée est pour le projet {{keyProject}}, pas {{project}}.",
           "otherAccount": "Vous vous êtes connecté en tant que {{signedIn}} ; cette configuration était pour {{wanted}}.",
@@ -1167,7 +1167,7 @@
           "needsPermission": "Presque terminé : autorisez {{services}}. Google affiche une case pour chacun ; cochez-les toutes.",
           "apiOff": "Désactivé dans Google Cloud : {{services}}.",
           "adminBlocked": "L’administrateur Google de votre entreprise a bloqué {{services}}.",
-          "checkFailed": "Orca n’a pas pu vérifier {{services}}."
+          "checkFailed": "ZGFA n’a pas pu vérifier {{services}}."
         },
         "ownerStep": "Étape {{step}} sur 3",
         "adminRequest": "Veuillez définir cette app Google comme « Fiable » dans la console d’administration (Sécurité › Commandes des API › Gérer l’accès des applications tierces) : {{clientId}}"
@@ -1179,7 +1179,7 @@
         "stayed": "Toujours dans {{app}} : {{things}}. Rien n’a été modifié dans {{app}}.",
         "unchanged": "Rien n’a été modifié dans {{app}}.",
         "paused": "Les automatisations sont en pause pour que rien ne s’exécute deux fois. Activez-les une fois l’ancien bot désactivé dans {{app}}.",
-        "soulOnComputer": "Ouvrez l’âme et la mémoire dans Orca sur votre ordinateur."
+        "soulOnComputer": "Ouvrez l’âme et la mémoire dans ZGFA sur votre ordinateur."
       },
       "importPlan": {
         "comes": "À importer",
@@ -1207,8 +1207,8 @@
         "checkAgain": "Revérifier",
         "connectTitle": "Connecter {{app}}",
         "connecting": "En attente de la fin de votre connexion dans le navigateur",
-        "connectKeyNote": "Ouvre Composio pour saisir votre clé API {{app}}. Composio la conserve, pas Orca.",
-        "connectNote": "Ouvre la connexion à {{app}} depuis Composio dans votre navigateur. Composio conserve cette connexion, pas Orca.",
+        "connectKeyNote": "Ouvre Composio pour saisir votre clé API {{app}}. Composio la conserve, pas ZGFA.",
+        "connectNote": "Ouvre la connexion à {{app}} depuis Composio dans votre navigateur. Composio conserve cette connexion, pas ZGFA.",
         "signInOnComposio": "Connectez-vous à {{app}} sur la page de Composio.",
         "openAgain": "Rouvrir",
         "cancel": "Annuler",
@@ -1218,10 +1218,10 @@
         "byHandPaste": "Dans Composio, ouvrez les paramètres de votre projet, puis Webhooks, et collez-la.",
         "byHandOpen": "Ouvrir Composio",
         "byHandDone": "Terminé",
-        "byHandDoneNote": "Orca active ensuite {{trigger}} et enregistre le secret de signature de Composio.",
+        "byHandDoneNote": "ZGFA active ensuite {{trigger}} et enregistre le secret de signature de Composio.",
         "eventsTitle": "Faire appeler {{bot}} par Composio sur {{trigger}}",
         "eventsReplaceNote": "Votre projet Composio envoie déjà ses événements à une autre adresse. Cette configuration les envoie ici à la place, et cette adresse ne les reçoit plus.",
-        "eventsOneAddressNote": "Orca active {{trigger}} pour votre connexion. Les événements de votre projet Composio arrivent dans Orca à une seule adresse, et chacun est transmis au bot concerné.",
+        "eventsOneAddressNote": "ZGFA active {{trigger}} pour votre connexion. Les événements de votre projet Composio arrivent dans ZGFA à une seule adresse, et chacun est transmis au bot concerné.",
         "eventsDone": "✓ Configuré",
         "eventsChosenByHand": "Configuration dans Composio",
         "eventsReplace": "Remplacer et configurer",
@@ -1248,7 +1248,7 @@
         "goneDetail": "Reconfigurez-la depuis les Outils du bot.",
         "readyAs": "En tant que {{label}}. Vos connexions aux apps sont conservées par Composio.",
         "custody": "Vos connexions aux apps sont conservées par Composio.",
-        "browseOnComputer": "Parcourez d’autres apps depuis les Outils du bot dans Orca sur votre ordinateur.",
+        "browseOnComputer": "Parcourez d’autres apps depuis les Outils du bot dans ZGFA sur votre ordinateur.",
         "browse": "Parcourir d’autres apps"
       },
       "webhookSetup": {
@@ -1364,7 +1364,7 @@
       "pasteHint": "Lorsque le navigateur arrive sur une page qui ne se charge pas, copiez son adresse et collez-la ici.",
       "manage": "Gérer les serveurs MCP",
       "stillFailing": "Échoue toujours après la reconnexion.",
-      "needsNewerOrca": "Mettez à jour Orca sur {{host}} pour gérer les serveurs MCP ici."
+      "needsNewerOrca": "Mettez à jour ZGFA sur {{host}} pour gérer les serveurs MCP ici."
     },
     "agentMessage": {
       "open": "Ouvrir {{name}}",
@@ -1407,7 +1407,7 @@
     "offline": {
       "waitingFor": "En attente de {{host}}",
       "waiting": "En attente de l'hôte",
-      "message": "Vérifiez que l'hôte n'est pas en veille et qu'Orca est en cours d'exécution.",
+      "message": "Vérifiez que l'hôte n'est pas en veille et qu'ZGFA est en cours d'exécution.",
       "reconnect": "Reconnecter"
     },
     "noMatch": {
@@ -1457,7 +1457,7 @@
       "repair": "Appairer à nouveau"
     },
     "desktopLinkPairing": {
-      "message": "Ce téléphone a été appairé avec un lien destiné à une autre app Orca, ses discussions sont donc masquées. Appairez-le à nouveau avec le code dans Paramètres → Mobile sur votre ordinateur, ou exécutez orca pair --mobile sur votre serveur.",
+      "message": "Ce téléphone a été appairé avec un lien destiné à une autre app ZGFA, ses discussions sont donc masquées. Appairez-le à nouveau avec le code dans Paramètres → Mobile sur votre ordinateur, ou exécutez orca pair --mobile sur votre serveur.",
       "repair": "Appairer à nouveau",
       "title": "Les discussions sont masquées sur ce téléphone"
     },
@@ -1660,7 +1660,7 @@
     },
     "jiraConnectPrompt": {
       "checkAgain": "Revérifier",
-      "connectHint": "Ajoutez votre site Jira dans Orca sur votre ordinateur, sous Paramètres → Intégrations, puis revérifiez.",
+      "connectHint": "Ajoutez votre site Jira dans ZGFA sur votre ordinateur, sous Paramètres → Intégrations, puis revérifiez.",
       "connectOnDesktop": "Connecter Jira sur votre ordinateur",
       "credentialUnreadable": "Les identifiants Jira sont enregistrés mais illisibles : {{credentialError}}",
       "connectTitle": "Connecter votre compte Jira",
@@ -1745,21 +1745,21 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "Retour aux hôtes",
-      "getVersion": "Obtenir Orca {{version}}",
-      "mobileTooOldAppStore": "Cet hôte nécessite une version plus récente d'Orca Mobile. Mettez Orca Mobile à jour depuis l'App Store, puis réessayez de vous connecter à cet hôte.",
-      "mobileTooOldGooglePlay": "Cet hôte nécessite une version plus récente d'Orca Mobile. Mettez Orca Mobile à jour depuis Google Play, puis réessayez de vous connecter à cet hôte.",
-      "mobileTooOldGitHubReleases": "Cet hôte nécessite une version plus récente d'Orca Mobile. Mettez Orca Mobile à jour depuis GitHub Releases, puis réessayez de vous connecter à cet hôte.",
+      "getVersion": "Obtenir ZGFA {{version}}",
+      "mobileTooOldAppStore": "Cet hôte nécessite une version plus récente d'ZGFA Mobile. Mettez ZGFA Mobile à jour depuis l'App Store, puis réessayez de vous connecter à cet hôte.",
+      "mobileTooOldGooglePlay": "Cet hôte nécessite une version plus récente d'ZGFA Mobile. Mettez ZGFA Mobile à jour depuis Google Play, puis réessayez de vous connecter à cet hôte.",
+      "mobileTooOldGitHubReleases": "Cet hôte nécessite une version plus récente d'ZGFA Mobile. Mettez ZGFA Mobile à jour depuis GitHub Releases, puis réessayez de vous connecter à cet hôte.",
       "openAppStore": "Ouvrir l'App Store",
       "openGooglePlay": "Ouvrir Google Play",
       "openGitHubReleases": "Ouvrir GitHub Releases",
       "refreshRecoveryNote": "Si ce message persiste, supprimez cet hôte et appairez-le à nouveau.",
       "refreshWorkspaceBody": "La version de l'espace de travail en cache pour cet hôte est antérieure à celle attendue par l'hôte. Reconnectez-vous à cet hôte pour télécharger la version actuelle.",
       "refreshWorkspaceTitle": "Actualiser l'espace de travail mobile",
-      "updateMobileTitle": "Mettre à jour Orca Mobile",
+      "updateMobileTitle": "Mettre à jour ZGFA Mobile",
       "updateRecoveryNote": "Déjà à jour ? Revenez à l'écran Hôtes et actualisez la connexion. Si ce message persiste, supprimez cet hôte et appairez-le à nouveau.",
-      "workspaceNeedsUpdateAppStore": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'Orca Mobile. Mettez Orca Mobile à jour depuis l'App Store, puis réessayez de vous connecter à cet hôte.",
-      "workspaceNeedsUpdateGooglePlay": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'Orca Mobile. Mettez Orca Mobile à jour depuis Google Play, puis réessayez de vous connecter à cet hôte.",
-      "workspaceNeedsUpdateGitHubReleases": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'Orca Mobile. Mettez Orca Mobile à jour depuis GitHub Releases, puis réessayez de vous connecter à cet hôte."
+      "workspaceNeedsUpdateAppStore": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'ZGFA Mobile. Mettez ZGFA Mobile à jour depuis l'App Store, puis réessayez de vous connecter à cet hôte.",
+      "workspaceNeedsUpdateGooglePlay": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'ZGFA Mobile. Mettez ZGFA Mobile à jour depuis Google Play, puis réessayez de vous connecter à cet hôte.",
+      "workspaceNeedsUpdateGitHubReleases": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'ZGFA Mobile. Mettez ZGFA Mobile à jour depuis GitHub Releases, puis réessayez de vous connecter à cet hôte."
     },
     "richMarkdownEditor": {
       "imageUrl": "URL de l'image",
@@ -2071,7 +2071,7 @@
       "disconnected": "Déconnecté",
       "hostFallback": "Hôte",
       "hostOffline": "{{host}} est hors ligne",
-      "hostOfflineDetail": "Vérifiez que l'ordinateur n'est pas en veille, qu'Orca est en cours d'exécution et que vous êtes connecté",
+      "hostOfflineDetail": "Vérifiez que l'ordinateur n'est pas en veille, qu'ZGFA est en cours d'exécution et que vous êtes connecté",
       "labelWithHint": "{{label}} — {{hint}}",
       "pairingInvalid": "Appairage invalide — refaites l'appairage avec votre ordinateur",
       "relayAccessRefreshDetail": "Connectez-vous une fois sur le même réseau que {{host}} pour renouveler l'accès Relay. Si Relay refuse encore, refaites l'appairage",
@@ -2080,7 +2080,7 @@
       "relayAccessRefused": "Relay a refusé l'accès pour {{host}}",
       "relayConnectFailed": "Connexion impossible via Relay",
       "relayUnreachable": "Impossible de joindre Relay",
-      "signInDetail": "Connectez-vous à Orca sur votre ordinateur pour rétablir la connexion",
+      "signInDetail": "Connectez-vous à ZGFA sur votre ordinateur pour rétablir la connexion",
       "signInRequired": "Connexion requise sur {{host}}",
       "tailscaleHint": "vérifiez Tailscale"
     },
@@ -2124,7 +2124,7 @@
         "reconnecting": "Reconnexion",
         "authFailed": "Nouvel appairage requis"
       },
-      "sendReport": "Envoyer le rapport à Orca",
+      "sendReport": "Envoyer le rapport à ZGFA",
       "sendHint": "Expurgé : jamais de contenu de terminal ni d'identifiants.",
       "connectionLog": "Journal de connexion",
       "pickComputer": "Journal de connexion de {{name}}, choisir un ordinateur",
@@ -2151,25 +2151,25 @@
       "title": "Mises à jour des espaces de travail"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "Vérifiez que les paramètres système autorisent les notifications Orca et que le mode Concentration ou Ne pas déranger est désactivé.",
+      "allowNotifications": "Vérifiez que les paramètres système autorisent les notifications ZGFA et que le mode Concentration ou Ne pas déranger est désactivé.",
       "checkTailnet": "Vérifiez que l'ordinateur n'est pas en veille et apparaît connecté à votre tailnet.",
       "disableVpn": "Désactivez ce VPN ou activez le routage fractionné / « Autoriser le LAN ».",
       "notificationsIssue": "Les notifications n'arrivent pas",
       "wifiIssue": "Pas sur le même Wi-Fi",
-      "desktopIssue": "Orca n'est pas lancé sur l'ordinateur",
+      "desktopIssue": "ZGFA n'est pas lancé sur l'ordinateur",
       "timeoutIssue": "La connexion expire",
       "tailscaleIssue": "Tailscale ne parvient pas à joindre l'ordinateur",
       "vpnIssue": "Un autre VPN est activé",
       "firewallIssue": "Le port {{port}} est bloqué",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "Les adresses d'hôte comme 100.x.x.x ou *.ts.net passent par Tailscale — laissez-le ACTIVÉ.",
-      "macosFirewall": "macOS : Réglages Système → Réseau → Pare-feu — autorisez Orca.",
+      "macosFirewall": "macOS : Réglages Système → Réseau → Pare-feu — autorisez ZGFA.",
       "notificationNetwork": "Essayez les données mobiles ou un autre réseau Wi-Fi. Si les alertes arrivent après ce changement, votre réseau retarde peut-être leur réception.",
-      "openDesktop": "Orca doit être ouvert sur votre ordinateur pour accepter les connexions.",
+      "openDesktop": "ZGFA doit être ouvert sur votre ordinateur pour accepter les connexions.",
       "pairAfterUpdate": "Après une mise à jour, vous devrez peut-être refaire l'appairage via un QR code.",
       "reconnectWifi": "Essayez de reconnecter les deux appareils au WiFi.",
       "restartBothApps": "Redémarrez les deux applications si les dépassements de délai persistent.",
-      "restartDesktop": "Essayez de redémarrer Orca — le serveur compagnon démarre au lancement.",
+      "restartDesktop": "Essayez de redémarrer ZGFA — le serveur compagnon démarre au lancement.",
       "restartTailscale": "Sous iOS/Android, le tunnel peut se bloquer sans avertissement : désactivez puis réactivez Tailscale dans l'application Tailscale.",
       "restrictedNetwork": "Les réseaux d'entreprise ou d'établissement scolaire peuvent bloquer le P2P — essayez un point d'accès personnel.",
       "retryHost": "Revenez à la liste des hôtes et touchez votre hôte pour réessayer.",
@@ -2178,7 +2178,7 @@
       "updateTailscale": "Mettez à jour l'application Tailscale — les versions récentes corrigent des bugs de reconnexion.",
       "vpnRouting": "Les VPN autres que Tailscale peuvent acheminer le trafic local via un serveur distant.",
       "wifiSignal": "Vérifiez la puissance du signal WiFi sur votre téléphone.",
-      "windowsFirewall": "Windows : Pare-feu Windows Defender → Autoriser une application — autorisez Orca sur les réseaux privés."
+      "windowsFirewall": "Windows : Pare-feu Windows Defender → Autoriser une application — autorisez ZGFA sur les réseaux privés."
     },
     "troubleshootView": {
       "commonIssues": "Problèmes courants",
@@ -2255,15 +2255,15 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "La dictée est déjà utilisée sur l'ordinateur ou un autre téléphone. Mettez à jour Orca sur l'ordinateur pour dicter depuis plusieurs appareils à la fois.",
+      "alreadyActive": "La dictée est déjà utilisée sur l'ordinateur ou un autre téléphone. Mettez à jour ZGFA sur l'ordinateur pour dicter depuis plusieurs appareils à la fois.",
       "cloudModelNeedsKey": "Nécessite une clé OpenAI",
       "deleteFailed": "Impossible de supprimer le modèle",
-      "desktopUpdateRequired": "Mettez à jour l'application Orca sur l'ordinateur appairé pour utiliser les paramètres vocaux du mobile.",
+      "desktopUpdateRequired": "Mettez à jour l'application ZGFA sur l'ordinateur appairé pour utiliser les paramètres vocaux du mobile.",
       "downloadFailed": "Impossible de démarrer le téléchargement",
       "loadFailed": "Impossible de charger les modèles de dictée",
       "modelBusy": "Un autre appareil dicte avec un modèle vocal différent. Réessayez quand il aura terminé.",
       "repairRequired": "Appairez à nouveau ce téléphone avec l'ordinateur pour utiliser la dictée.",
-      "serverUpdateRequired": "Mettez à jour Orca sur ce serveur pour utiliser la dictée vocale.",
+      "serverUpdateRequired": "Mettez à jour ZGFA sur ce serveur pour utiliser la dictée vocale.",
       "sessionLimit": "Trop d'appareils dictent sur cet ordinateur. Réessayez quand l'un d'eux aura terminé.",
       "sessionLost": "La dictée a perdu sa connexion à l'ordinateur. Réessayez.",
       "updateFailed": "Impossible de mettre à jour les paramètres de dictée"
@@ -2377,7 +2377,7 @@
       "share": "Partager",
       "shareFailed": "Impossible de partager {{name}}",
       "shareTooLarge": "Les fichiers de plus de 256 Mo ne peuvent pas être partagés depuis le téléphone",
-      "shareHostOutdated": "Mettez à jour Orca là où ce workspace s’exécute pour partager des fichiers",
+      "shareHostOutdated": "Mettez à jour ZGFA là où ce workspace s’exécute pour partager des fichiers",
       "uploadHere": "Importer ici",
       "uploadFiles": "Importer des fichiers",
       "noFreeCopyName": "Aucun nom libre pour une copie de {{name}}"
@@ -2492,7 +2492,7 @@
       "open": "Ouvrir le PDF",
       "openFailed": "Impossible d'ouvrir ce PDF",
       "opening": "Ouverture du PDF…",
-      "updateRequired": "Mettez à jour Orca Mobile pour ouvrir des PDF.",
+      "updateRequired": "Mettez à jour ZGFA Mobile pour ouvrir des PDF.",
       "needsNewerOrca": "L’ouverture des PDF nécessite une version plus récente."
     },
     "unsavedEditsOffer": {
@@ -2509,14 +2509,14 @@
   },
   "home": {
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "Ignorer la mise à jour Orca {{version}}",
+      "dismissAccessibilityLabel": "Ignorer la mise à jour ZGFA {{version}}",
       "update": "Mettre à jour",
-      "title": "Orca {{version}} est disponible",
-      "updateAccessibilityLabel": "Orca {{version}} est disponible, touchez pour mettre à jour"
+      "title": "ZGFA {{version}} est disponible",
+      "updateAccessibilityLabel": "ZGFA {{version}} est disponible, touchez pour mettre à jour"
     },
     "emptyState": {
       "connectComputer": "Connectez votre ordinateur",
-      "openSettingsMobile": "Ouvrez Orca sur votre ordinateur, puis Paramètres → Mobile."
+      "openSettingsMobile": "Ouvrez ZGFA sur votre ordinateur, puis Paramètres → Mobile."
     },
     "automationsTab": {
       "connectDesktop": "Connectez {{desktop}} pour afficher et exécuter des automatisations.",
@@ -2584,10 +2584,10 @@
     "bots": {
       "noBotsTitle": "Aucun bot pour l’instant",
       "seeAll": "Voir tous les bots",
-      "offOneBody": "Pour les activer, ouvrez Orca sur {{host}} et allez dans Paramètres › Bots › Activer les bots.",
-      "offServerBody": "Pour les activer, ouvrez Orca sur {{desktop}} et allez dans Paramètres › Bots › Activer les bots sur {{host}}.",
+      "offOneBody": "Pour les activer, ouvrez ZGFA sur {{host}} et allez dans Paramètres › Bots › Activer les bots.",
+      "offServerBody": "Pour les activer, ouvrez ZGFA sur {{desktop}} et allez dans Paramètres › Bots › Activer les bots sur {{host}}.",
       "offManyTitle": "Les bots sont désactivés sur vos ordinateurs",
-      "offManyBody": "Pour les activer, ouvrez Orca sur chaque ordinateur et allez dans Paramètres › Bots › Activer les bots.",
+      "offManyBody": "Pour les activer, ouvrez ZGFA sur chaque ordinateur et allez dans Paramètres › Bots › Activer les bots.",
       "waits": {
         "questions_one": "{{count}} question",
         "questions_many": "{{count}} questions",
@@ -2630,8 +2630,8 @@
       "connectionPreview": "Connexion à {{endpoint}}",
       "updateStepsServiceManager": "Mettez-le à jour avec son gestionnaire de paquets ou de services.",
       "updateStepsSourceCheckout": "Mettez-le à jour depuis son checkout des sources.",
-      "updateStepsServer": "Mettez à jour Orca sur le serveur, puis redémarrez-le.",
-      "orcaVersion": "Version d'Orca",
+      "updateStepsServer": "Mettez à jour ZGFA sur le serveur, puis redémarrez-le.",
+      "orcaVersion": "Version d'ZGFA",
       "computerNotFound": "Cet hôte n'est pas enregistré sur ce téléphone.",
       "goBack": "Précédent",
       "name": "Nom",
@@ -2641,7 +2641,7 @@
       "couldNotSave": "Impossible d'enregistrer l'hôte.",
       "save": "Enregistrer",
       "removeComputer": "Supprimer l'hôte",
-      "updateStepsDesktop": "Sur l'ordinateur, ouvrez Orca et recherchez des mises à jour."
+      "updateStepsDesktop": "Sur l'ordinateur, ouvrez ZGFA et recherchez des mises à jour."
     },
     "updates": {
       "cliFailedTitle": "Échec de la mise à jour de {{product}}",
@@ -2662,17 +2662,17 @@
       "title": "Mises à jour",
       "updateAll": "Tout mettre à jour",
       "doneNote": "Les lignes mises à jour disparaîtront de la liste à la prochaine ouverture de cet écran.",
-      "orca": "Orca",
+      "orca": "ZGFA",
       "updatingTo": "Mise à jour vers {{version}}…",
       "hide": "Masquer",
       "version": "Version",
-      "updateOrca": "Mettre Orca à jour",
-      "restarting": "Redémarrage d'Orca sur {{host}}…",
+      "updateOrca": "Mettre ZGFA à jour",
+      "restarting": "Redémarrage d'ZGFA sur {{host}}…",
       "notBack": "{{host}} n'est pas revenu en ligne",
       "mayStillInstall": "L'installation est peut-être encore en cours.",
       "checkAgain": "Revérifier",
       "couldntUpdate": "Impossible de mettre à jour",
-      "restartOrca": "Redémarrer Orca",
+      "restartOrca": "Redémarrer ZGFA",
       "downloading": "Téléchargement",
       "percent": "{{percent}} %",
       "download": "Télécharger",
@@ -2682,7 +2682,7 @@
       "failedDownload": "Le téléchargement a été interrompu.",
       "failedTimeout": "L'ordinateur ne donne plus de nouvelles de la mise à jour.",
       "failedOffline": "Connexion à l'ordinateur perdue.",
-      "impactUnknown": "Impossible de vérifier ce qui s'y exécute. Les agents et les terminaux exécutés par Orca lui-même s'arrêteront.",
+      "impactUnknown": "Impossible de vérifier ce qui s'y exécute. Les agents et les terminaux exécutés par ZGFA lui-même s'arrêteront.",
       "willRestart": "Vont redémarrer",
       "moreRestart": "{{number}} de plus",
       "sshTerminal": "Terminal SSH",
@@ -2694,10 +2694,10 @@
       "updateComputerFirst": "Mettez d’abord à jour {{computer}}"
     },
     "updateNotice": {
-      "toast": "Nécessite une version plus récente d'Orca sur {{host}}",
+      "toast": "Nécessite une version plus récente d'ZGFA sur {{host}}",
       "update": "Mettre à jour",
       "howToUpdate": "Comment mettre à jour",
-      "title": "Mettre à jour Orca sur {{host}}"
+      "title": "Mettre à jour ZGFA sur {{host}}"
     }
   },
   "hostScreen": {
@@ -2737,12 +2737,12 @@
       "ignoredNamesCount": "{{names}} +{{value0}}",
       "ignoredUnchecked": "Les fichiers ignorés n'ont pas pu être entièrement vérifiés",
       "removeTitle": "Retirer l'espace de travail",
-      "removeFolderMessage": "Retirer « {{name}} » d'Orca ? Le dossier sur le disque est conservé."
+      "removeFolderMessage": "Retirer « {{name}} » d'ZGFA ? Le dossier sur le disque est conservé."
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "Supprimer « {{name}} » ({{branch}}) ?",
-      "deleteDestroysEnvironment": "Cela détruit aussi l’environnement « {{environment}} » qu’Orca a créé pour lui, avec les modifications non validées et les terminaux en cours qui s’y trouvent.",
-      "deleteKeepsEnvironment": "L’environnement « {{environment}} » qu’Orca a créé pour lui continue de tourner : sa recette n’a pas d’étape de destruction.",
+      "deleteDestroysEnvironment": "Cela détruit aussi l’environnement « {{environment}} » qu’ZGFA a créé pour lui, avec les modifications non validées et les terminaux en cours qui s’y trouvent.",
+      "deleteKeepsEnvironment": "L’environnement « {{environment}} » qu’ZGFA a créé pour lui continue de tourner : sa recette n’a pas d’étape de destruction.",
       "pin": "Épingler",
       "removeHost": "Supprimer l'hôte",
       "removeHostMessage": "Supprimer « {{name}} » ? Vous pourrez l'appairer à nouveau plus tard.",
@@ -2766,7 +2766,7 @@
       "closed": "Fermée",
       "createdByAutomation": "Créé par automatisation",
       "createdByNamedAutomation": "Créé par l'automatisation « {{name}} »",
-      "createdFromCli": "Créé via Orca CLI",
+      "createdFromCli": "Créé via ZGFA CLI",
       "draft": "Brouillon",
       "merged": "Fusionnée",
       "openLink": "Ouvrir {{label}}",
@@ -2852,7 +2852,7 @@
       "hostNotFound": "Hôte introuvable"
     },
     "serverOwnPairing": {
-      "updateDesktop": "Mettez à jour Orca sur {{desktop}} pour que {{server}} reste joignable.",
+      "updateDesktop": "Mettez à jour ZGFA sur {{desktop}} pour que {{server}} reste joignable.",
       "failed": "Impossible de joindre {{server}}. Réessayez quand {{desktop}} n’est pas en veille.",
       "thisServer": "ce serveur",
       "keepReachable": "Garder {{server}} joignable",
@@ -2891,7 +2891,7 @@
       "loading": "Chargement"
     },
     "createdSetupReview": {
-      "hostUnsupported": "Approuvé. Mettez à jour Orca sur l'hôte de l'espace de travail pour exécuter le setup d'un espace de travail existant.",
+      "hostUnsupported": "Approuvé. Mettez à jour ZGFA sur l'hôte de l'espace de travail pour exécuter le setup d'un espace de travail existant.",
       "changedAgain": "Le setup n'a pas été exécuté : le fichier orca.yaml de cet espace de travail a de nouveau changé depuis que vous l'avez examiné.",
       "runFailed": "Impossible de lancer le setup."
     },
@@ -2904,7 +2904,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "Notifications de l'ordinateur",
-      "silentName": "Notifications silencieuses Orca"
+      "silentName": "Notifications silencieuses ZGFA"
     },
     "notificationDeliverySection": {
       "onlyWhenAgentNeedsInput": "Uniquement quand un agent a besoin de moi",
@@ -2933,7 +2933,7 @@
       "sessionViewTitle": "Comment ouvrir les sessions ?",
       "skipNotifications": "Ignorer les notifications pour le moment",
       "sessionViewLine": "Vous pouvez changer cela à tout moment dans Paramètres → Chat.",
-      "notificationsLine": "Le service de notifications push d'Orca avertit ce téléphone quand un agent termine ou a besoin de vous alors que votre ordinateur est inactif.",
+      "notificationsLine": "Le service de notifications push d'ZGFA avertit ce téléphone quand un agent termine ou a besoin de vous alors que votre ordinateur est inactif.",
       "useChatUi": "Utiliser le chat"
     }
   },
@@ -3341,8 +3341,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "Cette conversation {{agent}} est ouverte dans un chat. Actualisez l'historique des sessions pour l'ouvrir.",
-      "ownershipUnknown": "Orca n'a pas pu confirmer à qui appartient cette conversation {{agent}}. Actualisez l'historique des sessions et réessayez.",
-      "preparationRefused": "Orca n'a pas pu préparer cette conversation {{agent}}. Démarrez un nouveau chat pour continuer.",
+      "ownershipUnknown": "ZGFA n'a pas pu confirmer à qui appartient cette conversation {{agent}}. Actualisez l'historique des sessions et réessayez.",
+      "preparationRefused": "ZGFA n'a pas pu préparer cette conversation {{agent}}. Démarrez un nouveau chat pour continuer.",
       "prepareFailed": "Impossible de préparer cette ancienne session Codex. Réessayez de la reprendre."
     },
     "backgroundTask": {
@@ -3480,7 +3480,7 @@
       "forkOriginalLatestOnly": "{{agent}} ne peut créer une branche qu'à partir de la dernière réponse du chat d'origine. Ouvrez ce chat et créez une branche à partir de sa dernière réponse une fois qu'elle est terminée.",
       "forkOriginalLatestOnlyNamed": "{{agent}} ne peut créer une branche qu'à partir de la dernière réponse de « {{detail}} ». Ouvrez ce chat et créez une branche à partir de sa dernière réponse une fois qu'elle est terminée.",
       "accountSwitchInProgress": "La configuration de {{agent}} est en cours de modification sur cet hôte. Réessayez une fois l'opération terminée.",
-      "agentCommandNotRunnable": "{{agent}} : la Commande dans Paramètres → Agents doit être le chemin ou le nom d'un programme qu'Orca peut trouver, sans arguments ni variables. Modifiez-la ou réinitialisez-la.",
+      "agentCommandNotRunnable": "{{agent}} : la Commande dans Paramètres → Agents doit être le chemin ou le nom d'un programme qu'ZGFA peut trouver, sans arguments ni variables. Modifiez-la ou réinitialisez-la.",
       "agentCommandFailed": "La Commande de {{agent}} dans Réglages → Agents n’a pas lancé {{agent}} : {{detail}}. Modifiez-la ou réinitialisez-la.",
       "agentCommandNotSignedIn": "Connectez-vous à {{agent}} avec `{{loginCommand}}` sur l’ordinateur qui exécute ce chat.",
       "agentNotSignedIn": "Connectez-vous à {{agent}}.",
@@ -3544,16 +3544,16 @@
       "emptyMessage": "Ce message est vide, il n'a donc pas été envoyé.",
       "fullAccessAsRoot": "{{agent}} n'utilisera pas l'Accès complet tant qu'il s'exécute en tant que root. Choisissez une autre autorisation pour {{agent}} dans Paramètres → Agents pour l'ordinateur qui exécute ce chat, puis démarrez un nouveau chat.",
       "botToolsNeedStatusHooks": "Les bots {{agent}} ont besoin des Hooks de statut des agents : c'est grâce à eux que les outils d'un bot agissent en tant que ce bot. Activez-les pour {{agent}} dans Paramètres → Agents, puis démarrez une nouvelle discussion.",
-      "botToolsGatewayOutdated": "La passerelle de {{agent}} exécute encore une ancienne version du plugin Orca, donc les outils de ce bot ne peuvent pas agir en tant que ce bot. Exécutez `hermes gateway stop`, puis démarrez une nouvelle discussion.",
+      "botToolsGatewayOutdated": "La passerelle de {{agent}} exécute encore une ancienne version du plugin ZGFA, donc les outils de ce bot ne peuvent pas agir en tant que ce bot. Exécutez `hermes gateway stop`, puis démarrez une nouvelle discussion.",
       "historyInOtherAccount": "L'historique de ce chat se trouve dans un autre compte Claude. Revenez à ce compte pour le poursuivre.",
       "historyTooLarge": "L'historique de cette conversation est trop volumineux pour être restauré ici.",
-      "hostFault": "Orca a rencontré un problème, l'opération n'a donc pas abouti.",
-      "hostFaultTryAgain": "Orca a rencontré un problème, l'opération n'a donc pas abouti. Réessayez.",
-      "hostRestarted": "Orca a redémarré avant l'envoi de ce message.",
-      "hostStopped": "{{agent}} n'a jamais fini de démarrer, Orca l'a donc arrêté.",
+      "hostFault": "ZGFA a rencontré un problème, l'opération n'a donc pas abouti.",
+      "hostFaultTryAgain": "ZGFA a rencontré un problème, l'opération n'a donc pas abouti. Réessayez.",
+      "hostRestarted": "ZGFA a redémarré avant l'envoi de ce message.",
+      "hostStopped": "{{agent}} n'a jamais fini de démarrer, ZGFA l'a donc arrêté.",
       "interactiveAgentNotSignedIn": "Connectez-vous à {{agent}} en exécutant `{{loginCommand}}` puis en utilisant `{{slashCommand}}` sur l’ordinateur qui exécute ce chat.",
       "launchFolderMissing": "Le dossier dans lequel ce chat s'exécutait n'existe plus. Restaurez-le pour poursuivre ce chat.",
-      "launchPreparationFailed": "Orca n'a pas pu préparer le démarrage de {{agent}} sur l'ordinateur qui exécute ce chat.",
+      "launchPreparationFailed": "ZGFA n'a pas pu préparer le démarrage de {{agent}} sur l'ordinateur qui exécute ce chat.",
       "managedAccountEnvOverride": "Ce lancement de Claude définit ses propres variables de connexion Anthropic. Supprimez-les pour utiliser un compte Claude géré.",
       "managedAccountUnsupported": "Un compte Claude a été ajouté dans WSL, mais les chats Claude nécessitent un compte Claude sous Windows.",
       "modelUnavailable": "{{agent}} n'a pas pu utiliser {{detail}}. Choisissez un autre modèle, puis renvoyez le message.",
@@ -3586,7 +3586,7 @@
       "quitTerminalAgent": "Quittez cet agent pour continuer le chat ici.",
       "runCommandAgain": "Relancez /{{command}}.",
       "runCommandWhenDone": "Lancez /{{command}} quand il aura terminé.",
-      "runtimeNotInstalled": "{{agent}} n'est pas installé sur l'ordinateur qui exécute ce chat. Installez-le depuis le chat dans une version récente d'Orca.",
+      "runtimeNotInstalled": "{{agent}} n'est pas installé sur l'ordinateur qui exécute ce chat. Installez-le depuis le chat dans une version récente d'ZGFA.",
       "sendAgainToTryOnceMore": "Renvoyez votre message pour réessayer.",
       "sendToTryAgain": "Envoyez votre message pour réessayer.",
       "sessionNotRestored": "{{agent}} n'a pas pu rouvrir sa session précédente, cette discussion continue donc dans une nouvelle. {{agent}} ne se souvient pas des messages précédents.",
@@ -3611,7 +3611,7 @@
       "usageLimitWindowWeeklyModel": "hebdomadaire du modèle",
       "waitForBackgroundTasks": "Attendez la fin des tâches en arrière-plan.",
       "waitForStart": "Attendez que l'agent ait fini de démarrer.",
-      "writeFailed": "Orca n'a pas pu transmettre ce message à l'agent, il n'a donc pas été envoyé."
+      "writeFailed": "ZGFA n'a pas pu transmettre ce message à l'agent, il n'a donc pas été envoyé."
     },
     "fileReader": {
       "copyReviewNotes": "Copier les notes de revue",
@@ -3891,7 +3891,7 @@
     },
     "useCloseActions": {
       "closeFailed": "Impossible de fermer l’onglet. Réessayez.",
-      "closeFailedDesktopNotReady": "Impossible de fermer l’onglet. Orca est encore en cours de chargement sur votre ordinateur. Réessayez dans un instant.",
+      "closeFailedDesktopNotReady": "Impossible de fermer l’onglet. ZGFA est encore en cours de chargement sur votre ordinateur. Réessayez dans un instant.",
       "chatNameEmpty": "Le nom du chat ne peut pas être vide"
     },
     "useContentCreateActions": {
@@ -3917,7 +3917,7 @@
     },
     "useDiffReviewController": {
       "loadFailed": "Impossible de charger la revue",
-      "commitMissing": "Mettez à jour l'app Orca pour ouvrir ici les fichiers du commit.",
+      "commitMissing": "Mettez à jour l'app ZGFA pour ouvrir ici les fichiers du commit.",
       "missingWorktree": "Worktree manquant"
     },
     "useDiffReviewDiffLoading": {
@@ -3995,7 +3995,7 @@
       "liveInputInterrupted": "Saisie en direct interrompue. Le champ a été vidé ; vérifiez le terminal avant de continuer."
     },
     "useStartup": {
-      "wakeAgents": "Ouvrez Orca sur l'hôte pour réveiller les agents en veille."
+      "wakeAgents": "Ouvrez ZGFA sur l'hôte pour réveiller les agents en veille."
     },
     "useTerminalCreateActions": {
       "createFailed": "Échec de la création du terminal",
@@ -4030,10 +4030,10 @@
       "attachmentExpired": "Cette pièce jointe a expiré.",
       "backgroundTasksRunning": "Des tâches en arrière-plan sont encore en cours.",
       "cancelNotSaved": "Impossible d'annuler cette question ou cette demande d'approbation.",
-      "cannotRunHere": "Orca ne peut pas exécuter cet agent dans un chat ici.",
-      "capacity": "Orca sur l'ordinateur qui exécute ce chat a atteint une limite de requêtes. Mettez à jour Orca sur cet ordinateur, puis réessayez.",
-      "chatNotFound": "Orca ne trouve pas ce chat.",
-      "chatSavedByNewerOrca": "Ce chat a été enregistré par une version plus récente d'Orca.",
+      "cannotRunHere": "ZGFA ne peut pas exécuter cet agent dans un chat ici.",
+      "capacity": "ZGFA sur l'ordinateur qui exécute ce chat a atteint une limite de requêtes. Mettez à jour ZGFA sur cet ordinateur, puis réessayez.",
+      "chatNotFound": "ZGFA ne trouve pas ce chat.",
+      "chatSavedByNewerOrca": "Ce chat a été enregistré par une version plus récente d'ZGFA.",
       "clearAfterAnswer": "Répondez à la question ou à la demande d'approbation de l'agent, puis lancez /clear.",
       "clearAfterRetry": "Réessayez votre message précédent, puis lancez /clear.",
       "clearAfterSending": "Votre message précédent est encore en cours d'envoi. Lancez /clear une fois qu'il est parti.",
@@ -4045,13 +4045,13 @@
       "continuationSuperseded": "Cette discussion a évolué. Vérifiez les derniers messages avant de continuer.",
       "conversationCleared": "Cette conversation a été effacée.",
       "goalsUnsupported": "Cet agent ne prend pas en charge les objectifs.",
-      "historyUnavailable": "Orca n'a pas pu ouvrir l'historique de ce chat pour le moment.",
+      "historyUnavailable": "ZGFA n'a pas pu ouvrir l'historique de ce chat pour le moment.",
       "diskFull": "Le disque de l'ordinateur qui exécute ce chat est plein.",
       "freeDiskSpace": "Libérez de l'espace sur ce disque, puis réessayez.",
       "savedInOtherFolder": "Cette conversation a été enregistrée dans un autre dossier.",
-      "historyUnreadable": "Orca n'a pas pu lire l'historique enregistré de ce chat.",
+      "historyUnreadable": "ZGFA n'a pas pu lire l'historique enregistré de ce chat.",
       "historyUnusable": "Impossible de charger ce chat.",
-      "hostReconciling": "Orca vérifie encore ce chat après son redémarrage.",
+      "hostReconciling": "ZGFA vérifie encore ce chat après son redémarrage.",
       "messageNotSaved": "Impossible d'enregistrer votre message.",
       "messageTooLarge": "Votre message dépasse la limite de 256 Ko.",
       "messagesUnsettled": "Un message que vous avez envoyé plus tôt n'est pas encore confirmé.",
@@ -4068,7 +4068,7 @@
       "notDoneStopTasks": "Les tâches en arrière-plan n'ont pas été arrêtées.",
       "openCurrentConversation": "Ouvrez la conversation actuelle pour continuer.",
       "optionRejected": "L'agent n'a pas accepté ce réglage.",
-      "outcomeUnknown": "Orca n'a pas pu confirmer ce qui s'est passé. Vérifiez le chat.",
+      "outcomeUnknown": "ZGFA n'a pas pu confirmer ce qui s'est passé. Vérifiez le chat.",
       "ownerUnproven": "L'agent précédent de ce chat est peut-être encore en cours d'exécution.",
       "pendingWork": "Attendez la fin du travail et des messages en attente avant d'utiliser cette commande.",
       "promptPending": "L'agent attend une réponse à une question ou à une demande d'approbation.",
@@ -4077,15 +4077,15 @@
       "quitTerminalAgent": "Quittez cet agent pour continuer le chat ici.",
       "reattachFile": "Retirez-la et joignez-la à nouveau.",
       "reattachFiles": "Retirez-les et joignez-les à nouveau.",
-      "recordFailed": "Orca n'a pas pu enregistrer ceci dans l'historique du chat.",
-      "recordUnreadable": "Orca n'a pas pu lire l'état enregistré de ce chat.",
-      "mailOwnerUnconfirmed": "Orca n'a pas pu confirmer que ce message est toujours destiné à ce chat.",
+      "recordFailed": "ZGFA n'a pas pu enregistrer ceci dans l'historique du chat.",
+      "recordUnreadable": "ZGFA n'a pas pu lire l'état enregistré de ce chat.",
+      "mailOwnerUnconfirmed": "ZGFA n'a pas pu confirmer que ce message est toujours destiné à ce chat.",
       "reopenChat": "Rouvrez le chat pour vérifier à nouveau.",
       "restartFailed": "L'agent n'a pas pu redémarrer.",
       "runClearWhenDone": "Lancez /clear quand il aura terminé.",
       "runCompactWhenDone": "Lancez /compact quand il aura terminé.",
-      "savedByNewerOrca": "Les chats ont été enregistrés par une version plus récente d'Orca.",
-      "sendOutcomeLost": "Orca n'a pas pu confirmer que votre message est parvenu à l'agent. Vérifiez le chat, puis renvoyez-le si nécessaire.",
+      "savedByNewerOrca": "Les chats ont été enregistrés par une version plus récente d'ZGFA.",
+      "sendOutcomeLost": "ZGFA n'a pas pu confirmer que votre message est parvenu à l'agent. Vérifiez le chat, puis renvoyez-le si nécessaire.",
       "settleEarlierMessage": "Attendez que votre message précédent soit transmis, ou renvoyez-le.",
       "shortenMessage": "Raccourcissez-le ou divisez-le, puis renvoyez-le.",
       "shrinkQueue": "Supprimez un message de la file, ou attendez qu'un message soit transmis, puis réessayez.",
@@ -4094,10 +4094,10 @@
       "tryAgain": "Réessayez.",
       "tryAgainComposerSend": "Renvoyez-le.",
       "turnActive": "L'agent est encore en train de répondre.",
-      "unreachable": "Orca n'a pas pu joindre l'agent.",
-      "unsupported": "Cela nécessite une version plus récente d'Orca sur l'ordinateur qui exécute ce chat. Mettez Orca à jour sur cet ordinateur, puis réessayez.",
-      "updateOrcaToKeepUsing": "Mettez à jour Orca pour continuer à les utiliser.",
-      "updateOrcaToOpenChat": "Mettez à jour Orca pour l'ouvrir.",
+      "unreachable": "ZGFA n'a pas pu joindre l'agent.",
+      "unsupported": "Cela nécessite une version plus récente d'ZGFA sur l'ordinateur qui exécute ce chat. Mettez ZGFA à jour sur cet ordinateur, puis réessayez.",
+      "updateOrcaToKeepUsing": "Mettez à jour ZGFA pour continuer à les utiliser.",
+      "updateOrcaToOpenChat": "Mettez à jour ZGFA pour l'ouvrir.",
       "waitForBackgroundTasks": "Attendez la fin des tâches en arrière-plan.",
       "waitForCommand": "Attendez la fin du /compact ou /clear.",
       "waitForStart": "Attendez que l'agent ait fini de démarrer.",
@@ -4153,15 +4153,15 @@
     "structuredOpen": {
       "goneGeneric": "Le chat de l'agent n'est plus sur cet hôte, il ne peut donc pas être rouvert ici.",
       "unknownGeneric": "Le chat de l'agent est introuvable sur cet hôte. Reconnectez-vous à son ordinateur et réessayez.",
-      "unsupportedGeneric": "Le chat de l'agent ne peut pas être rouvert tant qu'Orca n'est pas mis à jour.",
+      "unsupportedGeneric": "Le chat de l'agent ne peut pas être rouvert tant qu'ZGFA n'est pas mis à jour.",
       "unreachableGeneric": "Le chat de l'agent n'est pas encore disponible. Réessayez dans un instant.",
       "gone": "Le chat de {{agent}} n'est plus sur cet hôte, il ne peut donc pas être rouvert ici.",
       "unknown": "Le chat de {{agent}} est introuvable sur cet hôte. Reconnectez-vous à son ordinateur et réessayez.",
-      "unsupported": "Le chat de {{agent}} ne peut pas être rouvert tant qu'Orca n'est pas mis à jour.",
+      "unsupported": "Le chat de {{agent}} ne peut pas être rouvert tant qu'ZGFA n'est pas mis à jour.",
       "unreachable": "Le chat de {{agent}} n'est pas encore disponible. Réessayez dans un instant.",
       "paneUnavailable": "Le volet de l'agent n'est plus disponible.",
       "worktreeDeleted": "Le worktree a été supprimé.",
-      "projectRemoved": "Le projet a été retiré d’Orca.",
+      "projectRemoved": "Le projet a été retiré d’ZGFA.",
       "folderWorkspaceRemoved": "L’espace de travail de type dossier a été retiré."
     },
     "nativeChatView": {
@@ -4185,7 +4185,7 @@
       "outsideWorkspace": "Ce fichier se trouve en dehors de l'espace de travail. Ouvrez-le sur l'ordinateur pour le consulter."
     },
     "linkActionSheet": {
-      "openInOrca": "Ouvrir dans le navigateur Orca",
+      "openInOrca": "Ouvrir dans le navigateur ZGFA",
       "openInBrowser": "Ouvrir dans le navigateur système",
       "copyLink": "Copier le lien"
     },
@@ -4270,21 +4270,21 @@
       "failed": "Impossible de continuer dans le chat. {{detail}}",
       "failedAfterClose": "Impossible de continuer dans le chat. {{detail}} La conversation se trouve dans l'historique des agents.",
       "otherJob": "{{process}} est en cours d'exécution dans ce terminal. Quittez-le, puis continuez dans le chat.",
-      "terminalChanged": "Ce terminal a changé pendant qu'Orca le vérifiait. Réessayez.",
+      "terminalChanged": "Ce terminal a changé pendant qu'ZGFA le vérifiait. Réessayez.",
       "tryAgain": "Réessayez.",
       "unavailable": "Les chats {{agent}} ne sont pas disponibles sur cet ordinateur.",
-      "uncheckable": "Orca n'a pas pu vérifier ce qui s'exécute dans ce terminal. Réessayez.",
-      "unconfirmed": "Orca n'a pas pu confirmer l'ouverture du chat. Vérifiez vos onglets avant de réessayer."
+      "uncheckable": "ZGFA n'a pas pu vérifier ce qui s'exécute dans ce terminal. Réessayez.",
+      "unconfirmed": "ZGFA n'a pas pu confirmer l'ouverture du chat. Vérifiez vos onglets avant de réessayer."
     }
   },
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Impossible d'ouvrir le lien. Réessayez.",
-      "socialProfile": "Orca sur X",
-      "sourceCode": "Code source d'Orca",
+      "socialProfile": "ZGFA sur X",
+      "sourceCode": "Code source d'ZGFA",
       "tagline": "IDE open source avec agents pour les développeurs 100x",
       "title": "À propos",
-      "website": "Site web d'Orca"
+      "website": "Site web d'ZGFA"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Échec de la vérification",
@@ -4303,7 +4303,7 @@
       "lastCheckedMinutes_other": "Dernière vérification il y a {{count}} min",
       "neverChecked": "Jamais",
       "upToDate": "À jour",
-      "updateToVersion": "Mettre à jour vers Orca {{version}}"
+      "updateToVersion": "Mettre à jour vers ZGFA {{version}}"
     },
     "appearance": {
       "language": {
@@ -4328,7 +4328,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "Demander à chaque fois",
-      "desktopBrowser": "Navigateur Orca sur l'ordinateur",
+      "desktopBrowser": "Navigateur ZGFA sur l'ordinateur",
       "loadFailed": "Impossible de charger les préférences du navigateur. Réessayez.",
       "openLinks": "Ouvrir les liens",
       "askHint": "Choisir un navigateur ou copier le lien",
@@ -4382,19 +4382,19 @@
     "nativeNotificationDeliverySettings": {
       "loadFailed": "Impossible de charger les paramètres de réception. Rouvrez cet écran pour réessayer.",
       "saveFailed": "Impossible d'enregistrer les paramètres de réception. Réessayez.",
-      "updateDesktopHint": "Appairez un hôte sur lequel Orca est à jour pour recevoir des notifications sur ce téléphone.",
+      "updateDesktopHint": "Appairez un hôte sur lequel ZGFA est à jour pour recevoir des notifications sur ce téléphone.",
       "needsNewerOrca": "Les notifications sur ce téléphone nécessitent une version plus récente."
     },
     "notificationDisplayTest": {
-      "accepted": "Test accepté par le service de notifications push d'Orca. Vérifiez si vous avez reçu la notification.",
+      "accepted": "Test accepté par le service de notifications push d'ZGFA. Vérifiez si vous avez reçu la notification.",
       "connectDesktop": "Connectez-vous à un ordinateur, puis réessayez.",
       "description": "Testez la réception push, ou une notification locale si le push est indisponible.",
       "desktopUnreachable": "Impossible de joindre l'ordinateur. Réessayez.",
       "loadFailed": "Impossible de charger les ordinateurs appairés.",
       "pairDesktop": "Appairez un ordinateur, puis réessayez.",
-      "pushServiceFailed": "Impossible d'envoyer le test via le service de notifications push d'Orca. Réessayez.",
-      "hostClockSkew": "L’horloge de {{host}} est décalée de {{seconds}} secondes, le service push d’Orca l’a donc refusé. Réglez l’heure correcte et réessayez.",
-      "hostClockSkewDuration": "L’horloge de {{host}} est décalée de {{duration}}, le service push d’Orca l’a donc refusé. Réglez l’heure correcte et réessayez.",
+      "pushServiceFailed": "Impossible d'envoyer le test via le service de notifications push d'ZGFA. Réessayez.",
+      "hostClockSkew": "L’horloge de {{host}} est décalée de {{seconds}} secondes, le service push d’ZGFA l’a donc refusé. Réglez l’heure correcte et réessayez.",
+      "hostClockSkewDuration": "L’horloge de {{host}} est décalée de {{duration}}, le service push d’ZGFA l’a donc refusé. Réglez l’heure correcte et réessayez.",
       "rateLimited": "Trop de notifications. Réessayez plus tard.",
       "sendButton": "Envoyer une notification de test",
       "sendFailed": "Impossible d'envoyer la notification push de test.",
@@ -4404,11 +4404,11 @@
       "localTitle": "Notification de test",
       "localBody": "Test de notification locale depuis ce téléphone.",
       "localScheduled": "{{reason}} Test local programmé. Vérifiez la notification. Ce test vérifie uniquement son affichage, pas la réception des alertes des agents.",
-      "disabled": "Les notifications sont désactivées dans Orca. Activez-les et réessayez.",
+      "disabled": "Les notifications sont désactivées dans ZGFA. Activez-les et réessayez.",
       "osDisabled": "Les notifications sont désactivées dans les réglages système. Autorisez-les et réessayez.",
       "noToken": "Aucun jeton push n’est disponible sur ce téléphone.",
       "registrationPending": "L’inscription push n’est pas encore prête sur cet ordinateur. Réessayez dans un instant.",
-      "liveFallbackScheduled": "{{reason}} Test local programmé. Vérifiez la notification. Les alertes en direct sont disponibles tant qu’Orca est en cours d’exécution et connecté.",
+      "liveFallbackScheduled": "{{reason}} Test local programmé. Vérifiez la notification. Les alertes en direct sont disponibles tant qu’ZGFA est en cours d’exécution et connecté.",
       "needsNewerOrca": "Les notifications push nécessitent une version plus récente."
     },
     "notificationSettingsScreen": {
@@ -4491,12 +4491,12 @@
         "empty": "Aucune modification pour l’instant."
       },
       "githubStatus": {
-        "notInstalled": "Orca non installé",
+        "notInstalled": "ZGFA non installé",
         "unlinked": "Non lié"
       },
       "linearStatus": {
         "unlinked": "Non lié",
-        "notInstalled": "Orca non installé"
+        "notInstalled": "ZGFA non installé"
       }
     },
     "sharedLinks": {
@@ -4789,14 +4789,14 @@
       "createFailed": "Impossible de créer un worktree dans {{repo}}.",
       "loadReposRetry": "Charger les dépôts",
       "setupChoiceTitle": "Réessayer sans setup ?",
-      "setupChoiceMessage": "Orca n'a pas pu confirmer la dernière création dans {{repo}}. Pour réessayer, il faut choisir pour le setup : le worktree sera créé sans exécuter le setup du dépôt.",
+      "setupChoiceMessage": "ZGFA n'a pas pu confirmer la dernière création dans {{repo}}. Pour réessayer, il faut choisir pour le setup : le worktree sera créé sans exécuter le setup du dépôt.",
       "setupChoiceSkip": "Réessayer sans setup",
       "checking": "Un worktree de {{repo}} a peut-être déjà été créé. Vérification du dossier…"
     },
     "prCreate": {
       "authRequired": "Authentifiez-vous avant de créer une {{reviewLabel}}.",
       "baseNotOnRemote": "Poussez la branche de base avant de créer une {{reviewLabel}}.",
-      "createdNotRefreshed": "La {{titleLabel}} a été créée, mais Orca n'a pas encore pu l'actualiser.",
+      "createdNotRefreshed": "La {{titleLabel}} a été créée, mais ZGFA n'a pas encore pu l'actualiser.",
       "defaultBranch": "Passez sur une branche de fonctionnalité avant de créer une {{reviewLabel}}.",
       "detachedHead": "Effectuez un checkout d'une branche avant de créer une {{reviewLabel}}.",
       "dirty": "Committez les modifications avant de créer une {{reviewLabel}}.",
@@ -4804,7 +4804,7 @@
       "existingNumber": "La {{titleLabel}} #{{number}} est déjà ouverte.",
       "existingReview": "Une {{reviewLabel}} existe déjà pour cette branche.",
       "forkHeadUnsupported": "La création d'une {{reviewLabel}} depuis ce fork n'est pas prise en charge.",
-      "lookupUnconfirmed": "Orca n'a pas pu confirmer si cette branche a déjà une {{reviewLabel}}. Réessayez dans un instant.",
+      "lookupUnconfirmed": "ZGFA n'a pas pu confirmer si cette branche a déjà une {{reviewLabel}}. Réessayez dans un instant.",
       "needsSync": "Synchronisez cette branche avant de créer une {{reviewLabel}}.",
       "noUpstream": "Publiez les commits avant de créer une {{reviewLabel}}.",
       "notReady": "Cette branche n'est pas encore prête pour une {{reviewLabel}}.",
@@ -4960,7 +4960,7 @@
       "kimiSessionNotFound": "Kimi n’a pas trouvé la session demandée. Utilisez une session existante ou démarrez-en une nouvelle.",
       "kimiSessionOccupied": "Kimi n’a pas pu utiliser cette session car elle est active dans un autre client. Arrêtez la session dans ce client ou quittez-le, puis réessayez.",
       "kimiSessionOtherDirectory": "Cette session Kimi appartient à un autre répertoire. Reprenez-la dans ce répertoire ou utilisez une session créée pour cet espace de travail.",
-      "kimiUnreadableOutput": "Kimi a renvoyé une sortie qu’Orca n’a pas pu lire. Réessayez.",
+      "kimiUnreadableOutput": "Kimi a renvoyé une sortie qu’ZGFA n’a pas pu lire. Réessayez.",
       "noBranchChanges": "Aucune modification à résumer sur cette branche.",
       "noModelForAgent": "Aucun modèle n’est disponible pour {{label}}.",
       "noStagedChanges": "Aucune modification stagée à résumer.",
@@ -4981,7 +4981,7 @@
       "sourceControlCustomCommandEmpty": "La commande personnalisée est vide. Ajoutez-en une dans Paramètres -> Git -> IA du contrôle de code source.",
       "stagedChangesReadFailed": "Impossible de lire les modifications stagées.",
       "timedOut": "La génération a dépassé le délai de {{seconds}} s.",
-      "windowsBatchUnsafeArguments": "{{label}} s’exécute via un script batch Windows qui ne peut pas recevoir le prompt multiligne en argument. Dans les Paramètres, indiquez l’exécutable de l’agent, ou utilisez une commande personnalisée sans {prompt} pour qu’Orca envoie le prompt sur stdin."
+      "windowsBatchUnsafeArguments": "{{label}} s’exécute via un script batch Windows qui ne peut pas recevoir le prompt multiligne en argument. Dans les Paramètres, indiquez l’exécutable de l’agent, ou utilisez une commande personnalisée sans {prompt} pour qu’ZGFA envoie le prompt sur stdin."
     },
     "useMobileCommitFailureRecovery": {
       "launchFailed": "Échec du lancement de l'agent"
@@ -4999,7 +4999,7 @@
     },
     "conflictActions": {
       "resolveFile": "{{action}} : {{path}}",
-      "needsNewerHost": "Mettez à jour Orca sur l’ordinateur qui exécute cet espace de travail pour résoudre les conflits de fusion depuis votre téléphone.",
+      "needsNewerHost": "Mettez à jour ZGFA sur l’ordinateur qui exécute cet espace de travail pour résoudre les conflits de fusion depuis votre téléphone.",
       "markResolved": "Marquer comme résolu",
       "keepFile": "Conserver le fichier",
       "keepDeletion": "Conserver la suppression",
@@ -5230,7 +5230,7 @@
       "searchProjects": "Rechercher des projets",
       "subtitle": "Choisissez une vue de projet pour la page Tâches.",
       "title": "GitHub Projects",
-      "unsupportedLayout": "Orca ne prend pas encore en charge cette disposition de projet GitHub.",
+      "unsupportedLayout": "ZGFA ne prend pas encore en charge cette disposition de projet GitHub.",
       "view": "Vue de projet"
     },
     "githubViewControls": {
@@ -5418,7 +5418,7 @@
       "show": "Afficher"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} n'a pas été ajouté à Orca. Ajoutez ce dépôt depuis l'application de bureau, puis actualisez la section Tâches sur mobile.",
+      "addRepositoryFromDesktop": "{{repository}} n'a pas été ajouté à ZGFA. Ajoutez ce dépôt depuis l'application de bureau, puis actualisez la section Tâches sur mobile.",
       "clearType": "Effacer le type",
       "closeItem": "Fermer l'élément",
       "copyGitHubLink": "Copier le lien GitHub",
@@ -5429,7 +5429,7 @@
       "issueType": "Type de ticket",
       "loadingIssueTypes": "Chargement des types de tickets…",
       "mergePullRequest": "Merger la pull request",
-      "mergeRepositoryRequirement": "Ce dépôt doit être ajouté à Orca pour effectuer le merge.",
+      "mergeRepositoryRequirement": "Ce dépôt doit être ajouté à ZGFA pour effectuer le merge.",
       "noIssueTypes": "Aucun type de ticket configuré pour ce dépôt.",
       "noType": "Aucun type",
       "openInGitHub": "Ouvrir dans GitHub",
@@ -5437,11 +5437,11 @@
       "projectSubtitle": "Projet GitHub · {{repository}}{{itemNumber}}",
       "pullRequest": "Pull request",
       "reopenItem": "Rouvrir l'élément",
-      "repositoryNotInOrca": "Dépôt absent d'Orca",
+      "repositoryNotInOrca": "Dépôt absent d'ZGFA",
       "status": "Statut",
       "type": "Type",
       "workspaceCreationRequirement": "Les espaces de travail ne peuvent être créés qu'à partir d'issues et de pull requests GitHub.",
-      "notInOrca": "Pas dans Orca",
+      "notInOrca": "Pas dans ZGFA",
       "cloneTo": "Cloner sur {{host}}",
       "chooseItsFolder": "Choisir son dossier…"
     },
@@ -5637,7 +5637,7 @@
       "storageHint": "Votre jeton est stocké sur cet hôte, chiffré si son système le permet.",
       "createToken": "Créer un jeton d’API",
       "failed": "Échec de la connexion",
-      "serverNeedsUpdate": "Ce serveur doit d’abord être mis à jour vers une version récente d’Orca. Connectez plutôt Jira depuis Orca sur ordinateur."
+      "serverNeedsUpdate": "Ce serveur doit d’abord être mis à jour vers une version récente d’ZGFA. Connectez plutôt Jira depuis ZGFA sur ordinateur."
     },
     "github": {
       "needsNewerOrca": "Modifier les éléments GitHub nécessite une version plus récente.",
@@ -5702,13 +5702,13 @@
       "downloadingLatestApp": "Téléchargement de la dernière version",
       "hostProfileUnreadable": "Impossible de lire les informations de cet hôte sur votre appareil. Réessayez.",
       "isolationUnavailable": "La WebView de cet appareil est trop ancienne pour ouvrir l'espace de travail en toute sécurité.",
-      "isolationUnavailableAndroid": "Orca nécessite Android System WebView ou Chrome 99 ou version ultérieure. Mettez-le à jour depuis le Play Store, ou choisissez une version plus récente dans Options pour les développeurs > Implémentation WebView.",
+      "isolationUnavailableAndroid": "ZGFA nécessite Android System WebView ou Chrome 99 ou version ultérieure. Mettez-le à jour depuis le Play Store, ou choisissez une version plus récente dans Options pour les développeurs > Implémentation WebView.",
       "webViewInUse": "Cet appareil dispose de {{name}} {{version}}.",
       "openingWorkspace": "Ouverture de l'espace de travail",
       "renderProcessGone": "L'espace de travail ne répond plus.",
       "statusUnreadable": "Impossible de lire l'état de cet hôte. Revenez en arrière, puis rouvrez-le.",
       "tryAgain": "Réessayer",
-      "sameBuildFailed": "Votre ordinateur fournit toujours la même version de l’application. Mettez à jour Orca sur votre ordinateur ou consultez le diagnostic.",
+      "sameBuildFailed": "Votre ordinateur fournit toujours la même version de l’application. Mettez à jour ZGFA sur votre ordinateur ou consultez le diagnostic.",
       "generationUnreadableDetail": "Impossible de lire les fichiers en cache de l’application.",
       "pageFaultDetail": "L’application a rencontré une erreur lors de l’ouverture.",
       "documentLoadTimeoutDetail": "Le chargement de l’application a pris trop de temps.",
@@ -5717,16 +5717,16 @@
       "diagnostics": "Diagnostic"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Mettre Orca à jour",
-      "updateMessage": "Cet écran nécessite une version plus récente d'Orca sur votre téléphone ou sur {{host}}.",
-      "updateMessageNoHost": "Cet écran nécessite une version plus récente d'Orca.",
+      "updateTitle": "Mettre ZGFA à jour",
+      "updateMessage": "Cet écran nécessite une version plus récente d'ZGFA sur votre téléphone ou sur {{host}}.",
+      "updateMessageNoHost": "Cet écran nécessite une version plus récente d'ZGFA.",
       "serverTitle": "Impossible de joindre ce serveur",
       "serverMessage": "Votre téléphone ne parvient pas à joindre le serveur de cet espace de travail via {{host}}."
     },
     "iosTooOld": {
-      "update": "Orca nécessite iOS {{version}} ou version ultérieure. Mettez-le à jour dans Réglages > Général > Mise à jour logicielle.",
-      "cannotUpdate": "Orca nécessite iOS {{version}} ou version ultérieure, que cet appareil ne peut pas installer.",
-      "noUpdateOffered": "Si aucune mise à jour n'est proposée, Orca ne peut pas fonctionner sur cet appareil."
+      "update": "ZGFA nécessite iOS {{version}} ou version ultérieure. Mettez-le à jour dans Réglages > Général > Mise à jour logicielle.",
+      "cannotUpdate": "ZGFA nécessite iOS {{version}} ou version ultérieure, que cet appareil ne peut pas installer.",
+      "noUpdateOffered": "Si aucune mise à jour n'est proposée, ZGFA ne peut pas fonctionner sur cet appareil."
     }
   },
   "workspace": {
@@ -5768,12 +5768,12 @@
       "working": "En activité"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "Vérifiez que votre ordinateur n'est pas en veille et qu'Orca est en cours d'exécution",
+      "checkHost": "Vérifiez que votre ordinateur n'est pas en veille et qu'ZGFA est en cours d'exécution",
       "empty": "Aucun espace de travail",
       "tapPlusToStart": "Appuyez sur + pour en créer un",
       "loadFailed": "Impossible de charger les espaces de travail de cet hôte",
       "pairingRefused": "Appairage refusé",
-      "pairAgain": "Refaites l’appairage depuis Orca sur votre ordinateur.",
+      "pairAgain": "Refaites l’appairage depuis ZGFA sur votre ordinateur.",
       "clearFilters": "Réinitialiser les filtres",
       "noFilterMatches": "Aucun espace de travail ne correspond aux filtres",
       "reopen": "Rouvrir pour mettre à jour",
@@ -5891,7 +5891,7 @@
       "invalidDestination": "Cet hôte n’est plus disponible sur cette instance. Choisissez un hôte et réessayez.",
       "agentDiscoveryUnavailable": "La détection des agents est indisponible pour l’hôte de ce projet. Les choix enregistrés sont conservés.",
       "agentVerificationUnavailable": "Cet hôte ne peut pas vérifier les agents de ce projet. Mettez-le à jour et réessayez.",
-      "hostUnavailable": "Les automatisations sont indisponibles sur cet hôte. Mettez Orca à jour sur cet hôte et reconnectez-vous.",
+      "hostUnavailable": "Les automatisations sont indisponibles sur cet hôte. Mettez ZGFA à jour sur cet hôte et reconnectez-vous.",
       "hostUnreachable": "Impossible de joindre cet hôte. Reconnectez-vous, puis actualisez pour vérifier son état actuel.",
       "actionFailed": "Impossible de terminer cette action sur l’hôte. Actualisez et réessayez.",
       "dispatched": "Transmise",
@@ -5970,19 +5970,19 @@
       "workspaceHostAmbiguous": "Son espace de travail s’étend sur plusieurs hôtes, il n’a donc pas de propriétaire unique."
     },
     "runFailures": {
-      "noDispatchHost": "Aucune fenêtre Orca n’était disponible pour lancer l’automatisation.",
-      "unevaluableSchedule": "Orca n’a pas pu évaluer cette automatisation et a ignoré cette occurrence.",
+      "noDispatchHost": "Aucune fenêtre ZGFA n’était disponible pour lancer l’automatisation.",
+      "unevaluableSchedule": "ZGFA n’a pas pu évaluer cette automatisation et a ignoré cette occurrence.",
       "noRunnableHost": "Cette automatisation n’a pas d’hôte sur lequel s’exécuter.",
-      "wslMoveInProgress": "Le projet de cette automatisation est en cours de déplacement vers son hôte WSL. Orca a donc ignoré cette exécution. Les exécutions reprendront à la fin du déplacement.",
-      "wslMoveOwnedByHost": "Le projet de cette automatisation s’exécute désormais sur son hôte WSL, qui y exécute cette automatisation. Orca n’exécute plus cette copie locale.",
+      "wslMoveInProgress": "Le projet de cette automatisation est en cours de déplacement vers son hôte WSL. ZGFA a donc ignoré cette exécution. Les exécutions reprendront à la fin du déplacement.",
+      "wslMoveOwnedByHost": "Le projet de cette automatisation s’exécute désormais sur son hôte WSL, qui y exécute cette automatisation. ZGFA n’exécute plus cette copie locale.",
       "managedHostServer": "Migration vers {{host}} requise",
-      "missedGraceWindow": "Lors de la vérification suivante par Orca, la marge de rattrapage de cette exécution manquée était déjà dépassée.",
+      "missedGraceWindow": "Lors de la vérification suivante par ZGFA, la marge de rattrapage de cette exécution manquée était déjà dépassée.",
       "targetMissing": "L’hôte de l’automatisation n’est plus enregistré. Cette automatisation n’a donc plus d’hôte sur lequel s’exécuter.",
       "targetReplaced": "L’hôte de l’automatisation a été supprimé puis réenregistré. Cette automatisation doit donc être rattachée à nouveau avant de pouvoir s’exécuter.",
-      "workspaceHostAmbiguous": "L’espace de travail de l’automatisation s’étend sur plusieurs hôtes. Orca ne peut donc pas déterminer sur lequel l’exécuter.",
-      "legacyTwinHosts": "Cette automatisation a été enregistrée avant qu’Orca ne suive son hôte d’exécution, et son projet se trouve sur plusieurs hôtes. Ouvrez l’automatisation et choisissez l’hôte sur lequel elle doit s’exécuter.",
+      "workspaceHostAmbiguous": "L’espace de travail de l’automatisation s’étend sur plusieurs hôtes. ZGFA ne peut donc pas déterminer sur lequel l’exécuter.",
+      "legacyTwinHosts": "Cette automatisation a été enregistrée avant qu’ZGFA ne suive son hôte d’exécution, et son projet se trouve sur plusieurs hôtes. Ouvrez l’automatisation et choisissez l’hôte sur lequel elle doit s’exécuter.",
       "targetUnavailable": "La cible d’exécution de l’automatisation n’est plus disponible.",
-      "remoteSchedulingUnavailable": "La planification des automatisations sur serveur distant n’est pas encore disponible depuis ce client Orca. Exécutez cette automatisation sur le serveur distant ou mettez Orca à jour lorsque la planification distante persistante sera disponible.",
+      "remoteSchedulingUnavailable": "La planification des automatisations sur serveur distant n’est pas encore disponible depuis ce client ZGFA. Exécutez cette automatisation sur le serveur distant ou mettez ZGFA à jour lorsque la planification distante persistante sera disponible.",
       "projectSetupMissing": "Le projet n’est plus configuré sur l’hôte sélectionné pour l’automatisation.",
       "targetSetupMismatch": "La cible d’exécution de l’automatisation ne correspond plus à la configuration de l’hôte sélectionné pour le projet.",
       "repoUnavailable": "Le dépôt de l’hôte sélectionné pour l’automatisation n’est plus disponible.",
@@ -5994,7 +5994,7 @@
       "agentNeverStarted": "L’agent de l’automatisation n’a jamais démarré après l’envoi du prompt.",
       "agentNoCompletion": "L’agent de l’automatisation n’a pas signalé la fin de l’exécution.",
       "agentInterrupted": "L'agent a été interrompu avant la fin de cette exécution.",
-      "watchTimedOut": "Orca a cessé de surveiller cette exécution après 6 h sans signal de fin.",
+      "watchTimedOut": "ZGFA a cessé de surveiller cette exécution après 6 h sans signal de fin.",
       "projectSetupState": {
         "notSetUp": "Le projet n’est pas configuré sur l’hôte sélectionné pour l’automatisation.",
         "settingUp": "Le projet est encore en cours de configuration sur l’hôte sélectionné pour l’automatisation.",
@@ -6002,17 +6002,17 @@
         "unsupported": "L’hôte sélectionné pour l’automatisation ne prend pas en charge ce projet."
       },
       "wslDistroStopped": "La distribution WSL {{distro}} est arrêtée, donc cette exécution planifiée ne l’a pas démarrée. Démarrez la distribution ou utilisez Exécuter maintenant ; les exécutions suivantes ont lieu tant qu’elle tourne.",
-      "botsOff": "Les bots sont désactivés dans les Réglages, donc Orca a ignoré cette exécution.",
-      "botsOffByTeam": "Les bots sont désactivés par votre équipe ; Orca a donc ignoré cette exécution.",
+      "botsOff": "Les bots sont désactivés dans les Réglages, donc ZGFA a ignoré cette exécution.",
+      "botsOffByTeam": "Les bots sont désactivés par votre équipe ; ZGFA a donc ignoré cette exécution.",
       "botMissing": "Le bot sous lequel cette automatisation s’exécute n’existe plus.",
       "botFolderMissing": "Le dossier du bot n’est plus disponible.",
-      "botPaused": "{{bot}} est en pause, donc Orca a ignoré cette exécution.",
-      "earlierRunQueued": "Une exécution planifiée précédente attendait encore de démarrer, Orca a donc ignoré celle-ci.",
+      "botPaused": "{{bot}} est en pause, donc ZGFA a ignoré cette exécution.",
+      "earlierRunQueued": "Une exécution planifiée précédente attendait encore de démarrer, ZGFA a donc ignoré celle-ci.",
       "precheckDidNotExit": "La vérification préalable ne s'est pas terminée en {{seconds}} s.",
       "newWorkspaceDidNotStart": "Le nouvel espace de travail et son agent n'ont pas démarré en {{seconds}} s.",
       "chatDidNotTakeRun": "Le chat de l'agent n'a pas pris cette exécution en {{seconds}} s.",
       "terminalDidNotStart": "Le terminal de l'agent n'a pas démarré en {{seconds}} s.",
-      "runCancelled": "Annulée avant qu’Orca ne la voie se terminer."
+      "runCancelled": "Annulée avant qu’ZGFA ne la voie se terminer."
     },
     "botTarget": {
       "fieldLabel": "Bot ou projet",
@@ -6166,7 +6166,7 @@
             "cursor": {
               "expired": {
                 "label": "Connexion expirée",
-                "message": "Exécutez cursor-agent login dans un terminal sur l'ordinateur qui exécute Orca, puis réessayez."
+                "message": "Exécutez cursor-agent login dans un terminal sur l'ordinateur qui exécute ZGFA, puis réessayez."
               }
             },
             "usage": {
@@ -6177,8 +6177,8 @@
             "7ad719c4bf": "Limité",
             "e740f92596": "Échec de l'actualisation",
             "2c35eca8d4": "Impossible de récupérer l'utilisation",
-            "d1b7f509ac": "Exécutez grok dans un terminal sur l'ordinateur qui fait tourner Orca et attendez son démarrage. Si demandé, terminez la connexion, puis réessayez l'utilisation. Inutile d'envoyer un message.",
-            "a37e8c15d4": "Exécutez kimi dans un terminal sur l'ordinateur qui fait tourner Orca et attendez son démarrage, puis réessayez l'utilisation.",
+            "d1b7f509ac": "Exécutez grok dans un terminal sur l'ordinateur qui fait tourner ZGFA et attendez son démarrage. Si demandé, terminez la connexion, puis réessayez l'utilisation. Inutile d'envoyer un message.",
+            "a37e8c15d4": "Exécutez kimi dans un terminal sur l'ordinateur qui fait tourner ZGFA et attendez son démarrage, puis réessayez l'utilisation.",
             "3d3c9c0c1f": "L'utilisation de Claude s'actualisera une fois que le terminal Claude actif aura renouvelé ses identifiants.",
             "42fdd4da1d": "La connexion Claude est en cours d'actualisation. Des sessions d'agent sont peut-être encore connectées.",
             "c06c1d215d": "L'utilisation de Claude n'a pas pu être actualisée car la requête réseau a échoué.",
@@ -6214,7 +6214,7 @@
           "kimiCredentialsMissingToken": "Le fichier d'identifiants Kimi ne contient pas de jeton d'accès",
           "kimiQuotaWindowsMissing": "La réponse d'utilisation Kimi ne contient pas de fenêtres de quota",
           "wslKimiHomeUnavailable": "Répertoire Kimi WSL indisponible pour {{distro}}",
-          "kimiSessionExpiredLocal": "La session Kimi a expiré — exécutez kimi sur l'ordinateur où tourne Orca, puis actualisez les données d'utilisation.",
+          "kimiSessionExpiredLocal": "La session Kimi a expiré — exécutez kimi sur l'ordinateur où tourne ZGFA, puis actualisez les données d'utilisation.",
           "kimiSessionExpiredWsl": "La session Kimi a expiré — exécutez kimi dans WSL ({{distro}}), puis actualisez les données d'utilisation.",
           "kimiSessionExpiredWslDefault": "La session Kimi a expiré — exécutez kimi dans la distribution WSL par défaut, puis actualisez les données d'utilisation.",
           "kimiUsageUnauthorizedHttp": "Requête d'utilisation Kimi non autorisée (HTTP {{status}})",
@@ -6222,7 +6222,7 @@
           "grokNotSignedIn": "Non connecté à Grok — exécutez grok login",
           "grokAuthInvalid": "Le fichier d'authentification Grok est invalide",
           "grokAuthUnreadable": "Impossible de lire le fichier d'authentification Grok",
-          "grokSignInExpired": "Connexion Grok expirée — exécutez grok sur l'ordinateur qui exécute Orca ; connectez-vous si on vous le demande. Aucun message de chat n'est nécessaire.",
+          "grokSignInExpired": "Connexion Grok expirée — exécutez grok sur l'ordinateur qui exécute ZGFA ; connectez-vous si on vous le demande. Aucun message de chat n'est nécessaire.",
           "grokBillingConfigMissing": "La réponse de facturation Grok ne contient pas de configuration",
           "grokBillingUsageMissing": "La réponse de facturation Grok ne contient pas l'utilisation des crédits",
           "grokUsageUnauthorizedHttp": "Requête d'utilisation Grok non autorisée (HTTP {{status}})",
@@ -6346,7 +6346,7 @@
       "clear": "Effacer"
     },
     "activity": {
-      "needsWindow": "Mise à jour impossible. Ouvrez Orca sur {{desktop}}.",
+      "needsWindow": "Mise à jour impossible. Ouvrez ZGFA sur {{desktop}}.",
       "failed": "Impossible de mettre à jour la liste des agents."
     },
     "filterSheet": {
@@ -6362,7 +6362,7 @@
   },
   "bots": {
     "link": {
-      "updateOrca": "Mettre Orca à jour",
+      "updateOrca": "Mettre ZGFA à jour",
       "openRequestFailed": "Impossible d’ouvrir la demande",
       "botNotFound": "Bot introuvable",
       "openOn": "Ouvrir {{name}} sur",
@@ -6370,20 +6370,20 @@
       "pairRequired": "Pour ouvrir ce lien, jumelez ce téléphone à un ordinateur, puis rouvrez le lien.",
       "pairAction": "Jumeler un ordinateur",
       "openFailed": "Impossible d’ouvrir ce lien",
-      "ambiguous": "Ce bot se trouve sur {{names}}. Ouvrez la conversation dans Orca sur l’ordinateur de votre choix.",
-      "ambiguousUnnamed": "Ce bot se trouve sur plusieurs ordinateurs. Ouvrez la conversation dans Orca sur l’ordinateur de votre choix.",
+      "ambiguous": "Ce bot se trouve sur {{names}}. Ouvrez la conversation dans ZGFA sur l’ordinateur de votre choix.",
+      "ambiguousUnnamed": "Ce bot se trouve sur plusieurs ordinateurs. Ouvrez la conversation dans ZGFA sur l’ordinateur de votre choix.",
       "computer": "votre ordinateur",
-      "updateNeeded": "Mettez Orca à jour sur {{names}} pour ouvrir ce lien.",
-      "updateNeededUnnamed": "Mettez Orca à jour sur votre ordinateur pour ouvrir ce lien.",
-      "unreachable": "Impossible de joindre {{names}}. Vérifiez qu’Orca est ouvert sur l’un d’eux, puis réessayez.",
-      "unreachableUnnamed": "Impossible de joindre votre ordinateur. Vérifiez qu’Orca y est ouvert, puis réessayez.",
-      "unreachableUnnamedMany": "Impossible de joindre vos ordinateurs. Vérifiez qu’Orca est ouvert sur l’un d’eux, puis réessayez.",
+      "updateNeeded": "Mettez ZGFA à jour sur {{names}} pour ouvrir ce lien.",
+      "updateNeededUnnamed": "Mettez ZGFA à jour sur votre ordinateur pour ouvrir ce lien.",
+      "unreachable": "Impossible de joindre {{names}}. Vérifiez qu’ZGFA est ouvert sur l’un d’eux, puis réessayez.",
+      "unreachableUnnamed": "Impossible de joindre votre ordinateur. Vérifiez qu’ZGFA y est ouvert, puis réessayez.",
+      "unreachableUnnamedMany": "Impossible de joindre vos ordinateurs. Vérifiez qu’ZGFA est ouvert sur l’un d’eux, puis réessayez.",
       "missing": "Aucun de vos ordinateurs jumelés ne possède ce bot.",
       "offline": "{{name}} est hors ligne. Rouvrez le lien quand cet ordinateur sera de nouveau connecté.",
       "offlineUnnamed": "Votre ordinateur est hors ligne. Rouvrez le lien quand il sera de nouveau connecté.",
       "chatOpenFailed": "{{name}} n’a pas pu ouvrir cette conversation. Réessayez le lien.",
       "chatOpenFailedUnnamed": "Votre ordinateur n’a pas pu ouvrir cette conversation. Réessayez le lien.",
-      "unreachableSingle": "Impossible de joindre {{name}}. Vérifiez qu’Orca y est ouvert, puis réessayez.",
+      "unreachableSingle": "Impossible de joindre {{name}}. Vérifiez qu’ZGFA y est ouvert, puis réessayez.",
       "workspaceUnavailable": "L’espace de travail de cette conversation n’est plus disponible sur {{name}}.",
       "workspaceUnavailableUnnamed": "L’espace de travail de cette conversation n’est plus disponible sur votre ordinateur.",
       "needsNewerOrca": "L’ouverture de ce lien nécessite une version plus récente."
@@ -6426,8 +6426,8 @@
       "whoCanAsk": "Qui peut demander",
       "deleteBot": "Supprimer le bot…",
       "accountChecking": "Vérification…",
-      "signedOut": "Déconnecté d’Orca",
-      "orcaAccount": "Compte Orca",
+      "signedOut": "Déconnecté d’ZGFA",
+      "orcaAccount": "Compte ZGFA",
       "folder": "Dossier",
       "copyPath": "Copier le chemin",
       "pathCopied": "Chemin copié",
@@ -6440,7 +6440,7 @@
       "model": "Modèle",
       "effort": "Effort",
       "modelDefault": "Par défaut",
-      "signInChanged": "La connexion Orca a changé",
+      "signInChanged": "La connexion ZGFA a changé",
       "whoCanAskName": "Qui peut demander à {{name}}",
       "you": "Vous",
       "owner": "Propriétaire",
@@ -6513,10 +6513,10 @@
     },
     "connectorOffer": {
       "connected": "Connecté",
-      "paused": "En pause jusqu’à ce que {{host}} se connecte à Orca.",
-      "onComputer": "Connectez-le dans Orca sur votre ordinateur, depuis la carte de ce chat.",
-      "addGitHubAccess": "Ajoutez des dépôts ou des organisations dans Orca sur votre ordinateur, depuis la carte de ce chat.",
-      "addWorkspace": "Ajoutez un autre espace de travail dans Orca sur votre ordinateur, depuis la carte de ce chat.",
+      "paused": "En pause jusqu’à ce que {{host}} se connecte à ZGFA.",
+      "onComputer": "Connectez-le dans ZGFA sur votre ordinateur, depuis la carte de ce chat.",
+      "addGitHubAccess": "Ajoutez des dépôts ou des organisations dans ZGFA sur votre ordinateur, depuis la carte de ce chat.",
+      "addWorkspace": "Ajoutez un autre espace de travail dans ZGFA sur votre ordinateur, depuis la carte de ce chat.",
       "slack": "Discutez avec le bot depuis des canaux et messages privés Slack.",
       "google": "Laissez le bot travailler dans votre Gmail, Agenda et Drive, et lancez des automatisations à la réception d’e-mails.",
       "linear": "Confiez des issues au bot en le @mentionnant ou en les lui assignant, et lancez des automatisations sur des événements Linear.",
@@ -6577,7 +6577,7 @@
       "remoteMayAnswer": "Peut encore répondre sur {{computer}}.",
       "remoteShortened": "Réponse abrégée. La réponse complète est sur {{computer}}.",
       "needsLocalBot": "Ce groupe a besoin d’au moins un bot sur cet ordinateur.",
-      "remoteOnComputer": "Ajoutez ou retirez des bots d’autres ordinateurs dans Orca sur {{host}}.",
+      "remoteOnComputer": "Ajoutez ou retirez des bots d’autres ordinateurs dans ZGFA sur {{host}}.",
       "handoffsPaused": "En pause après {{count}} transferts. Répondez pour continuer.",
       "deleteTitle": "Supprimer {{name}} ?",
       "deleteDescription": "Ses bots ne sont pas supprimés.",
@@ -6621,7 +6621,7 @@
       "title": "Modèles de bots",
       "blank": "Bot vierge",
       "blankLine": "Dans son premier chat, dites-lui à quoi il sert.",
-      "byOrca": "{{category}} · par Orca",
+      "byOrca": "{{category}} · par ZGFA",
       "useTemplate": "Utiliser le modèle…",
       "firstChat": "Ce qu’il fait en premier",
       "needsSetup": "Configuration requise",
@@ -7043,8 +7043,8 @@
     },
     "accessDecide": {
       "expired": "Cette demande a déjà reçu une réponse ou a expiré.",
-      "grantedNotAdded": "L’accès a été donné, mais {{person}} ne figure pas encore dans la liste. Orca l’ajoutera.",
-      "signedOut": "Connectez-vous à Orca sur votre ordinateur pour répondre aux demandes.",
+      "grantedNotAdded": "L’accès a été donné, mais {{person}} ne figure pas encore dans la liste. ZGFA l’ajoutera.",
+      "signedOut": "Connectez-vous à ZGFA sur votre ordinateur pour répondre aux demandes.",
       "whatTheyCanDoMany": "Ce que ces personnes peuvent faire"
     },
     "waits": {
@@ -7059,7 +7059,7 @@
       "resume": "Reprendre",
       "pause": "Pause",
       "more": "Plus d'actions",
-      "orphanedNote": "L’Orca de {{bot}} ne liste plus cette automatisation, les appels ne sont donc pas exécutés.",
+      "orphanedNote": "L’ZGFA de {{bot}} ne liste plus cette automatisation, les appels ne sont donc pas exécutés.",
       "url": "URL",
       "copy": "Copier",
       "copyUrl": "Copier l'URL",
@@ -7097,9 +7097,9 @@
         "changeTitle": "Modifier le secret de signature",
         "addTitle": "Ajouter un secret de signature",
         "sender": "Expéditeur",
-        "modeGenerate": "Orca en crée un",
+        "modeGenerate": "ZGFA en crée un",
         "modePaste": "Coller celui de l’expéditeur",
-        "generateNote": "Orca crée ce secret. Vous le copiez ensuite dans {{sender}}.",
+        "generateNote": "ZGFA crée ce secret. Vous le copiez ensuite dans {{sender}}.",
         "paste": "Secret {{sender}}",
         "save": "Enregistrer",
         "saved": "Secret de signature enregistré",
@@ -7220,9 +7220,9 @@
       "reading": "Découverte de votre configuration…",
       "read": "Découverte de votre configuration",
       "namesMore": "{{names}} et {{count}} de plus",
-      "projectsReading": "Projets : examen de ce que vous avez dans Orca…",
+      "projectsReading": "Projets : examen de ce que vous avez dans ZGFA…",
       "projectsDone": "Vos projets examinés",
-      "projectsNone": "Aucun projet dans Orca pour l’instant",
+      "projectsNone": "Aucun projet dans ZGFA pour l’instant",
       "projectsOne": "1 projet trouvé : {{names}}",
       "projectsMany": "{{count}} projets trouvés : {{names}}",
       "githubReading": "GitHub : lecture de vos PR ouvertes…",
@@ -7252,7 +7252,7 @@
     "picture": {
       "invalid": "Impossible d’utiliser cette image. Choisissez une image PNG ou JPG.",
       "permissionDenied": "Accès aux photos refusé",
-      "unreadable": "Orca ne peut pas lire cette image. Essayez PNG ou JPEG.",
+      "unreadable": "ZGFA ne peut pas lire cette image. Essayez PNG ou JPEG.",
       "colorSky": "Azur",
       "colorWhite": "Blanc",
       "colorPink": "Rose",
@@ -7324,7 +7324,7 @@
         "needsSignIn": "Connexion requise",
         "finishInBrowser": "Terminer dans le navigateur",
         "finishing": "Finalisation de la connexion…",
-        "updateHost": "Mettre à jour Orca sur {{host}}",
+        "updateHost": "Mettre à jour ZGFA sur {{host}}",
         "cantReach": "Injoignable",
         "unsupported": "Cette app n’est pas encore prise en charge"
       },
@@ -7343,7 +7343,7 @@
         "step2": "Copier l’adresse",
         "step2Detail": "La dernière page ne se chargera pas. C’est normal. Copiez son adresse.",
         "step3": "La coller ici",
-        "step3Detail": "Orca termine la connexion sur {{host}}.",
+        "step3Detail": "ZGFA termine la connexion sur {{host}}.",
         "title": "Se connecter à {{app}}",
         "pastePlaceholder": "Collez l’adresse",
         "open": "Ouvrir la page de connexion",
@@ -7390,7 +7390,7 @@
         "unsupported": "Cette app n’est pas encore prise en charge.",
         "unavailable": "Impossible de joindre cette app. Vérifiez l’adresse, puis réessayez.",
         "noTool": "Ce bot n’a plus cet outil.",
-        "desktopOnly": "Connectez-vous depuis Orca sur {{host}}.",
+        "desktopOnly": "Connectez-vous depuis ZGFA sur {{host}}.",
         "denied": "L’accès n’a pas été autorisé.",
         "expired": "La connexion a expiré. Réessayez.",
         "couldNotSignIn": "Connexion impossible. Réessayez."
@@ -7575,7 +7575,7 @@
     "failures": {
       "lookUnfinished": "Le dernier tour d’horizon ne s’est pas terminé.",
       "lookTimedOut": "Le dernier tour d’horizon a été arrêté après {{minutes}} min.",
-      "lookInterrupted": "Orca s’est arrêté pendant le dernier tour d’horizon.",
+      "lookInterrupted": "ZGFA s’est arrêté pendant le dernier tour d’horizon.",
       "lookCouldNotStart": "Le dernier tour d’horizon n’a pas pu démarrer.",
       "lookAsleep": "Le dernier tour d’horizon a été manqué car cet ordinateur était en veille.",
       "tidyUpUnfinished": "Le dernier rangement ne s’est pas terminé.",
@@ -7584,11 +7584,11 @@
       "tidyUpAsleep": "Le dernier rangement a été manqué car cet ordinateur était en veille.",
       "tidyUpUnreadChats": "Le dernier rangement n’a pas pu lire ses discussions, il n’a donc pas eu lieu.",
       "tidyUpNoDraft": "Le dernier rangement n’a pas répondu avec un nouveau MEMORY.md.",
-      "tidyUpNoOps": "La réponse du dernier rangement n’était pas une liste de modifications lisible par Orca.",
-      "tidyUpAllSkipped": "Orca a ignoré toutes les modifications demandées par le dernier rangement, rien n’a donc changé. ({{detail}})",
+      "tidyUpNoOps": "La réponse du dernier rangement n’était pas une liste de modifications lisible par ZGFA.",
+      "tidyUpAllSkipped": "ZGFA a ignoré toutes les modifications demandées par le dernier rangement, rien n’a donc changé. ({{detail}})",
       "tidyUpNotListLines": "Le dernier rangement n’a pas eu lieu : MEMORY.md contient plus de quelques lignes qui ne sont pas des lignes de liste, et le rangement ne lit que les lignes de liste.",
-      "tidyUpMovedOnly": "Le dernier rangement a déplacé des lignes d’état vers memory/journal/, mais Orca n’a pas pu utiliser le reste de sa réponse. ({{detail}})",
-      "tidyUpBadTopic": "Le dernier rangement a nommé un fichier de sujet qu’Orca ne peut pas écrire, rien n’a donc changé.",
+      "tidyUpMovedOnly": "Le dernier rangement a déplacé des lignes d’état vers memory/journal/, mais ZGFA n’a pas pu utiliser le reste de sa réponse. ({{detail}})",
+      "tidyUpBadTopic": "Le dernier rangement a nommé un fichier de sujet qu’ZGFA ne peut pas écrire, rien n’a donc changé.",
       "tidyUpTooLong": "Le MEMORY.md du dernier rangement dépassait {{max}} lignes et n’était pas plus court, rien n’a donc changé.",
       "tidyUpTooManyRemoved": "Le dernier rangement a retiré trop de lignes à la fois, rien n’a donc changé.",
       "tidyUpTooManyAdded": "Le dernier rangement a ajouté trop de nouvelles lignes à la fois, rien n’a donc changé.",
@@ -7602,9 +7602,9 @@
       "toolSavedValueGone": "Cette valeur enregistrée n’est plus disponible. Saisissez-la à nouveau ou supprimez sa ligne.",
       "toolValueMissing": "Saisissez une valeur pour chaque ligne, ou supprimez la ligne.",
       "toolCredentialsUnreadable": "Les identifiants d’outils enregistrés du bot sont illisibles. Saisissez à nouveau les valeurs de l’outil.",
-      "toolSignInManaged": "Orca se connecte à cet outil. Connectez-le ou déconnectez-le plutôt.",
-      "toolCredentialsRaced": "Les identifiants d’outils du bot ont changé dans un autre Orca. Réessayez.",
-      "toolSourceManaged": "Orca gère cet outil. Modifiez-le là où vous l’avez configuré.",
+      "toolSignInManaged": "ZGFA se connecte à cet outil. Connectez-le ou déconnectez-le plutôt.",
+      "toolCredentialsRaced": "Les identifiants d’outils du bot ont changé dans un autre ZGFA. Réessayez.",
+      "toolSourceManaged": "ZGFA gère cet outil. Modifiez-le là où vous l’avez configuré.",
       "toolValuesUnmoved": "Un outil contient encore ses valeurs enregistrées. Rouvrez les outils du bot pour les déplacer.",
       "googleAccountsChanged": "Ses comptes Google ont changé depuis que vous les avez ouverts. Vérifiez-les et enregistrez à nouveau.",
       "toolCodexCheckFailed": "Codex n’a pas pu vérifier ni connecter les outils. Vérifiez sa configuration et réessayez.",
@@ -7620,7 +7620,7 @@
       "toolSignInEnded": "La connexion était déjà terminée ou a expiré. Recommencez avec Connecter.",
       "toolNotFound": "Ce bot n’a aucun outil nommé {{name}}.",
       "toolNeedsNoSignIn": "{{name}} utilise ses valeurs enregistrées et n’a pas besoin de connexion.",
-      "toolSignInAgentUnsupported": "Orca connecte {{name}} uniquement pour Claude Code et Codex. Ajoutez-le plutôt avec ses valeurs de connexion.",
+      "toolSignInAgentUnsupported": "ZGFA connecte {{name}} uniquement pour Claude Code et Codex. Ajoutez-le plutôt avec ses valeurs de connexion.",
       "toolCodexNoSignInPage": "Codex n’a fourni aucune page de connexion pour {{name}}.",
       "toolClaudeSignInFailed": "Claude n’a pas pu commencer la connexion à {{name}}.",
       "toolClaudeNoSignInPage": "Claude n’a ouvert aucune page de connexion pour {{name}}.",
@@ -7639,7 +7639,7 @@
       "groupNeedsLocalBot": "Ce groupe a besoin d’au moins un bot sur cet ordinateur.",
       "groupNameTaken": "{{name}} est déjà dans ce groupe. Les membres doivent avoir des noms différents pour que les mentions restent sans ambiguïté.",
       "groupPostFromHost": "Pour publier dans un groupe avec des bots sur d’autres ordinateurs, utilisez {{host}}.",
-      "groupPeerTooOld": "Mettez à jour Orca sur {{host}} pour ajouter ses bots à un groupe.",
+      "groupPeerTooOld": "Mettez à jour ZGFA sur {{host}} pour ajouter ses bots à un groupe.",
       "attachmentUnreadable": "Impossible de lire {{name}}.",
       "attachmentTooLarge": "{{name}} dépasse {{maxMb}} Mo.",
       "attachmentUploading": "{{name}} est encore en cours d’envoi.",
@@ -7665,7 +7665,7 @@
       "groupRemoteUnreachableRetry": "Impossible de joindre {{host}}. {{detail}} Publiez à nouveau pour réessayer.",
       "composioKeyCantCreateSessions": "Cette clé Composio ne peut pas créer de sessions. Elle a besoin de {{permission}}.",
       "composioKeyNeedsPermission": "Il manque une autorisation à cette clé Composio. Elle a besoin de {{permission}}.",
-      "composioKeyMissingPermission": "Il manque à cette clé Composio une autorisation dont Orca a besoin."
+      "composioKeyMissingPermission": "Il manque à cette clé Composio une autorisation dont ZGFA a besoin."
     },
     "pairedServers": {
       "heading": "Serveurs appairés",
@@ -7842,9 +7842,9 @@
       "safetyCheck": "Contrôle de sécurité",
       "done": "Terminé",
       "waitingSignIn": "Connexion en attente dans le navigateur",
-      "signInFor": "Connecte {{host}} à Orca.",
+      "signInFor": "Connecte {{host}} à ZGFA.",
       "cancelSignIn": "Annuler la connexion",
-      "signIn": "Connectez-vous à Orca pour partager.",
+      "signIn": "Connectez-vous à ZGFA pour partager.",
       "signInToPublish": "Se connecter pour publier",
       "reload": "Recharger",
       "updateLink": "Mettre à jour le lien",
@@ -7899,11 +7899,11 @@
         "prepareAgain": "Ce bot a été partagé depuis une autre fenêtre entre-temps. Rouvrez « Partager le bot ».",
         "stopped": "Ce lien a été désactivé. Publiez pour créer un nouveau lien.",
         "moved": "Ce lien a été mis à jour ailleurs. Rouvrez « Partager le bot » pour le voir.",
-        "unavailable": "Orca Cloud n’accepte pas encore les partages de bots.",
-        "avatarRefused": "Orca Cloud a refusé l’image du bot. Choisissez une autre image, puis réessayez.",
+        "unavailable": "ZGFA Cloud n’accepte pas encore les partages de bots.",
+        "avatarRefused": "ZGFA Cloud a refusé l’image du bot. Choisissez une autre image, puis réessayez.",
         "tooLarge": "Ce bot est trop volumineux pour être partagé. Excluez une partie de la mémoire ou des skills, puis réessayez."
       },
-      "reconnect": "Reconnectez-vous à Orca pour partager.",
+      "reconnect": "Reconnectez-vous à ZGFA pour partager.",
       "flag": {
         "secret": "Secret",
         "pipeToShell": "Exécute un script téléchargé",
@@ -7979,7 +7979,7 @@
       "takesOverList": "Reprend {{names}}. Leurs agents continuent de s’exécuter.",
       "runsOn": "S’exécute sur",
       "cantReach": "Impossible de joindre {{host}}. Choisissez un autre ordinateur.",
-      "otherAccount": "{{host}} utilise son propre compte Orca ({{email}}). Ses bots publient et se connectent avec ce compte.",
+      "otherAccount": "{{host}} utilise son propre compte ZGFA ({{email}}). Ses bots publient et se connectent avec ce compte.",
       "agent": "Agent",
       "computer": "Ordinateur",
       "computerMessage": "Où le bot s’exécute.",
@@ -7987,7 +7987,7 @@
       "noAgent": "Aucun",
       "noChatAgents": "Aucun agent de chat disponible sur {{host}}.",
       "botsOffOn": "Les bots sont désactivés sur {{host}}",
-      "updateDesktopFirst": "Mettre d’abord à jour Orca sur {{host}}",
+      "updateDesktopFirst": "Mettre d’abord à jour ZGFA sur {{host}}",
       "checking": "Vérification…",
       "longerPurposeNeedsNewerOrca": "Son rôle dépasse 200 caractères. Raccourcissez-le, ou mettez à jour pour des textes plus longs."
     },
@@ -8008,9 +8008,9 @@
     },
     "host": {
       "errors": {
-        "signedOut": "Connectez {{host}} à Orca Cloud pour connecter {{service}}.",
-        "accountChanged": "La connexion Orca de {{host}} a changé. Recommencez.",
-        "notRouted": "La page de {{service}} doit s’ouvrir dans le navigateur d’Orca pour {{host}}. Reconnectez {{host}}, puis recommencez."
+        "signedOut": "Connectez {{host}} à ZGFA Cloud pour connecter {{service}}.",
+        "accountChanged": "La connexion ZGFA de {{host}} a changé. Recommencez.",
+        "notRouted": "La page de {{service}} doit s’ouvrir dans le navigateur d’ZGFA pour {{host}}. Reconnectez {{host}}, puis recommencez."
       }
     },
     "slack": {
@@ -8021,10 +8021,10 @@
         "slackUnavailable": "Slack n’a pas répondu. Réessayez.",
         "slackRefused": "Slack a refusé de configurer l’app.",
         "slackRefusedReason": "Slack a refusé de configurer l’app : {{reason}}",
-        "unknownBot": "Orca Cloud n’a pas encore vu ce bot. Réessayez dans une minute.",
+        "unknownBot": "ZGFA Cloud n’a pas encore vu ce bot. Réessayez dans une minute.",
         "wrongWorkspace": "L’app Slack de ce bot se trouve dans un autre espace de travail. Retirez-la d’abord de Slack.",
         "notInstalled": "Ajoutez d’abord ce bot à Slack.",
-        "unreachable": "Impossible de joindre Orca Cloud. Vérifiez votre connexion et réessayez."
+        "unreachable": "Impossible de joindre ZGFA Cloud. Vérifiez votre connexion et réessayez."
       },
       "setup": {
         "checking": "Vérification de Slack…",
@@ -8041,7 +8041,7 @@
         "approve": "Approuver dans Slack",
         "waiting": "En attente de Slack…",
         "newLink": "Obtenir un nouveau lien",
-        "uncertain": "Slack a peut-être créé une app nommée {{name}} qu’Orca ne peut pas utiliser. Si elle existe, supprimez-la dans les paramètres de l’app Slack, puis relancez la configuration.",
+        "uncertain": "Slack a peut-être créé une app nommée {{name}} qu’ZGFA ne peut pas utiliser. Si elle existe, supprimez-la dans les paramètres de l’app Slack, puis relancez la configuration.",
         "uncertainChecked": "J’ai vérifié Slack : cette app n’existe pas, ou je l’ai supprimée",
         "again": "Relancer la configuration",
         "tryIt": "Essayez-le dans n’importe quel canal ou DM",
@@ -8071,10 +8071,10 @@
       "postAs": {
         "title": "Publier en tant que",
         "changeOn": "Modifiez-le sur {{host}}",
-        "orcaUser": "Utilisateur Orca",
-        "viaOrca": "{{name}} (via Orca)",
+        "orcaUser": "Utilisateur ZGFA",
+        "viaOrca": "{{name}} (via ZGFA)",
         "sample": "On le livre après ça",
-        "linePlain": "Quand vous répondez à un fil Slack depuis Orca, la réponse est publiée en tant que {{name}}.",
+        "linePlain": "Quand vous répondez à un fil Slack depuis ZGFA, la réponse est publiée en tant que {{name}}.",
         "approve": "Approuver dans Slack",
         "waitingOn": "Passer à {{name}} nécessite l’approbation de {{installer}} dans Slack.",
         "waiting": "Passer à {{name}} nécessite une approbation dans Slack."
@@ -8087,7 +8087,7 @@
         "label": "Jeton d’actualisation de configuration",
         "paste": "Coller",
         "accessPasted": "C’est l’Access Token. Copiez le Refresh Token, celui juste à côté.",
-        "kept": "Orca Cloud conserve ce jeton chiffré, vos prochains bots dans cet espace de travail ne demanderont donc qu’un clic.",
+        "kept": "ZGFA Cloud conserve ce jeton chiffré, vos prochains bots dans cet espace de travail ne demanderont donc qu’un clic.",
         "step2Title": "Choisir l’espace de travail",
         "step3Title": "Coller le Refresh Token"
       },
@@ -8101,7 +8101,7 @@
         "workspace": "Espace de travail"
       },
       "reconnect": {
-        "whyNeeded": "Orca n’a aucun jeton Slack valide pour cet espace de travail.",
+        "whyNeeded": "ZGFA n’a aucun jeton Slack valide pour cet espace de travail.",
         "continue": "Continuer",
         "stopped": "Slack n’accepte plus le jeton qu’utilise {{host}}."
       }
@@ -8221,7 +8221,7 @@
       "search": "Rechercher des projets",
       "noMatch": "Aucun projet ne correspond à votre recherche.",
       "remoteShort": "Sur un autre hôte",
-      "missingShort": "N’est plus dans Orca",
+      "missingShort": "N’est plus dans ZGFA",
       "remove": "Retirer",
       "removeProject": "Retirer {{project}}"
     },
@@ -8233,23 +8233,23 @@
       "errors": {
         "off": "Linear arrive bientôt.",
         "replaced": "Linear n’a pas abouti. Une connexion Linear ou GitHub plus récente l’a peut-être remplacée. Recommencez.",
-        "wrongAccount": "Cette connexion a été lancée depuis un autre compte Orca. Reconnectez Linear depuis celui-ci.",
-        "alreadyLinked": "Ce compte Orca est associé à un autre utilisateur Linear dans cet espace de travail. Dissociez-le d’abord depuis ⋯ sur la page Linear.",
+        "wrongAccount": "Cette connexion a été lancée depuis un autre compte ZGFA. Reconnectez Linear depuis celui-ci.",
+        "alreadyLinked": "Ce compte ZGFA est associé à un autre utilisateur Linear dans cet espace de travail. Dissociez-le d’abord depuis ⋯ sur la page Linear.",
         "notAMember": "Seuls les membres à part entière de l’espace de travail Linear peuvent y choisir des personnes.",
         "rateLimited": "Trop de tentatives. Attendez une minute, puis réessayez.",
         "unavailable": "Linear n’a pas répondu. Réessayez."
       },
       "connection": {
-        "removeNote": "Les personnes de {{workspace}} ne peuvent plus lui confier d’issues, et sa liste de personnes Linear est vidée. Orca y reste installé.",
+        "removeNote": "Les personnes de {{workspace}} ne peuvent plus lui confier d’issues, et sa liste de personnes Linear est vidée. ZGFA y reste installé.",
         "removeConfirm": "Retirer",
         "finishSetup": "Terminer la configuration"
       },
-      "howToAskPlain": "Mentionnez @Orca {{handle}} sur une issue, ou ajoutez l’étiquette bot:{{handle}}.",
+      "howToAskPlain": "Mentionnez @ZGFA {{handle}} sur une issue, ou ajoutez l’étiquette bot:{{handle}}.",
       "setup": {
         "isOn": "{{name}} est sur Linear",
         "checking": "Vérification de Linear…",
         "retry": "Réessayer",
-        "install": "Orca n’est pas encore installé dans {{workspace}}. Un administrateur Linear l’installe une fois pour tout le monde.",
+        "install": "ZGFA n’est pas encore installé dans {{workspace}}. Un administrateur Linear l’installe une fois pour tout le monde.",
         "copyForAdmin": "Copier le lien pour l’administrateur",
         "installing": "En attente de l’installation…",
         "copied": "Lien copié.",
@@ -8260,7 +8260,7 @@
       },
       "connect": {
         "another": "Utiliser un autre espace de travail",
-        "stuck": "Bloqué sur une page Linear qui indique « Could not find OAuth client » ? L’app Linear d’Orca n’est pas encore ouverte à cet espace de travail. Un administrateur de l’espace de travail propriétaire de l’app doit la rendre publique.",
+        "stuck": "Bloqué sur une page Linear qui indique « Could not find OAuth client » ? L’app Linear d’ZGFA n’est pas encore ouverte à cet espace de travail. Un administrateur de l’espace de travail propriétaire de l’app doit la rendre publique.",
         "pick": "Choisissez un espace de travail Linear.",
         "handoffPick": "Choisissez l’espace de travail, puis Authorize.",
         "signIn": "Se connecter à Linear",
@@ -8284,8 +8284,8 @@
       "errors": {
         "off": "GitHub arrive bientôt.",
         "replaced": "GitHub n’a pas abouti. Une connexion Linear ou GitHub plus récente l’a peut-être remplacée. Recommencez.",
-        "wrongAccount": "Cette connexion a été lancée depuis un autre compte Orca. Reconnectez-vous avec GitHub depuis celui-ci.",
-        "alreadyLinked": "Ce compte Orca est associé à un autre utilisateur GitHub. Dissociez-le d’abord depuis ⋯ sur la page GitHub.",
+        "wrongAccount": "Cette connexion a été lancée depuis un autre compte ZGFA. Reconnectez-vous avec GitHub depuis celui-ci.",
+        "alreadyLinked": "Ce compte ZGFA est associé à un autre utilisateur GitHub. Dissociez-le d’abord depuis ⋯ sur la page GitHub.",
         "unavailable": "GitHub n’a pas répondu. Réessayez."
       },
       "setup": {
@@ -8294,7 +8294,7 @@
         "checking": "Vérification de GitHub…",
         "retry": "Réessayer",
         "installing": "En attente de l’installation ou de l’approbation d’un propriétaire de l’organisation…",
-        "install": "Installer l’app Orca",
+        "install": "Installer l’app ZGFA",
         "finish": "Terminé",
         "connectTitle": "Connecter GitHub",
         "close": "Fermer",
@@ -8305,7 +8305,7 @@
         "pushesOnHost": "{{name}} pousse du code depuis {{host}} avec son identifiant git."
       },
       "connection": {
-        "removeNote": "Les personnes ne peuvent plus lui demander sur GitHub, et sa liste de personnes GitHub est vidée. L’app Orca reste installée.",
+        "removeNote": "Les personnes ne peuvent plus lui demander sur GitHub, et sa liste de personnes GitHub est vidée. L’app ZGFA reste installée.",
         "removeConfirm": "Retirer",
         "finishSetup": "Terminer la configuration",
         "refresh": "Actualiser",
@@ -8320,9 +8320,9 @@
       "addMore": "Ajouter des dépôts ou une organisation",
       "checkingInstalls": "Recherche de modifications sur GitHub…",
       "connect": {
-        "readsOnly": "Orca lit uniquement votre nom d’utilisateur et votre identifiant GitHub.",
-        "requested": "Un propriétaire de l’organisation a été invité à approuver l’app Orca.",
-        "notInstalled": "L’app Orca n’est encore sur aucun de vos dépôts.",
+        "readsOnly": "ZGFA lit uniquement votre nom d’utilisateur et votre identifiant GitHub.",
+        "requested": "Un propriétaire de l’organisation a été invité à approuver l’app ZGFA.",
+        "notInstalled": "L’app ZGFA n’est encore sur aucun de vos dépôts.",
         "handoffPick": "Connectez-vous et choisissez les dépôts.",
         "signIn": "Se connecter à GitHub",
         "pickSubtitle": "Choisissez les dépôts dans lesquels il peut travailler"
@@ -8334,13 +8334,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "Terminez la connexion de {{service}} dans Orca sur {{host}}.",
+      "finishOnHost": "Terminez la connexion de {{service}} dans ZGFA sur {{host}}.",
       "otherComputer": "Un bot sur un autre ordinateur",
       "askEachTime": "Demander quel bot",
       "account": "Compte",
       "linkedAs": "Associé en tant que",
       "defaultBot": "Bot par défaut pour mes demandes",
-      "opensOnHost": "S’ouvre dans le navigateur d’Orca sur {{host}}.",
+      "opensOnHost": "S’ouvre dans le navigateur d’ZGFA sur {{host}}.",
       "signedInAs": "Connecté en tant que {{who}}",
       "continueOn": "Continuer sur {{host}}",
       "openSignInPage": "Ouvrir la page de connexion",
@@ -8368,7 +8368,7 @@
         "description": "Choisissez comment {{bot}} se connecte à votre Gmail, Agenda et Drive.",
         "self": "Auto-hébergé",
         "selfNote": "Votre propre app Google.",
-        "orca": "Hébergé par Orca",
+        "orca": "Hébergé par ZGFA",
         "orcaNote": "Connexion avec Google.",
         "soon": "Bientôt"
       },
@@ -8417,7 +8417,7 @@
       },
       "disconnect": {
         "title": "Déconnecter {{email}} ?",
-        "revokeNote": "Les bots cessent d’utiliser ce compte ici, et Google révoque l’accès d’Orca partout où il avait été autorisé.",
+        "revokeNote": "Les bots cessent d’utiliser ce compte ici, et Google révoque l’accès d’ZGFA partout où il avait été autorisé.",
         "removeOneNote": "Les bots cessent d’utiliser ce compte ici.",
         "removeNote": "Les bots cessent d’utiliser ce compte ici. Les réglages des bots sont conservés : Connecter Google le réactive donc.",
         "promotes": "{{email}} devient le compte par défaut.",
@@ -8433,7 +8433,7 @@
       "addAccount": "Ajouter un autre compte",
       "signIn": "Se connecter à Google",
       "handoff": "Choisissez votre compte, puis Autoriser.",
-      "signInWarning": "Google affichera un avertissement, car cette app est la vôtre et toute nouvelle. Choisissez Paramètres avancés, puis Accéder à Orca, et cochez toutes les cases sur l’écran suivant.",
+      "signInWarning": "Google affichera un avertissement, car cette app est la vôtre et toute nouvelle. Choisissez Paramètres avancés, puis Accéder à ZGFA, et cochez toutes les cases sur l’écran suivant.",
       "signInRun": {
         "failed": "La connexion Google a échoué. Réessayez."
       }
@@ -8445,13 +8445,13 @@
       "tidyUp": "Rangement"
     },
     "list": {
-      "updateOrcaOn": "Mettre à jour Orca sur {{host}}",
+      "updateOrcaOn": "Mettre à jour ZGFA sur {{host}}",
       "cantReach": "Impossible de joindre {{host}}. Ses bots s’afficheront une fois la connexion rétablie.",
       "noBotsYet": "Aucun bot pour l’instant.",
       "offline": "Hors ligne",
       "offEnd": "Les bots sont désactivés sur {{host}}.",
       "readFailed": "Impossible de charger les bots de {{host}}.",
-      "updateToSee": "Mettez à jour Orca sur {{host}} pour voir ses bots.",
+      "updateToSee": "Mettez à jour ZGFA sur {{host}} pour voir ses bots.",
       "showMore": "Afficher {{count}} de plus",
       "showMoreBots_one": "Afficher {{count}} bot de plus",
       "showMoreBots_many": "Afficher {{count}} bots de plus",
@@ -8473,7 +8473,7 @@
   },
   "hostMutation": {
     "renameOffline": "{{host}} est hors ligne. Votre texte reste ici jusqu'à ce que vous puissiez l'enregistrer.",
-    "renameUnconfirmed": "Pas encore confirmé. Orca vérifiera le nom quand {{host}} sera de retour.",
+    "renameUnconfirmed": "Pas encore confirmé. ZGFA vérifiera le nom quand {{host}} sera de retour.",
     "saving": "Enregistrement",
     "serverUnreachable": "Impossible de joindre son serveur."
   },
@@ -8539,8 +8539,8 @@
     "signIn": "Se connecter",
     "projectsOnly": "{{projects}} uniquement",
     "moreFor": "Plus d'actions pour {{name}}",
-    "moveToOrca": "Déplacer vers Orca",
-    "copyToOrca": "Copier vers Orca",
+    "moveToOrca": "Déplacer vers ZGFA",
+    "copyToOrca": "Copier vers ZGFA",
     "signInAgain": "Se reconnecter",
     "signOut": "Se déconnecter",
     "workspaces": "Espaces de travail",
@@ -8573,14 +8573,14 @@
     "restartSessions": "Redémarrer les sessions ({{count}})",
     "restarted": "Sessions redémarrées : {{count}}",
     "agentFileTitle": "Activer {{server}} pour {{agent}} ?",
-    "agentFileMessage": "Orca gardera vos serveurs MCP dans le fichier de paramètres de {{agent}} ({{file}}). Vos propres entrées restent telles quelles.",
-    "agentFilesMessage": "Orca gardera vos serveurs MCP dans leurs fichiers de paramètres. Vos propres entrées restent telles quelles.",
+    "agentFileMessage": "ZGFA gardera vos serveurs MCP dans le fichier de paramètres de {{agent}} ({{file}}). Vos propres entrées restent telles quelles.",
+    "agentFilesMessage": "ZGFA gardera vos serveurs MCP dans leurs fichiers de paramètres. Vos propres entrées restent telles quelles.",
     "allow": "Autoriser",
     "removeTitle": "Supprimer {{name}} ?",
     "removeMessageSavedData": "Les sessions qui l'utilisent peuvent perdre l'accès dès maintenant. Cela peut supprimer les en-têtes, variables d'environnement ou la connexion enregistrés pour ce serveur. Dans ce cas, vous devrez peut-être les saisir à nouveau ou vous reconnecter pour retrouver cet accès.",
     "remove": "Supprimer",
-    "moveTitle": "Déplacer {{name}} vers Orca ?",
-    "moveMessage": "Orca le retire des paramètres de {{agents}} et en conserve une sauvegarde.",
+    "moveTitle": "Déplacer {{name}} vers ZGFA ?",
+    "moveMessage": "ZGFA le retire des paramètres de {{agents}} et en conserve une sauvegarde.",
     "move": "Déplacer",
     "workspacesCount": "{{count}} espaces de travail",
     "workspacesAllButCount": "Tous sauf {{count}}",

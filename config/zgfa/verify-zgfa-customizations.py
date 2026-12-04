@@ -115,36 +115,31 @@ def main() -> int:
         ['#12181e'],
         'landing logo must not render with the legacy dark tile background',
     )
-    # 4. Mobile companion UI entry points stay hidden until ZGFA mobile client and relay ship.
+    # 4. Mobile relay and mobile download links must target ZGFA services (relay.zgfa.com / m.zgfa.com).
+    require(
+        'src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts',
+        ["PRODUCTION_RELAY_DIRECTOR_URL = 'https://relay.zgfa.com'"],
+        'mobile relay director must point to https://relay.zgfa.com',
+    )
     forbid(
-        'src/renderer/src/components/sidebar/chrome/SidebarNav.tsx',
-        ['settings?.showMobileButton === true'],
-        'Mobile button must stay hidden in sidebar and app rail',
+        'src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts',
+        ['relay.onorca.dev'],
+        'mobile relay director must not fall back to upstream relay.onorca.dev',
     )
     require(
-        'src/renderer/src/components/app-rail/AppRail.tsx',
-        ["id !== 'mobile'"],
-        'Mobile must stay excluded from App Rail customize menu',
+        'src/renderer/src/components/mobile/mobile-platform-copy.ts',
+        ['https://m.zgfa.com'],
+        'mobile install QR/links must point to ZGFA mobile portal',
     )
     forbid(
-        'src/renderer/src/components/settings/navigation/settings-navigation-capability-sections.ts',
-        ["id: 'mobile'", 'getMobileSettingsPaneSearchEntries'],
-        'Mobile section must stay hidden from Settings navigation',
+        'src/renderer/src/components/mobile/mobile-platform-copy.ts',
+        ['apps.apple.com/app/orca-ide', 'orca.dev/download/android'],
+        'mobile install links must not point to upstream Orca downloads',
     )
-    forbid(
-        'src/renderer/src/components/settings/page/settings-page-renderer.tsx',
-        ['renderMobileSettingsSection'],
-        'Mobile section must not be rendered in Settings page',
-    )
-    forbid(
-        'src/renderer/src/components/settings/appearance/AppearanceWindowSidebarSection.tsx',
-        ['Show Orca Mobile button', 'showMobileButton'],
-        'Show Mobile button toggle must stay hidden in Appearance settings',
-    )
-    forbid(
-        'src/main/menu/register-app-menu.ts',
-        ['menu.showMobileButton', 'Show Orca Mobile Button'],
-        'Show Mobile button menu item must stay hidden in app menu',
+    require(
+        'src/renderer/src/components/settings/mobile/MobileSettingsPane.tsx',
+        ['https://m.zgfa.com'],
+        'Mobile settings install links must point to ZGFA mobile portal',
     )
     require(
         'config/electron-builder.config.cjs',

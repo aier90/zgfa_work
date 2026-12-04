@@ -26,7 +26,7 @@ import { getZgfaAuthEndpoints } from '../zgfa-auth/zgfa-auth-config'
 
 const DEFAULT_SCOPE = 'openid profile email offline_access'
 const PRODUCTION_CLIENT_ID = 'zgfa-workbench'
-const PRODUCTION_RELAY_DIRECTOR_URL = 'https://relay.onorca.dev'
+const PRODUCTION_RELAY_DIRECTOR_URL = 'https://relay.zgfa.com'
 
 // Packaged main omits NODE_ENV; use packaged status to gate development auth overrides.
 // No installed environment (a bare Node import) reads as unpackaged, as Electron's absent `app` did.
@@ -64,6 +64,8 @@ export function getOrcaCloudAuthConfig(
   }
 
   const authBaseUrl = cleanEndpointUrl(effectiveEnv.ORCA_CLOUD_AUTH_URL) ?? apiBaseUrl
+  const relayDirectorUrl =
+    cleanOrigin(effectiveEnv.ORCA_RELAY_URL, allowLoopbackHttp) ?? PRODUCTION_RELAY_DIRECTOR_URL
   return {
     configured: true,
     config: {
@@ -91,13 +93,11 @@ export function getOrcaCloudAuthConfig(
         endpoint(apiBaseUrl, '/v1/desktop/auth/logout'),
       relayTokenEndpoint:
         cleanEndpointUrl(effectiveEnv.ORCA_CLOUD_RELAY_TOKEN_URL) ??
-        endpoint(apiBaseUrl, '/v1/desktop/auth/relay-token'),
+        endpoint(relayDirectorUrl, '/v1/desktop/auth/relay-token'),
       connectorTokenEndpoint:
         cleanEndpointUrl(effectiveEnv.ORCA_CLOUD_CONNECTOR_TOKEN_URL) ??
         endpoint(apiBaseUrl, '/v1/desktop/auth/connector-token'),
-      relayDirectorUrl:
-        cleanOrigin(effectiveEnv.ORCA_RELAY_URL, allowLoopbackHttp) ??
-        PRODUCTION_RELAY_DIRECTOR_URL,
+      relayDirectorUrl,
       clientId,
       scope: effectiveEnv.ORCA_CLOUD_AUTH_SCOPE?.trim() || DEFAULT_SCOPE
     }

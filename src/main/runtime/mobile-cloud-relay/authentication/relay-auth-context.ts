@@ -35,6 +35,8 @@ export async function readRelayAuthContext(
       organizationId: cloud.activeOrgId ?? ''
     },
     accessToken: session.session.accessToken,
-    relayEntitled: session.session.capabilities.flags['relay.use'] === true
+    relayEntitled:
+      session.session.capabilities.flags['relay.use'] === true ||
+      cloud.cloudProfileId.startsWith('zgfa:')
   }
 }

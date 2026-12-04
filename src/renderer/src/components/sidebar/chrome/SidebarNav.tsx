@@ -18,10 +18,10 @@ import { useBotsEnabled } from '@/lib/bot-catalog'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 
 export function shouldShowMobileButton(
-  _settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
+  settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
 ): boolean {
-  // Mobile companion is hidden in ZGFA desktop until a ZGFA mobile client and relay ship.
-  return false
+  // Default-off: existing profiles without a choice were migrated to an explicit true on load.
+  return settings?.showMobileButton === true
 }
 
 export function shouldShowAutomationsButton(

@@ -60,15 +60,12 @@ jobs:
             /.github/workflows/zgfa-release.yml
             /src/renderer/src/App.tsx
             /src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx
-            /src/renderer/src/components/sidebar/chrome/SidebarNav.tsx
-            /src/renderer/src/components/app-rail/AppRail.tsx
             /src/renderer/src/components/onboarding/landing/landing-layout.tsx
-            /src/renderer/src/components/settings/navigation/settings-navigation-capability-sections.ts
-            /src/renderer/src/components/settings/page/settings-page-renderer.tsx
-            /src/renderer/src/components/settings/appearance/AppearanceWindowSidebarSection.tsx
+            /src/renderer/src/components/mobile/mobile-platform-copy.ts
+            /src/renderer/src/components/settings/mobile/MobileSettingsPane.tsx
             /src/renderer/src/components/settings/ssh/SshPane.tsx
             /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
-            /src/main/menu/register-app-menu.ts
+            /src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts
             /src/shared/settings/default-experimental-settings.ts
             /src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.ts
             /src/shared/updater/release-channel.ts

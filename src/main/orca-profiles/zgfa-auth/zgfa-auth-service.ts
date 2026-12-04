@@ -61,7 +61,7 @@ function commitZgfaLogin(
     refreshToken: token,
     expiresAt: Date.now() + ZGFA_TOKEN_LIFETIME_MS,
     cloud,
-    capabilities: { flags: {}, refreshedAt: Date.now() }
+    capabilities: { flags: { 'relay.use': true }, refreshedAt: Date.now() }
   }
   signInCloudSession(active.profile.id, userDataPath, exchange)
   const list = linkOrcaProfileToCloud(active.profile.id, cloud, userDataPath)
