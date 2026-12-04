@@ -151,6 +151,11 @@ def main() -> int:
         ["owner: 'aier90'", "'zgfa_work'", "productName: '众高AI工作台'"],
         'electron-builder must preserve ZGFA branding and GitHub publish repo',
     )
+    require(
+        '.github/workflows/zgfa-release.yml',
+        ['./.github/workflows/qualified-orcad-template.yml', "ORCA_REQUIRE_ORCAD_TEMPLATE: '1'"],
+        'release workflow must bundle orcad-template so SSH remote hosts can deploy orcad',
+    )
 
     if errors:
         print('ZGFA customization guard failed:', file=sys.stderr)
