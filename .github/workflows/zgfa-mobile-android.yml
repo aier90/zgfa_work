@@ -36,6 +36,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Verify ZGFA customizations
+        run: python3 ../config/zgfa/verify-zgfa-customizations.py
+
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
@@ -142,6 +145,18 @@ jobs:
               --title "众高AI工作台手机版 ${RELEASE_TAG}" \
               --notes "众高AI工作台 Android 客户端正式安装包（支持局域网直连及众高公网中继 relay.zgfa.com）。"
           fi
+
+      - name: Verify desktop latest.yml was not hijacked
+        run: |
+          set -euo pipefail
+          latest_tag="$(curl -fsS "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/latest" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("tag_name",""))')"
+          echo "Current GitHub /releases/latest tag: ${latest_tag}"
+          if [[ "$latest_tag" == android-v* ]]; then
+            echo "::error::Android release hijacked GitHub /releases/latest (${latest_tag})! Desktop auto-updater would fail."
+            exit 1
+          fi
+          curl -fsSLI "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/latest.yml?cb=$(date +%s)" >/dev/null
+          echo "Verified desktop latest.yml is reachable (HTTP 200)."
 
       - name: Mirror signed Android APK to m.zgfa.com
         continue-on-error: true
