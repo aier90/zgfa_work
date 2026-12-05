@@ -4,6 +4,7 @@ import type { MobileSocketWiring } from '../../rpc/mobile/mobile-socket-wiring'
 import type { RelayIdentity } from '../session-lifecycle/relay-session-broker-contract'
 import type { MobileRelayStatus as RelayBrokerStatus } from '../../../../shared/remote-runtime/relay/mobile-relay-status'
 import type { RelayRegion } from '../region-selection/relay-region-probe'
+import type { RelayControlClientOptions } from '../control-channel/relay-control-client-options'
 
 export type RelayOriginPoolOptions = {
   directorUrl: string
@@ -14,6 +15,7 @@ export type RelayOriginPoolOptions = {
   mobileSocketWiring: MobileSocketWiring
   isCurrent: () => boolean
   onStatus: (status: RelayBrokerStatus) => void
+  onAutoPairRequest?: RelayControlClientOptions['onAutoPairRequest']
   resolvePreferredRegion?: () => Promise<RelayRegion | undefined>
   fetch?: typeof globalThis.fetch
   createControlSocket?: (url: string, relayJwt: string) => WebSocket

@@ -2,6 +2,15 @@ import type WebSocket from 'ws'
 import type { E2EEKeypair } from '../../rpc/server/pairing/e2ee-keypair'
 import type { RelayConnectionOpenMessage, RelayDrainMessage } from './relay-control-protocol'
 
+export type ZgfaAutoPairRequest = {
+  reqId: string
+  deviceName?: string
+}
+
+export type ZgfaAutoPairResponse =
+  | { ok: true; pairingUrl: string; hostName: string }
+  | { ok: false; error: string; message?: string }
+
 export type RelayControlClientOptions = {
   cellUrl: string
   relayJwt: string
@@ -16,6 +25,7 @@ export type RelayControlClientOptions = {
   onDrain: (message: RelayDrainMessage) => void
   onClose: (code: number) => void
   onPendingChanged?: () => void
+  onAutoPairRequest?: (request: ZgfaAutoPairRequest) => Promise<ZgfaAutoPairResponse>
   createSocket?: (url: string, relayJwt: string) => WebSocket
   connectDeadlineMs?: number
   /** Arms the path-stall detector (two-path failover); unset keeps liveness exactly as before. */

@@ -5,6 +5,7 @@ import type { RelayIdentity } from '../session-lifecycle/relay-session-broker-co
 import type { RelayAssignment } from '../director/relay-http-client'
 import type { RelayControlOrigin } from './relay-control-origin'
 import type { RelayDrainMessage } from '../control-channel/relay-control-protocol'
+import type { RelayControlClientOptions } from '../control-channel/relay-control-client-options'
 
 export type RelayControlOriginOptions = {
   assignment: RelayAssignment
@@ -23,6 +24,7 @@ export type RelayControlOriginOptions = {
   onDataPathUnhealthy: (origin: RelayControlOrigin) => void
   onClose: (origin: RelayControlOrigin, code: number) => void
   onPendingChanged?: (origin: RelayControlOrigin) => void
+  onAutoPairRequest?: RelayControlClientOptions['onAutoPairRequest']
   // Test seam: deterministic failover start jitter.
   random?: () => number
 }

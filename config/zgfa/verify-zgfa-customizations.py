@@ -212,6 +212,16 @@ def main() -> int:
         ['--prerelease', '--latest=false'],
         'Android releases must never hijack GitHub /releases/latest from desktop auto-updater',
     )
+    require(
+        'src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts',
+        ["identity.profileId.startsWith('zgfa:')", 'onAutoPairRequest'],
+        'Desktop relay must stay online for signed-in ZGFA users and answer zero-QR auto-pair requests',
+    )
+    require(
+        'mobile/src/home/MobileHomeEmptyState.tsx',
+        ['ZgfaAccountConnectView'],
+        'Mobile empty state must default to ZGFA account zero-QR auto-connect',
+    )
     icon_path = ROOT / 'mobile/assets/icon.png'
     if icon_path.is_file():
         hdr = icon_path.read_bytes()[:26]

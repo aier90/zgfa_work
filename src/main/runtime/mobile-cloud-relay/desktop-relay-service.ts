@@ -1,3 +1,4 @@
+import { hostname } from 'node:os'
 import type { OrcaCloudAuthConfig } from '../../orca-profiles/cloud-auth/profile-cloud-auth-config'
 import type { MobilePairingConnectionContext } from '../rpc/server/runtime-rpc-pairing-types'
 import type { OrcaRuntimeRpcServer } from '../rpc/server/runtime-rpc'
@@ -46,6 +47,7 @@ export class DesktopRelayService {
   private readonly demandLedger: RelayDemandLedger
   private demandExpiryTimer: ReturnType<typeof setTimeout> | null = null
   private livenessTimer: ReturnType<typeof setInterval> | null = null
+  private autoPairQueue: Promise<unknown> = Promise.resolve()
   private stopped = false
 
   constructor(options: DesktopRelayServiceOptions) {
@@ -66,7 +68,9 @@ export class DesktopRelayService {
     this.coordinator = new RelayAuthCoordinator({
       readContext: (authOrigin) =>
         readRelayAuthContext(options.authConfig, options.userDataPath, authOrigin),
-      hasDemand: ({ identity }) => this.demandLedger.hasDemand(relayIdentityKey(identity)),
+      hasDemand: ({ identity }) =>
+        identity.profileId.startsWith('zgfa:') ||
+        this.demandLedger.hasDemand(relayIdentityKey(identity)),
       openBroker: async ({ context, isCurrent, refreshAccessToken }) => {
         const broker = await RelaySessionBroker.connect({
           authConfig: options.authConfig,
@@ -82,7 +86,8 @@ export class DesktopRelayService {
           resolvePreferredRegion: regionPreference.resolvePreferredRegion,
           measureRegionDecision: regionPreference.measureRegionDecision,
           onAssignedCellActive: regionPreference.noteAssignedCell,
-          onStatus: options.onStatus
+          onStatus: options.onStatus,
+          onAutoPairRequest: ({ deviceName }) => this.handleAutoPairRequest(deviceName)
         })
         void this.flushRevokeOutbox(broker)
         return broker
@@ -233,6 +238,43 @@ export class DesktopRelayService {
 
   demandStateChanged(): void {
     this.refreshDemand()
+  }
+
+  private handleAutoPairRequest(
+    deviceName?: string
+  ): Promise<
+    | { ok: true; pairingUrl: string; hostName: string }
+    | { ok: false; error: string; message?: string }
+  > {
+    const run = async (): Promise<
+      | { ok: true; pairingUrl: string; hostName: string }
+      | { ok: false; error: string; message?: string }
+    > => {
+      const offer = await this.runtimeRpc.createMobilePairingOffer({
+        connectionMode: 'automatic',
+        exposure: 'as-bound',
+        rotate: true,
+        name: deviceName?.trim() || '众高移动端'
+      })
+      if (!offer.available) {
+        return {
+          ok: false,
+          error: offer.reason,
+          message: offer.guidance
+        }
+      }
+      return {
+        ok: true,
+        pairingUrl: offer.pairingUrl,
+        hostName: hostname()
+      }
+    }
+    const result = this.autoPairQueue.then(run, run)
+    this.autoPairQueue = result.then(
+      () => undefined,
+      () => undefined
+    )
+    return result
   }
 
   stop(): void {

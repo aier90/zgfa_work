@@ -2,6 +2,7 @@ import {
   Bell,
   Globe,
   Info,
+  Laptop,
   LifeBuoy,
   MessageSquare,
   Mic,
@@ -29,6 +30,12 @@ export function mobileSettingsMenuGroups({
 }): [MobileSettingsMenuItem[], MobileSettingsMenuItem[], MobileSettingsMenuItem[]] {
   return [
     [
+      {
+        id: 'zgfaAccount',
+        label: '众高账号与电脑',
+        icon: Laptop,
+        onPress: () => push('/zgfa-account')
+      },
       {
         id: 'appearance',
         label: t('settings.menuItems.appearance', 'Appearance'),

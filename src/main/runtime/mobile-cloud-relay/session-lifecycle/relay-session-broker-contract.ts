@@ -9,6 +9,7 @@ import type {
   RelayRegionDecision,
   RelayRegionWindow
 } from '../region-selection/relay-region-correction-protocol'
+import type { RelayControlClientOptions } from '../control-channel/relay-control-client-options'
 
 export type RelayIdentity = {
   userId: string
@@ -38,6 +39,7 @@ export type RelaySessionBrokerOptions = {
   onAssignedCellActive?: (cellUrl: string) => void
   /** `cellUrl` is absent whenever the host holds no active assignment. */
   onStatus: MobileRelayStatusPublisher
+  onAutoPairRequest?: RelayControlClientOptions['onAutoPairRequest']
   fetch?: typeof globalThis.fetch
   createControlSocket?: (url: string, relayJwt: string) => WebSocket
   createDataSocket?: (url: string) => WebSocket

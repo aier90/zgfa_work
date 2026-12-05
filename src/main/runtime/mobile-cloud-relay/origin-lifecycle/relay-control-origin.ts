@@ -231,6 +231,7 @@ export class RelayControlOrigin {
       onConnectionOpen: (message) => this.openConnection(message),
       onDrain: (message) => this.options.onDrain(this, message),
       onPendingChanged: () => this.options.onPendingChanged?.(this),
+      onAutoPairRequest: this.options.onAutoPairRequest,
       onClose: (code) => {
         this.controls.delete(control)
         clearTimeout(this.retiredControlTimers.get(control))

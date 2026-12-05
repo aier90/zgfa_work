@@ -166,7 +166,8 @@ export function MobileHomeScreen() {
     }
   }
 
-  const pairDesktop = useCallback(() => router.push('/pair-scan'), [router])
+  const pairDesktop = useCallback(() => router.push('/zgfa-account'), [router])
+  const scanDesktopQr = useCallback(() => router.push('/pair-scan'), [router])
   const pastePairingCode = useCallback(
     (code: string) => {
       handOffPastedPairingCode(code)
@@ -245,6 +246,7 @@ export function MobileHomeScreen() {
                     onOpenHost={openHost}
                     onOpenHostActions={openHostActions}
                     onPairDesktop={pairDesktop}
+                    onScanCode={scanDesktopQr}
                     onPastePairingCode={pastePairingCode}
                     onOpenTasks={openTasks}
                     onOpenSettings={openSettings}

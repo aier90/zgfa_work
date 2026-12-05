@@ -73,6 +73,8 @@ jobs:
             /mobile/src/settings/mobile-settings-menu-items.ts
             /mobile/src/diagnostics/connection-diagnostics-submission.ts
             /mobile/fastlane/Fastfile
+            /mobile/src/home/MobileHomeEmptyState.tsx
+            /src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts
             /src/renderer/src/components/settings/ssh/SshPane.tsx
             /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
             /src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts
