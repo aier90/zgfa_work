@@ -849,6 +849,8 @@ module.exports = {
     include: resolve(__dirname, 'nsis', 'orca-installer-hooks.nsh')
   },
   mac: {
+    // ASCII filename prevents GitHub Release upload from mangling non-ASCII productName and breaking latest-mac.yml URLs.
+    artifactName: 'zgfa-macos-${arch}.${ext}',
     // Alternate rank preserves Finder’s default; one entry per extension because app-builder globs the value as a string.
     fileAssociations: [
       ...MARKDOWN_FILE_EXTENSIONS.map((ext) => ({

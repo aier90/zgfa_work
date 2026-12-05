@@ -370,12 +370,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for required in zgfa-macos-arm64.dmg zgfa-macos-x64.dmg latest-mac.yml; do
+          for required in zgfa-macos-arm64.dmg zgfa-macos-x64.dmg zgfa-macos-arm64.zip zgfa-macos-x64.zip latest-mac.yml; do
             if [[ ! -s "dist/$required" ]]; then
               echo "::error::Missing or empty macOS artifact: dist/$required"
               exit 1
             fi
           done
+          python3 - <<'PY'
+          import os, re, sys
+          yml = open('dist/latest-mac.yml', encoding='utf-8').read()
+          refs = sorted(set(re.findall(r'^\s*(?:- )?(?:url|path):\s*(\S+)\s*$', yml, re.M)))
+          missing = [r for r in refs if not os.path.isfile(os.path.join('dist', r))]
+          if missing:
+              print('::error::latest-mac.yml references missing dist files:', missing, file=sys.stderr)
+              sys.exit(1)
+          print('Verified all latest-mac.yml refs exist in dist/:', refs)
+          PY
           ls -lh dist/*.dmg dist/*.zip dist/latest-mac.yml
 
       - name: Upload macOS artifacts
@@ -449,6 +459,34 @@ jobs:
             fi
             gh "${args[@]}"
           fi
+
+      - name: Verify published auto-update manifests and asset URLs
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, sys, urllib.request
+          repo = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['RELEASE_TAG']
+          for yml in ('latest.yml', 'latest-mac.yml'):
+              if not os.path.isfile(os.path.join('release-assets', yml)):
+                  continue
+              url = f'https://github.com/{repo}/releases/download/{tag}/{yml}'
+              with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zgfa-ci'}), timeout=20) as r:
+                  body = r.read().decode('utf-8')
+              refs = sorted(set(re.findall(r'^\s*(?:- )?(?:url|path):\s*(\S+)\s*$', body, re.M)))
+              for ref in refs:
+                  asset_url = f'https://github.com/{repo}/releases/download/{tag}/{ref}'
+                  req = urllib.request.Request(asset_url, method='HEAD', headers={'User-Agent': 'zgfa-ci'})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      if r.status != 200:
+                          print(f'::error::Asset {ref} returned HTTP {r.status}', file=sys.stderr)
+                          sys.exit(1)
+                  print(f'Verified {yml} -> {ref} (HTTP 200)')
+          PY
 
       - name: Download official mobile web bundle (if produced)
         id: mobile_web_art

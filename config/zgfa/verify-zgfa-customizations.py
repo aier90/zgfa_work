@@ -144,8 +144,13 @@ def main() -> int:
     )
     require(
         'config/electron-builder.config.cjs',
-        ["owner: 'aier90'", "'zgfa_work'", "productName: '众高AI工作台'"],
-        'electron-builder must preserve ZGFA branding and GitHub publish repo',
+        [
+            "owner: 'aier90'",
+            "'zgfa_work'",
+            "productName: '众高AI工作台'",
+            "artifactName: 'zgfa-macos-${arch}.${ext}'",
+        ],
+        'electron-builder must preserve ZGFA branding, ASCII macOS zip/dmg names, and GitHub publish repo',
     )
     require(
         '.github/workflows/zgfa-release.yml',
