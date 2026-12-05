@@ -58,6 +58,7 @@ jobs:
             /config/electron-builder.config.cjs
             /config/zgfa/verify-zgfa-customizations.py
             /.github/workflows/zgfa-release.yml
+            /.github/workflows/zgfa-mobile-android.yml
             /src/renderer/src/App.tsx
             /src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx
             /src/renderer/src/components/onboarding/landing/landing-layout.tsx

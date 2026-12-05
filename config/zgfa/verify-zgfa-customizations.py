@@ -197,6 +197,11 @@ def main() -> int:
         ['BUNDLE_ID = "com.stably.orca.mobile"', 'WORKSPACE = File.join(MOBILE_ROOT, "ios", "Orca.xcworkspace")'],
         'Fastfile must resolve ZGFA bundle ID and workspace dynamically',
     )
+    require(
+        '.github/workflows/zgfa-mobile-android.yml',
+        ['--prerelease', '--latest=false'],
+        'Android releases must never hijack GitHub /releases/latest from desktop auto-updater',
+    )
     icon_path = ROOT / 'mobile/assets/icon.png'
     if icon_path.is_file():
         hdr = icon_path.read_bytes()[:26]

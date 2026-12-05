@@ -132,10 +132,13 @@ jobs:
           set -euo pipefail
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" dist/zgfa-mobile-android.apk --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false
           else
             gh release create "$RELEASE_TAG" dist/zgfa-mobile-android.apk \
               --repo "$GITHUB_REPOSITORY" \
               --target "$TARGET_SHA" \
+              --prerelease \
+              --latest=false \
               --title "众高AI工作台手机版 ${RELEASE_TAG}" \
               --notes "众高AI工作台 Android 客户端正式安装包（支持局域网直连及众高公网中继 relay.zgfa.com）。"
           fi
