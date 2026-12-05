@@ -8,7 +8,8 @@ function isOrcaInstallUrl(data: string): boolean {
       case 'https://apps.apple.com':
         return /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6766130217$/.test(path)
       case 'https://m.zgfa.com':
-        return path === '' || path === '/download/android'
+      case 'https://www.zgfa.com':
+        return path === '' || path === '/download/android' || path === '/downloads/zgfa-mobile-android.apk'
       // onorca.dev: desktops released before the move to orca.dev show the old host.
       case 'https://orca.dev':
       case 'https://www.orca.dev':
@@ -19,8 +20,11 @@ function isOrcaInstallUrl(data: string): boolean {
       case 'https://testflight.apple.com':
         return path === '/join/YjeGMQBA'
       case 'https://github.com':
-        return /^\/stablyai\/orca\/releases\/download\/mobile-android-v[^/]+\/app-release\.apk$/.test(
-          path
+        return (
+          /^\/aier90\/zgfa_work\/releases\/download\/android-v[^/]+\/[^/]+\.apk$/.test(path) ||
+          /^\/stablyai\/orca\/releases\/download\/mobile-android-v[^/]+\/app-release\.apk$/.test(
+            path
+          )
         )
       default:
         return false
@@ -36,5 +40,5 @@ export function getPairingScanErrorMessage(data: string, t: Translate): string {
         'app.pairScan.downloadCodeScanned',
         'That’s the download code. Scan the pairing code in Settings → Mobile on your computer.'
       )
-    : t('app.pairScan.invalidQrCode', 'Not a valid Orca QR code')
+    : t('app.pairScan.invalidQrCode', 'Not a valid ZGFA QR code')
 }

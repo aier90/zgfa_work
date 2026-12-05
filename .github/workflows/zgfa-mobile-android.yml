@@ -23,7 +23,7 @@ jobs:
   build-android-apk:
     if: github.repository == 'aier90/zgfa_work'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: write
     defaults:
@@ -141,6 +141,8 @@ jobs:
           fi
 
       - name: Mirror signed Android APK to m.zgfa.com
+        continue-on-error: true
+        timeout-minutes: 25
         env:
           ZGFA_DEPLOY_SSH_KEY: ${{ secrets.ZGFA_DEPLOY_SSH_KEY }}
           RELEASE_TAG: ${{ steps.meta.outputs.tag }}
@@ -153,8 +155,8 @@ jobs:
           umask 077
           printf '%s\n' "$ZGFA_DEPLOY_SSH_KEY" > "$RUNNER_TEMP/zgfa_deploy_key"
           chmod 600 "$RUNNER_TEMP/zgfa_deploy_key"
-          SSH_OPTS=(-i "$RUNNER_TEMP/zgfa_deploy_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15)
-          for attempt in 1 2 3; do
+          SSH_OPTS=(-i "$RUNNER_TEMP/zgfa_deploy_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=5)
+          for attempt in 1 2; do
             if scp "${SSH_OPTS[@]}" dist/zgfa-mobile-android.apk root@14.22.113.191:/tmp/zgfa-mobile-android.apk \
               && ssh "${SSH_OPTS[@]}" root@14.22.113.191 "/www/wwwroot/m.zgfa.com/deploy-android-apk.sh /tmp/zgfa-mobile-android.apk '$RELEASE_TAG' && rm -f /tmp/zgfa-mobile-android.apk"; then
               rm -f "$RUNNER_TEMP/zgfa_deploy_key"
@@ -164,4 +166,5 @@ jobs:
             sleep 5
           done
           rm -f "$RUNNER_TEMP/zgfa_deploy_key"
+          echo "::warning::Domestic mirror to m.zgfa.com timed out or failed; GitHub Release is already live."
           exit 1

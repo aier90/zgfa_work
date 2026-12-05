@@ -179,7 +179,7 @@
       "openSettings": "開啟設定",
       "pairingFailed": "配對失敗：{{error}}",
       "pasteCodeMessage": "複製電腦上 QR Code 下方顯示的配對碼。",
-      "pasteCodePlaceholder": "orca://pair?code=... 或貼上配對碼",
+      "pasteCodePlaceholder": "zgfa://pair?code=... 或貼上配對碼",
       "pasteCodeTitle": "貼上配對碼",
       "runtimeAccessLink": "此連結是給另一個 众高AI工作台 App 使用的。請在電腦上的「設定」→「行動版」中掃描 QR Code，或在伺服器上執行 orca pair --mobile。",
       "couldNotPair": "無法配對",

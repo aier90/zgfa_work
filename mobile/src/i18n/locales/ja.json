@@ -179,7 +179,7 @@
       "openSettings": "設定を開く",
       "pairingFailed": "ペアリングに失敗しました：{{error}}",
       "pasteCodeMessage": "コンピュータの QR コードの下に表示されているコードをコピーしてください。",
-      "pasteCodePlaceholder": "orca://pair?code=... またはコードを貼り付け",
+      "pasteCodePlaceholder": "zgfa://pair?code=... またはコードを貼り付け",
       "pasteCodeTitle": "ペアリングコードを貼り付け",
       "runtimeAccessLink": "このリンクは別の ZGFA アプリ用です。コンピュータの「設定」→「モバイル」にあるコードをスキャンするか、サーバーで orca pair --mobile を実行してください。",
       "couldNotPair": "ペアリングできませんでした",

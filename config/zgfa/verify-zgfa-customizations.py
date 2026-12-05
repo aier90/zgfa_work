@@ -2,6 +2,7 @@
 """Verify ZGFA branding, auth, updater, and menu customizations survive upstream syncs."""
 
 from pathlib import Path
+import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -156,6 +157,56 @@ def main() -> int:
         ['(?:zgfa|orca):\\/\\/'],
         'mobile pairing parser must accept both zgfa:// and orca:// QR URLs',
     )
+    require(
+        'mobile/app.json',
+        ['"com.zgfa.workbench.mobile"', '"com.zgfa.workbench"', '"zgfa"'],
+        'mobile app.json must preserve ZGFA bundle IDs and zgfa URL scheme',
+    )
+    forbid(
+        'mobile/app.json',
+        ['Orca connects', 'Allow Orca'],
+        'iOS Info.plist permission prompts must not reference Orca',
+    )
+    forbid(
+        'mobile/src/app-update/app-store-update-source.ts',
+        ['com.stably.orca.mobile'],
+        'iOS App Store update lookup must target ZGFA bundle ID, never Orca',
+    )
+    require(
+        'mobile/src/app-update/github-release-update-source.ts',
+        ['https://m.zgfa.com/download/android/version.json', 'aier90/zgfa_work'],
+        'Android update check must target ZGFA m.zgfa.com and aier90/zgfa_work',
+    )
+    forbid(
+        'mobile/src/settings/about-screen.tsx',
+        ['https://orca.dev', 'github.com/stablyai/orca', 'x.com/orca_build'],
+        'mobile About screen must not link to upstream Orca properties',
+    )
+    forbid(
+        'mobile/src/settings/mobile-settings-menu-items.ts',
+        ['https://orca.dev/privacy', 'github.com/stablyai/orca'],
+        'mobile Settings links must point to ZGFA privacy policy and support',
+    )
+    forbid(
+        'mobile/src/diagnostics/connection-diagnostics-submission.ts',
+        ['https://orca.dev/v1/feedback'],
+        'mobile diagnostics must not submit reports to upstream orca.dev',
+    )
+    forbid(
+        'mobile/fastlane/Fastfile',
+        ['BUNDLE_ID = "com.stably.orca.mobile"', 'WORKSPACE = File.join(MOBILE_ROOT, "ios", "Orca.xcworkspace")'],
+        'Fastfile must resolve ZGFA bundle ID and workspace dynamically',
+    )
+    icon_path = ROOT / 'mobile/assets/icon.png'
+    if icon_path.is_file():
+        hdr = icon_path.read_bytes()[:26]
+        if len(hdr) >= 26 and hdr[:8] == b'\x89PNG\r\n\x1a\n':
+            _w, _h, _depth, color_type = struct.unpack('>IIBB', hdr[16:26])
+            if color_type in (4, 6):
+                errors.append(
+                    '[mobile/assets/icon.png] PNG contains alpha channel (color_type='
+                    f'{color_type}); App Store Connect rejects transparent iOS icons'
+                )
 
     if errors:
         print('ZGFA customization guard failed:', file=sys.stderr)

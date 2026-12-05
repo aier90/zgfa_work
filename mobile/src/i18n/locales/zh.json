@@ -179,7 +179,7 @@
       "openSettings": "打开设置",
       "pairingFailed": "配对失败：{{error}}",
       "pasteCodeMessage": "复制电脑上二维码下方显示的配对码",
-      "pasteCodePlaceholder": "orca://pair?code=... 或粘贴配对码",
+      "pasteCodePlaceholder": "zgfa://pair?code=... 或粘贴配对码",
       "pasteCodeTitle": "粘贴配对码",
       "runtimeAccessLink": "此链接适用于其他 众高AI工作台 应用。请扫描电脑上“设置” → “移动端”中的二维码，或在服务器上运行 orca pair --mobile",
       "couldNotPair": "无法配对",

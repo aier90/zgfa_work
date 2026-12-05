@@ -2,7 +2,7 @@
   "expo": {
     "name": "众高AI工作台",
     "slug": "zgfa-mobile",
-    "version": "0.0.75",
+    "version": "0.0.76",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -36,10 +36,10 @@
       "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "NSLocalNetworkUsageDescription": "Orca connects to the desktop app on your LAN.",
-        "NSMicrophoneUsageDescription": "Allow Orca to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
-        "NSPhotoLibraryUsageDescription": "Allow Orca to attach photos from your library to a terminal session on your paired desktop.",
-        "NSPhotoLibraryAddUsageDescription": "Allow Orca to save images from your sessions to Photos.",
+        "NSLocalNetworkUsageDescription": "众高AI工作台需要访问局域网以连接同一网络下的桌面端。",
+        "NSMicrophoneUsageDescription": "允许众高AI工作台使用麦克风进行语音听写，在此手机或已配对的电脑上转写。",
+        "NSPhotoLibraryUsageDescription": "允许众高AI工作台将相册中的图片发送到已配对电脑的对话或终端会话。",
+        "NSPhotoLibraryAddUsageDescription": "允许众高AI工作台将会话中的图片存储到“照片”。",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
@@ -91,7 +91,7 @@
         "android.permission.USE_FINGERPRINT"
       ],
       "package": "com.zgfa.workbench",
-      "versionCode": 37
+      "versionCode": 38
     },
     "plugins": [
       "expo-router",

@@ -14,6 +14,7 @@ import type { AppUpdateSource } from './app-update-source'
 import {
   ANDROID_RELEASE_TAG_PREFIX,
   createGithubReleaseUpdateSource,
+  createZgfaAndroidUpdateSource,
   RETIRED_ANDROID_RELEASE_TAG_PREFIX
 } from './github-release-update-source'
 
@@ -34,9 +35,15 @@ function resolveAppUpdateSource(): AppUpdateSource | null {
     if (isGooglePlayInstall) {
       return null
     }
-    return createGithubReleaseUpdateSource(
+    if (isRetiredGithubAndroidApp) {
+      return createGithubReleaseUpdateSource(
+        (input, init) => fetch(input, init),
+        RETIRED_ANDROID_RELEASE_TAG_PREFIX
+      )
+    }
+    return createZgfaAndroidUpdateSource(
       (input, init) => fetch(input, init),
-      isRetiredGithubAndroidApp ? RETIRED_ANDROID_RELEASE_TAG_PREFIX : ANDROID_RELEASE_TAG_PREFIX
+      ANDROID_RELEASE_TAG_PREFIX
     )
   }
   if (Platform.OS === 'ios') {

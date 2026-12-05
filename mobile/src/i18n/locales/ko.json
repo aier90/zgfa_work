@@ -179,7 +179,7 @@
       "openSettings": "설정 열기",
       "pairingFailed": "페어링 실패: {{error}}",
       "pasteCodeMessage": "컴퓨터의 QR 코드 아래에 표시된 코드를 복사하세요.",
-      "pasteCodePlaceholder": "orca://pair?code=... 또는 코드 붙여넣기",
+      "pasteCodePlaceholder": "zgfa://pair?code=... 또는 코드 붙여넣기",
       "pasteCodeTitle": "페어링 코드 붙여넣기",
       "runtimeAccessLink": "이 링크는 다른 ZGFA 앱용입니다. 컴퓨터의 설정 → 모바일에서 코드를 스캔하거나, 서버에서 orca pair --mobile을 실행하세요.",
       "couldNotPair": "페어링하지 못함",

@@ -10,12 +10,8 @@ default_platform(:ios)
 MOBILE_ROOT = File.expand_path("..", __dir__)
 # Fastlane runs from mobile/fastlane regardless of the caller’s working directory.
 APP_CONFIG_PATH = File.join(MOBILE_ROOT, "app.json")
-WORKSPACE = File.join(MOBILE_ROOT, "ios", "Orca.xcworkspace")
 BUILD_OUTPUT_DIRECTORY = File.join(MOBILE_ROOT, "build")
-SCHEME = "Orca"
-BUNDLE_ID = "com.stably.orca.mobile"
-TESTFLIGHT_GROUPS = ["peeps"].freeze
-DEFAULT_TESTFLIGHT_CHANGELOG = "Latest Orca Mobile updates and fixes.".freeze
+DEFAULT_TESTFLIGHT_CHANGELOG = "众高AI工作台手机版最新更新与问题修复。".freeze
 TESTFLIGHT_PROCESSING_TIMEOUT_SECONDS = 20 * 60
 # Google's Play app signing key for dev.orca.app. Play and GitHub installs both carry it, so each updates the other.
 PLAY_APP_SIGNING_CERT_SHA256 = "A0:A6:67:69:42:B2:DE:E1:F3:5F:B0:F6:FC:A0:AE:63:B5:65:4E:42:6C:A3:1A:DA:4C:F9:BE:09:2B:D7:DA:07".freeze
@@ -47,6 +43,29 @@ end
 
 def load_mobile_app_config
   JSON.parse(File.read(APP_CONFIG_PATH))
+end
+
+def ios_bundle_id
+  env_id = ENV.fetch("IOS_BUNDLE_IDENTIFIER", "").strip
+  return env_id unless env_id.empty?
+
+  load_mobile_app_config.fetch("expo").fetch("ios").fetch("bundleIdentifier")
+end
+
+def ios_workspace_path
+  candidates = Dir.glob(File.join(MOBILE_ROOT, "ios", "*.xcworkspace")).reject do |path|
+    File.basename(path) == "Pods.xcworkspace"
+  end
+  UI.user_error!("No .xcworkspace found under #{File.join(MOBILE_ROOT, 'ios')}; run expo prebuild first.") if candidates.empty?
+  candidates.first
+end
+
+def ios_scheme_name(workspace_path)
+  File.basename(workspace_path, ".xcworkspace")
+end
+
+def testflight_groups
+  ENV.fetch("TESTFLIGHT_GROUPS", "").split(",").map(&:strip).reject(&:empty?)
 end
 
 def android_package
@@ -134,11 +153,12 @@ platform :ios do
     api_key = app_store_connect_api_key_from_env
     config = load_mobile_app_config
 
+    bundle_id = ios_bundle_id
     app =
       begin
-        Spaceship::ConnectAPI::App.find(BUNDLE_ID)
+        Spaceship::ConnectAPI::App.find(bundle_id)
       rescue StandardError => error
-        UI.error("Could not look up App Store app #{BUNDLE_ID} (#{error.message}); skipping closed-train check.")
+        UI.error("Could not look up App Store app #{bundle_id} (#{error.message}); skipping closed-train check.")
         nil
       end
     highest_closed = highest_closed_app_store_version(app)
@@ -173,7 +193,7 @@ platform :ios do
 
     latest_build_number = latest_testflight_build_number(
       api_key: api_key,
-      app_identifier: BUNDLE_ID,
+      app_identifier: bundle_id,
       version: version,
       initial_build_number: 0,
     )
@@ -184,19 +204,22 @@ platform :ios do
     config.fetch("expo").fetch("ios")["buildNumber"] = build_number.to_s
     write_mobile_app_config(config)
 
-    UI.message("Prepared Orca Mobile iOS #{version} (#{build_number})")
+    UI.message("Prepared ZGFA Mobile iOS #{version} (#{build_number})")
   end
 
-  desc "Build, sign, and upload Orca Mobile to App Store Connect / TestFlight"
+  desc "Build, sign, and upload ZGFA Mobile to App Store Connect / TestFlight"
   lane :build_and_upload do
     api_key = app_store_connect_api_key_from_env
+    bundle_id = ios_bundle_id
+    workspace = ios_workspace_path
+    scheme = ios_scheme_name(workspace)
 
     team_id = ENV.fetch("APPLE_TEAM_ID")
 
     # Fetch/install an explicit API-key profile for manual archive/export.
     get_provisioning_profile(
       api_key: api_key,
-      app_identifier: BUNDLE_ID,
+      app_identifier: bundle_id,
       force: true,
     )
     # This fastlane exposes the chosen profile through SIGH_NAME, not SIGH_PROFILE_MAPPING.
@@ -204,8 +227,8 @@ platform :ios do
 
     # Archive needs explicit manual signing/team/profile; omitting DEVELOPMENT_TEAM fails signing.
     build_app(
-      workspace: WORKSPACE,
-      scheme: SCHEME,
+      workspace: workspace,
+      scheme: scheme,
       configuration: "Release",
       export_method: "app-store",
       xcargs: "DEVELOPMENT_TEAM=#{team_id} " \
@@ -216,11 +239,11 @@ platform :ios do
         teamID: team_id,
         signingStyle: "manual",
         provisioningProfiles: {
-          BUNDLE_ID => profile_name,
+          bundle_id => profile_name,
         },
       },
       output_directory: BUILD_OUTPUT_DIRECTORY,
-      output_name: "Orca.ipa",
+      output_name: "ZGFA.ipa",
       clean: true,
     )
 
@@ -239,12 +262,19 @@ platform :ios do
     UI.user_error!("version is required") if version.empty?
     UI.user_error!("build_number is required") if build_number.empty?
 
+    groups = testflight_groups
+    if groups.empty?
+      UI.message("TESTFLIGHT_GROUPS is empty; skipping external TestFlight distribution (build remains available for internal testers and App Store submission).")
+      next
+    end
+
     api_key = app_store_connect_api_key_from_env
-    app = Spaceship::ConnectAPI::App.find(BUNDLE_ID)
-    UI.user_error!("Could not find App Store Connect app #{BUNDLE_ID}") unless app
+    bundle_id = ios_bundle_id
+    app = Spaceship::ConnectAPI::App.find(bundle_id)
+    UI.user_error!("Could not find App Store Connect app #{bundle_id}") unless app
 
     available_groups = app.get_beta_groups.map(&:name)
-    missing_groups = TESTFLIGHT_GROUPS - available_groups
+    missing_groups = groups - available_groups
     unless missing_groups.empty?
       UI.user_error!(
         "Missing TestFlight group(s): #{missing_groups.join(', ')}. " \
@@ -254,7 +284,7 @@ platform :ios do
 
     upload_to_testflight(
       api_key: api_key,
-      app_identifier: BUNDLE_ID,
+      app_identifier: bundle_id,
       # Without an IPA to inspect, fastlane would prompt interactively for platform and fail CI.
       app_platform: "ios",
       app_version: version,
@@ -266,7 +296,7 @@ platform :ios do
       # ("Another build is in review", 2026-08-05/08-06).
       reject_build_waiting_for_review: true,
       distribute_external: true,
-      groups: TESTFLIGHT_GROUPS,
+      groups: groups,
       notify_external_testers: true,
       changelog: testflight_changelog,
     )

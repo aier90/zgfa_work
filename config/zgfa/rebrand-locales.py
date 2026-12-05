@@ -149,6 +149,7 @@ def main() -> None:
     print(f'en-runtime-required.json: synced {len(en_changed)} en keys ({len(req_existing_changed)} existing updated)')
 
     mobile_locales_dir = os.path.join(repo_root, 'mobile', 'src', 'i18n', 'locales')
+    mobile_en_changed = {}
     if os.path.isdir(mobile_locales_dir):
         for fname in sorted(os.listdir(mobile_locales_dir)):
             if not fname.endswith('.json'):
@@ -162,13 +163,56 @@ def main() -> None:
                 m_data,
                 is_zh=is_zh,
                 changed=m_changed,
-                preserve_orca_scheme=True,
+                preserve_orca_scheme=False,
             )
+            if fname == 'en.json':
+                mobile_en_changed = m_changed
             if m_changed:
                 with open(fpath, 'w', encoding='utf-8', newline='\n') as f:
                     json.dump(m_new, f, ensure_ascii=False, indent=2)
                     f.write('\n')
             print(f'mobile/{fname}: {len(m_changed)} keys updated')
+
+    mobile_runtime_req_path = os.path.join(repo_root, 'mobile', 'src', 'i18n', 'en-runtime-required.json')
+    if os.path.isfile(mobile_runtime_req_path):
+        with open(mobile_runtime_req_path, 'r', encoding='utf-8') as f:
+            m_req_data = json.load(f)
+        m_req_changed = {}
+        m_req_new = transform_tree(
+            m_req_data,
+            is_zh=False,
+            changed=m_req_changed,
+            preserve_orca_scheme=False,
+        )
+        for k, v in mobile_en_changed.items():
+            set_nested(m_req_new, k, v)
+        m_req_new = sort_dict_recursive(m_req_new)
+        with open(mobile_runtime_req_path, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(m_req_new, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+        print(f'mobile/en-runtime-required.json: {len(m_req_changed)} existing updated, {len(mobile_en_changed)} en synced')
+
+    mobile_native_locales_dir = os.path.join(repo_root, 'mobile', 'locales')
+    if os.path.isdir(mobile_native_locales_dir):
+        for fname in sorted(os.listdir(mobile_native_locales_dir)):
+            if not fname.endswith('.json'):
+                continue
+            fpath = os.path.join(mobile_native_locales_dir, fname)
+            is_zh = fname in ('zh-Hans.json', 'zh-Hant.json')
+            with open(fpath, 'r', encoding='utf-8') as f:
+                n_data = json.load(f)
+            n_changed = {}
+            n_new = transform_tree(
+                n_data,
+                is_zh=is_zh,
+                changed=n_changed,
+                preserve_orca_scheme=False,
+            )
+            if n_changed:
+                with open(fpath, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump(n_new, f, ensure_ascii=False, indent=2)
+                    f.write('\n')
+            print(f'mobile/locales/{fname}: {len(n_changed)} keys updated')
 
 
 if __name__ == '__main__':

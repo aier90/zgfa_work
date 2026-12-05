@@ -183,7 +183,7 @@
       "openSettings": "Abrir Ajustes",
       "pairingFailed": "Error de emparejamiento: {{error}}",
       "pasteCodeMessage": "Copia el código que aparece debajo del QR en tu ordenador.",
-      "pasteCodePlaceholder": "orca://pair?code=... o pega el código",
+      "pasteCodePlaceholder": "zgfa://pair?code=... o pega el código",
       "pasteCodeTitle": "Pegar código de emparejamiento",
       "runtimeAccessLink": "Este enlace es para otra app de ZGFA. Escanea el código en Ajustes → Móvil en tu equipo o ejecuta orca pair --mobile en tu servidor.",
       "couldNotPair": "No se pudo emparejar",

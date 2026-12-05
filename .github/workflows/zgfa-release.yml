@@ -64,6 +64,14 @@ jobs:
             /src/renderer/src/components/mobile/mobile-platform-copy.ts
             /src/renderer/src/components/settings/mobile/MobileSettingsPane.tsx
             /mobile/src/pairing/pairing.ts
+            /mobile/app.json
+            /mobile/assets/icon.png
+            /mobile/src/app-update/app-store-update-source.ts
+            /mobile/src/app-update/github-release-update-source.ts
+            /mobile/src/settings/about-screen.tsx
+            /mobile/src/settings/mobile-settings-menu-items.ts
+            /mobile/src/diagnostics/connection-diagnostics-submission.ts
+            /mobile/fastlane/Fastfile
             /src/renderer/src/components/settings/ssh/SshPane.tsx
             /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
             /src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts

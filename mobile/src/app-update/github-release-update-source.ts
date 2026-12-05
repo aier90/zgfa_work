@@ -4,15 +4,20 @@ import type { AppUpdateCheckResult, AppUpdateSource } from './app-update-source'
 import { isNewerReleaseVersion } from './app-update-source'
 
 const REPO_API = 'https://api.github.com/repos/aier90/zgfa_work'
+const ZGFA_ANDROID_VERSION_URL = 'https://m.zgfa.com/download/android/version.json'
+const ZGFA_ANDROID_DOWNLOAD_URL = 'https://m.zgfa.com/download/android/'
 // Use tag refs: newest-first release/Atom windows can fill with desktop releases and hide mobile updates; Android releases all carry prerelease flag.
-/** dev.orca.app releases: Google's Play-signed universal APK. */
 export const ANDROID_RELEASE_TAG_PREFIX = 'android-v'
-/** com.stably.orca.mobile releases, signed with the Expo debug key. */
 export const RETIRED_ANDROID_RELEASE_TAG_PREFIX = 'mobile-android-v'
 // Probe bounded older candidates: workflow tags before APK build, so failed build can leave unpublished tag.
 const MAX_RELEASE_PROBES = 3
 
 type Fetch = typeof fetch
+
+const zgfaAndroidVersionSchema = z.looseObject({
+  version: z.string(),
+  url: z.string().optional()
+})
 
 const tagRefsSchema = z.array(z.looseObject({ ref: z.string() }))
 const installableReleaseSchema = z.looseObject({
@@ -92,6 +97,38 @@ export function createGithubReleaseUpdateSource(
       return release
         ? { kind: 'available', version: release.version, url: release.pageUrl }
         : { kind: 'current' }
+    }
+  }
+}
+
+export function createZgfaAndroidUpdateSource(
+  fetchImpl: Fetch,
+  tagPrefix: string = ANDROID_RELEASE_TAG_PREFIX
+): AppUpdateSource {
+  const githubFallback = createGithubReleaseUpdateSource(fetchImpl, tagPrefix)
+  return {
+    async check(installedVersion, signal): Promise<AppUpdateCheckResult> {
+      try {
+        const reply = await fetchImpl(ZGFA_ANDROID_VERSION_URL, { signal })
+        if (reply.ok) {
+          const parsed = zgfaAndroidVersionSchema.safeParse(await reply.json())
+          if (parsed.success) {
+            const candidate = parsed.data.version.replace(/^v/i, '')
+            return isNewerReleaseVersion(candidate, installedVersion)
+              ? {
+                  kind: 'available',
+                  version: candidate,
+                  url: parsed.data.url || ZGFA_ANDROID_DOWNLOAD_URL
+                }
+              : { kind: 'current' }
+          }
+        }
+      } catch {
+        if (signal.aborted) {
+          throw new Error('aborted')
+        }
+      }
+      return githubFallback.check(installedVersion, signal)
     }
   }
 }

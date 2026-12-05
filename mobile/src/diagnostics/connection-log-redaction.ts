@@ -10,7 +10,7 @@ const SECRET_UNTERMINATED_QUOTED_VALUE_ASSIGNMENT =
   /\b(resumeToken|deviceToken|authorization|credential|token|publicKeyB64)(\s*[:=]\s*)(["'])(?:Bearer\s+)?(?:\\.|(?!\3)[^\\\r\n])*(?=\r?\n|$)/gi
 const SECRET_ASSIGNMENT =
   /\b(resumeToken|deviceToken|authorization|credential|token|publicKeyB64)(\s*[:=]\s*)(?:Bearer\s+)?([^\s;,}"']+)/gi
-const SECRET_QUERY = /([?&](?:token|credential|resumeToken|deviceToken)=)[^&#\s]+/gi
+const SECRET_QUERY = /([?&](?:token|credential|resumeToken|deviceToken|code)=)[^&#\s]+/gi
 const URL_USERINFO = /((?:wss?|https?):\/\/)[^\s/?#]*@/gi
 
 export function redactConnectionLogText(value: string): string {

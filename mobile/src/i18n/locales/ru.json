@@ -187,7 +187,7 @@
       "openSettings": "Открыть настройки",
       "pairingFailed": "Не удалось выполнить сопряжение: {{error}}",
       "pasteCodeMessage": "Скопируйте код, показанный под QR-кодом на компьютере.",
-      "pasteCodePlaceholder": "orca://pair?code=... или вставьте код",
+      "pasteCodePlaceholder": "zgfa://pair?code=... или вставьте код",
       "pasteCodeTitle": "Вставить код сопряжения",
       "runtimeAccessLink": "Эта ссылка предназначена для другого приложения ZGFA. Отсканируйте код в «Настройки → Мобильный доступ» на компьютере или выполните orca pair --mobile на сервере.",
       "couldNotPair": "Не удалось выполнить сопряжение",

@@ -1,8 +1,17 @@
+import Constants from 'expo-constants'
 import * as z from 'zod'
 import type { AppUpdateCheckResult, AppUpdateSource } from './app-update-source'
 import { isNewerReleaseVersion } from './app-update-source'
 
-const LOOKUP_URL = 'https://itunes.apple.com/lookup?bundleId=com.stably.orca.mobile'
+const DEFAULT_IOS_BUNDLE_ID = 'com.zgfa.workbench.mobile'
+
+function resolveIosBundleId(): string {
+  return Constants.expoConfig?.ios?.bundleIdentifier?.trim() || DEFAULT_IOS_BUNDLE_ID
+}
+
+function appStoreLookupUrl(bundleId: string): string {
+  return `https://itunes.apple.com/lookup?bundleId=${encodeURIComponent(bundleId)}`
+}
 
 type Fetch = typeof fetch
 
@@ -16,10 +25,14 @@ export function parseAppStoreLookup(reply: unknown): { version: string; url: str
   return listing.success ? { version: listing.data.version, url: listing.data.trackViewUrl } : null
 }
 
-export function createAppStoreUpdateSource(fetchImpl: Fetch): AppUpdateSource {
+export function createAppStoreUpdateSource(
+  fetchImpl: Fetch,
+  bundleId: string = resolveIosBundleId()
+): AppUpdateSource {
+  const lookupUrl = appStoreLookupUrl(bundleId)
   return {
     async check(installedVersion, signal): Promise<AppUpdateCheckResult> {
-      const reply = await fetchImpl(LOOKUP_URL, { signal })
+      const reply = await fetchImpl(lookupUrl, { signal })
       if (!reply.ok) {
         throw new Error(`App Store lookup HTTP ${reply.status}`)
       }

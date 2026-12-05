@@ -179,7 +179,7 @@
       "openSettings": "Einstellungen öffnen",
       "pairingFailed": "Kopplung fehlgeschlagen: {{error}}",
       "pasteCodeMessage": "Den Code kopieren, der auf dem Computer unter dem QR-Code angezeigt wird.",
-      "pasteCodePlaceholder": "orca://pair?code=... oder den Code einfügen",
+      "pasteCodePlaceholder": "zgfa://pair?code=... oder den Code einfügen",
       "pasteCodeTitle": "Kopplungscode einfügen",
       "runtimeAccessLink": "Dieser Link ist für eine andere ZGFA-App. Den Code auf dem Computer unter Einstellungen → Mobil scannen oder orca pair --mobile auf dem Server ausführen.",
       "couldNotPair": "Kopplung fehlgeschlagen",
