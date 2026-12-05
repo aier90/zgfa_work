@@ -438,3 +438,39 @@ jobs:
             fi
             gh "${args[@]}"
           fi
+
+      - name: Download official mobile web bundle (if produced)
+        id: mobile_web_art
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: orcad-mobile-web-bundle
+          path: mobile-web-bundle
+
+      - name: Sync official mobile web UI to m.zgfa.com
+        if: steps.mobile_web_art.outcome == 'success'
+        shell: bash
+        env:
+          ZGFA_DEPLOY_SSH_KEY: ${{ secrets.ZGFA_DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${ZGFA_DEPLOY_SSH_KEY}" || ! -f mobile-web-bundle/index.html ]]; then
+            echo "::notice::Skipping m.zgfa.com official UI auto-sync (missing deploy key or mobile-web-bundle)."
+            exit 0
+          fi
+          umask 077
+          printf '%s\n' "$ZGFA_DEPLOY_SSH_KEY" > "$RUNNER_TEMP/zgfa_deploy_key"
+          chmod 600 "$RUNNER_TEMP/zgfa_deploy_key"
+          tar -czf "$RUNNER_TEMP/orcad-mobile-web-bundle.tar.gz" -C mobile-web-bundle .
+          SSH_OPTS=(-i "$RUNNER_TEMP/zgfa_deploy_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15)
+          for attempt in 1 2 3; do
+            if scp "${SSH_OPTS[@]}" "$RUNNER_TEMP/orcad-mobile-web-bundle.tar.gz" root@14.22.113.191:/tmp/orcad-mobile-web-bundle.tar.gz \
+              && ssh "${SSH_OPTS[@]}" root@14.22.113.191 "/www/wwwroot/m.zgfa.com/deploy-official-bundle.sh /tmp/orcad-mobile-web-bundle.tar.gz && rm -f /tmp/orcad-mobile-web-bundle.tar.gz"; then
+              rm -f "$RUNNER_TEMP/zgfa_deploy_key" "$RUNNER_TEMP/orcad-mobile-web-bundle.tar.gz"
+              exit 0
+            fi
+            echo "Deploy attempt $attempt failed, retrying in 5s..."
+            sleep 5
+          done
+          rm -f "$RUNNER_TEMP/zgfa_deploy_key" "$RUNNER_TEMP/orcad-mobile-web-bundle.tar.gz"
+          exit 1

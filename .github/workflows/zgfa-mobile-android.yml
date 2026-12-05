@@ -139,3 +139,29 @@ jobs:
               --title "众高AI工作台手机版 ${RELEASE_TAG}" \
               --notes "众高AI工作台 Android 客户端正式安装包（支持局域网直连及众高公网中继 relay.zgfa.com）。"
           fi
+
+      - name: Mirror signed Android APK to m.zgfa.com
+        env:
+          ZGFA_DEPLOY_SSH_KEY: ${{ secrets.ZGFA_DEPLOY_SSH_KEY }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${ZGFA_DEPLOY_SSH_KEY}" ]]; then
+            echo "::notice::ZGFA_DEPLOY_SSH_KEY not set; skipping domestic APK mirror to m.zgfa.com."
+            exit 0
+          fi
+          umask 077
+          printf '%s\n' "$ZGFA_DEPLOY_SSH_KEY" > "$RUNNER_TEMP/zgfa_deploy_key"
+          chmod 600 "$RUNNER_TEMP/zgfa_deploy_key"
+          SSH_OPTS=(-i "$RUNNER_TEMP/zgfa_deploy_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15)
+          for attempt in 1 2 3; do
+            if scp "${SSH_OPTS[@]}" dist/zgfa-mobile-android.apk root@14.22.113.191:/tmp/zgfa-mobile-android.apk \
+              && ssh "${SSH_OPTS[@]}" root@14.22.113.191 "/www/wwwroot/m.zgfa.com/deploy-android-apk.sh /tmp/zgfa-mobile-android.apk '$RELEASE_TAG' && rm -f /tmp/zgfa-mobile-android.apk"; then
+              rm -f "$RUNNER_TEMP/zgfa_deploy_key"
+              exit 0
+            fi
+            echo "Mirror attempt $attempt failed, retrying in 5s..."
+            sleep 5
+          done
+          rm -f "$RUNNER_TEMP/zgfa_deploy_key"
+          exit 1
