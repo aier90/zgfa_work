@@ -47,6 +47,13 @@ export async function runSkillCloudOperation<T>(input: {
   if (!config.configured) {
     return { status: 'unconfigured', message: config.setupMessage }
   }
+  // Never transmit ZGFA tokens to upstream Orca Cloud (share.onorca.dev).
+  if (
+    active.profile.cloud?.cloudProfileId?.startsWith('zgfa:') &&
+    /(?:^|\.)(?:onorca|orca)\.dev$/i.test(new URL(apiUrl).hostname)
+  ) {
+    return { status: 'unconfigured', message: '众高版暂未开放云端分享链接功能' }
+  }
   const result = await runWithFreshOrcaCloudSession(
     config.config,
     active,
