@@ -64,14 +64,14 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
   }, [])
 
   useEffect(() => {
-    if (smsCountdown <= 0) return undefined
+    if (smsCountdown <= 0) { return undefined }
     const timer = setTimeout(() => setSmsCountdown((prev) => Math.max(0, prev - 1)), 1000)
     return () => clearTimeout(timer)
   }, [smsCountdown])
 
   const connectHost = useCallback(
     async (activeSession: ZgfaAccountSession, target: ZgfaAccountHost) => {
-      if (connectingRef.current) return
+      if (connectingRef.current) { return }
       if (!target.online) {
         setErrorMessage('这台电脑当前未在线，请先在电脑上打开「众高AI工作台」。')
         return
@@ -87,7 +87,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
       setInfoMessage('')
       try {
         const res = await requestZgfaHostAutoPair(activeSession.token, target.relayHostId)
-        if (!mountedRef.current) return
+        if (!mountedRef.current) { return }
         if (!res.ok) {
           if (res.status === 401) {
             await clearZgfaAccountSession()
@@ -112,16 +112,16 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
         activeAttemptRef.current = attempt
         const { hostId } = await attempt.result
         attempt.dispose()
-        if (activeAttemptRef.current === attempt) activeAttemptRef.current = null
-        if (!mountedRef.current) return
+        if (activeAttemptRef.current === attempt) { activeAttemptRef.current = null }
+        if (!mountedRef.current) { return }
         refreshHostClient(hostId)
         triggerSuccess()
         const onboardingSteps = await loadMobileOnboardingSteps()
-        if (mountedRef.current) router.replace(mobileOnboardingDestination(onboardingSteps, hostId))
+        if (mountedRef.current) { router.replace(mobileOnboardingDestination(onboardingSteps, hostId)) }
       } catch (err) {
         activeAttemptRef.current?.dispose()
         activeAttemptRef.current = null
-        if (!mountedRef.current) return
+        if (!mountedRef.current) { return }
         triggerError()
         const msg = err instanceof Error && err.message ? err.message : '连接超时，请确认电脑在线后重试'
         setErrorMessage(`连接失败：${msg}`)
@@ -141,10 +141,10 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
       activeSession: ZgfaAccountSession,
       options: { allowAutoConnect?: boolean; silent?: boolean } = {}
     ) => {
-      if (!options.silent) setRefreshingHosts(true)
+      if (!options.silent) { setRefreshingHosts(true) }
       try {
         const res = await fetchZgfaAccountHosts(activeSession.token)
-        if (!mountedRef.current) return
+        if (!mountedRef.current) { return }
         if (!res.ok) {
           if (res.status === 401) {
             await clearZgfaAccountSession()
@@ -168,7 +168,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
           }
         }
       } finally {
-        if (mountedRef.current && !options.silent) setRefreshingHosts(false)
+        if (mountedRef.current && !options.silent) { setRefreshingHosts(false) }
       }
     },
     [connectHost]
@@ -177,10 +177,10 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
   useEffect(() => {
     let cancelled = false
     void loadZgfaAccountSession().then((loaded) => {
-      if (cancelled) return
+      if (cancelled) { return }
       setSession(loaded)
       setSessionLoaded(true)
-      if (loaded) void refreshHosts(loaded, { allowAutoConnect: autoConnectOnSingle })
+      if (loaded) { void refreshHosts(loaded, { allowAutoConnect: autoConnectOnSingle }) }
     })
     return () => {
       cancelled = true
@@ -188,7 +188,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
   }, [autoConnectOnSingle, refreshHosts])
 
   useEffect(() => {
-    if (!session) return undefined
+    if (!session) { return undefined }
     const timer = setInterval(() => {
       if (!connectingRef.current) {
         void refreshHosts(session, { allowAutoConnect: autoConnectOnSingle, silent: true })
@@ -207,7 +207,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
     setInfoMessage('')
     try {
       const res = await sendZgfaSmsCode(phone.trim())
-      if (!mountedRef.current) return
+      if (!mountedRef.current) { return }
       if (!res.ok) {
         setErrorMessage(res.message)
         return
@@ -215,15 +215,15 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
       setInfoMessage('验证码已发送，请查收短信')
       setSmsCountdown(60)
     } finally {
-      if (mountedRef.current) setSendingSms(false)
+      if (mountedRef.current) { setSendingSms(false) }
     }
   }
 
   const submitLogin = async () => {
     const cleanPhone = phone.trim()
-    if (!/^1\d{10}$/.test(cleanPhone)) return setErrorMessage('请输入正确的 11 位手机号')
-    if (loginMode === 'sms' && smsCode.trim().length < 4) return setErrorMessage('请输入短信验证码')
-    if (loginMode === 'password' && !password) return setErrorMessage('请输入登录密码')
+    if (!/^1\d{10}$/.test(cleanPhone)) { setErrorMessage('请输入正确的 11 位手机号'); return }
+    if (loginMode === 'sms' && smsCode.trim().length < 4) { setErrorMessage('请输入短信验证码'); return }
+    if (loginMode === 'password' && !password) { setErrorMessage('请输入登录密码'); return }
     setSubmitting(true)
     setErrorMessage('')
     setInfoMessage('')
@@ -232,7 +232,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
         loginMode === 'sms'
           ? await loginZgfaWithSms(cleanPhone, smsCode.trim())
           : await loginZgfaWithPassword(cleanPhone, password)
-      if (!mountedRef.current) return
+      if (!mountedRef.current) { return }
       if (!res.ok) {
         triggerError()
         setErrorMessage(res.message)
@@ -245,12 +245,12 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
       setPassword('')
       await refreshHosts(res.data, { allowAutoConnect: true })
     } finally {
-      if (mountedRef.current) setSubmitting(false)
+      if (mountedRef.current) { setSubmitting(false) }
     }
   }
 
   const logout = async () => {
-    if (!session) return
+    if (!session) { return }
     const token = session.token
     setSession(null)
     setHosts([])

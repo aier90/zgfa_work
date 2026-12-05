@@ -128,8 +128,8 @@ export function maskZgfaPhone(phone: string): string {
 }
 
 export function formatZgfaPlatform(platform: string): string {
-  if (platform === 'win32') return 'Windows'
-  if (platform === 'darwin') return 'macOS'
-  if (platform === 'linux') return 'Linux'
+  if (platform === 'win32') { return 'Windows' }
+  if (platform === 'darwin') { return 'macOS' }
+  if (platform === 'linux') { return 'Linux' }
   return '桌面端'
 }

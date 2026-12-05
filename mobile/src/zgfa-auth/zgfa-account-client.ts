@@ -63,7 +63,7 @@ export async function sendZgfaSmsCode(phone: string): Promise<ZgfaApiResult<{ ex
     method: 'POST',
     body: { phone: phone.trim(), purpose: 'login' }
   })
-  if (!res.ok) return res
+  if (!res.ok) { return res }
   const expiresIn =
     typeof res.data?.expires_in === 'number' && Number.isFinite(res.data.expires_in)
       ? res.data.expires_in
@@ -74,7 +74,7 @@ export async function sendZgfaSmsCode(phone: string): Promise<ZgfaApiResult<{ ex
 async function finishLogin(
   res: ZgfaApiResult<{ user?: unknown; token?: unknown }>
 ): Promise<ZgfaApiResult<ZgfaAccountSession>> {
-  if (!res.ok) return res
+  if (!res.ok) { return res }
   const user = normalizeZgfaUser(res.data?.user)
   const token = typeof res.data?.token === 'string' ? res.data.token.trim() : ''
   if (!user || !token) {
@@ -121,7 +121,7 @@ export async function fetchZgfaAccountHosts(
     '/v1/account/hosts',
     { method: 'GET', token }
   )
-  if (!res.ok) return res
+  if (!res.ok) { return res }
   const user = normalizeZgfaUser(res.data?.user)
   const hosts = Array.isArray(res.data?.hosts) ? res.data.hosts : []
   return { ok: true, data: { user: user ?? { id: 0, uid: 0, phone: '', name: '' }, hosts } }
