@@ -222,6 +222,16 @@ def main() -> int:
         ['ZgfaAccountConnectView'],
         'Mobile empty state must default to ZGFA account zero-QR auto-connect',
     )
+    require(
+        'src/main/skills/cloud/skill-cloud-auth.ts',
+        ["startsWith('zgfa:')"],
+        'ZGFA tokens must never be sent to upstream share.onorca.dev for skill/bot shares',
+    )
+    require(
+        'src/main/artifacts/artifact-cloud-service.ts',
+        ["startsWith('zgfa:')"],
+        'ZGFA tokens must never be sent to upstream share.onorca.dev for artifact shares',
+    )
     icon_path = ROOT / 'mobile/assets/icon.png'
     if icon_path.is_file():
         hdr = icon_path.read_bytes()[:26]

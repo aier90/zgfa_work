@@ -251,6 +251,12 @@ export class ArtifactCloudService {
     if (!config.configured) {
       return { status: 'unconfigured', message: config.setupMessage }
     }
+    if (
+      active.profile.cloud?.cloudProfileId?.startsWith('zgfa:') &&
+      /(?:^|\.)(?:onorca|orca)\.dev$/i.test(new URL(apiUrl).hostname)
+    ) {
+      return { status: 'unconfigured', message: '众高版暂未开放云端产物分享功能' }
+    }
     const result = await runWithFreshOrcaCloudSession(
       config.config,
       active,

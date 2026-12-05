@@ -75,6 +75,8 @@ jobs:
             /mobile/fastlane/Fastfile
             /mobile/src/home/MobileHomeEmptyState.tsx
             /src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts
+            /src/main/skills/cloud/skill-cloud-auth.ts
+            /src/main/artifacts/artifact-cloud-service.ts
             /src/renderer/src/components/settings/ssh/SshPane.tsx
             /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
             /src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts
