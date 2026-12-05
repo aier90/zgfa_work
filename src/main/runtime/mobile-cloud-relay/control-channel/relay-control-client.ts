@@ -1,9 +1,6 @@
-import type {
-  RelayControlClientOptions,
-  ZgfaAutoPairResponse
-} from './relay-control-client-options'
+import type { RelayControlClientOptions } from './relay-control-client-options'
 import { randomUUID } from 'node:crypto'
-import { hostname } from 'node:os'
+import { sendZgfaHostMeta, dispatchZgfaAutoPairMessage } from '../pairing/zgfa-relay-auto-pair'
 import WebSocket, { type RawData } from 'ws'
 import { MOBILE_RELAY_CLOSE_CODE } from '../../../../shared/remote-runtime/relay/mobile-relay-close-codes'
 import type { RelayHostCloseReason } from '../../../../shared/remote-runtime/relay/relay-host-close-reason'
@@ -228,36 +225,8 @@ export class RelayControlClient {
       this.options.onDrain(drain.data)
       return
     }
-    if (this.requests.resolveMessage(message)) {
-      return
-    }
-    if (
-      message.type === 'zgfa-auto-pair-request' &&
-      typeof message.reqId === 'string' &&
-      this.options.onAutoPairRequest
-    ) {
-      const reqId = message.reqId
-      const deviceName = typeof message.deviceName === 'string' ? message.deviceName : undefined
-      void this.options
-        .onAutoPairRequest({ reqId, deviceName })
-        .catch(
-          (error): ZgfaAutoPairResponse => ({
-            ok: false,
-            error: 'auto_pair_failed',
-            message: error instanceof Error ? error.message : String(error)
-          })
-        )
-        .then((result) => {
-          if (this.isLive()) {
-            try {
-              this.sendActive({ type: 'zgfa-auto-pair-response', reqId, ...result })
-            } catch {
-              // Socket closed before auto-pair reply could be sent.
-            }
-          }
-        })
-      return
-    }
+    if (this.requests.resolveMessage(message)) return
+    if (dispatchZgfaAutoPairMessage(message, this.options.onAutoPairRequest, (p) => this.trySendActive(p))) return
     // Remote-wire compatibility requires dropping unknown well-formed frames and late replies.
     // Closing control would orphan every phone through reconnect throttling.
     const messageType = typeof message.type === 'string' ? message.type : 'unknown'
@@ -299,19 +268,12 @@ export class RelayControlClient {
       this.sendActive({ type: 'auth-refresh', relayJwt: this.renewedWhileConnecting })
       this.renewedWhileConnecting = null
     }
-    if (this.options.onAutoPairRequest) {
-      try {
-        this.sendActive({
-          type: 'zgfa-host-meta',
-          hostName: hostname(),
-          platform: process.platform,
-          appVersion: this.options.appVersion,
-          autoPairSupported: true
-        })
-      } catch {
-        // Best-effort host metadata announcement.
-      }
-    }
+    if (this.options.onAutoPairRequest) sendZgfaHostMeta(this.options.appVersion, (p) => this.trySendActive(p))
+  }
+
+  private trySendActive(payload: Record<string, unknown>): void {
+    if (!this.isLive()) return
+    try { this.sendActive(payload) } catch {}
   }
 
   private sendActive(payload: Record<string, unknown>): void {
