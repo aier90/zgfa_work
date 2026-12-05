@@ -25,16 +25,26 @@
     }
   },
   "agents": {
+    "activity": {
+      "needsWindow": "Couldn’t update. Open ZGFA on {{desktop}}."
+    },
     "list": {
       "workers_one": "{{count}} worker",
       "workers_other": "{{count}} workers"
     }
   },
   "app": {
+    "notifications": {
+      "description": "Get agent alerts even when the app is closed. Delivered through ZGFA’s push service and Apple or Google."
+    },
     "pairScan": {
-      "pasteCodePlaceholder": "zgfa://pair?code=... or paste the code"
+      "invalidQrCode": "Not a valid ZGFA QR code",
+      "pasteCodePlaceholder": "zgfa://pair?code=... or paste the code",
+      "pointAtCode": "Point at the code in ZGFA on your computer",
+      "runtimeAccessLink": "This link is for another ZGFA app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server."
     },
     "terminalSettings": {
+      "fontsIncluded": "Included with ZGFA",
       "previewColumns_one": "{{count}} column",
       "previewColumns_other": "{{count}} columns",
       "restoreAfterMinutes_one": "After {{count}} minute",
@@ -43,7 +53,32 @@
       "restoreAfterSeconds_other": "After {{count}}s"
     }
   },
+  "appMove": {
+    "download": {
+      "title": "Get the new ZGFA app"
+    },
+    "pairDescription": "In ZGFA on your computer, go to Settings → Mobile and scan the code.",
+    "play": {
+      "installTitle": "Install ZGFA from Google Play",
+      "title": "ZGFA is now on Google Play"
+    }
+  },
   "auto": {
+    "components": {
+      "status": {
+        "bar": {
+          "tooltip": {
+            "a37e8c15d4": "Run kimi in a terminal on the computer running ZGFA and wait for it to start, then retry usage.",
+            "cursor": {
+              "expired": {
+                "message": "Run cursor-agent login in a terminal on the computer running ZGFA, then retry usage."
+              }
+            },
+            "d1b7f509ac": "Run grok in a terminal on the computer running ZGFA and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message."
+          }
+        }
+      }
+    },
     "lib": {
       "rateLimits": {
         "errors": {
@@ -71,6 +106,11 @@
           "failedToLoadUsage": "Failed to load usage data",
           "failedToParseCliOutput": "Failed to parse CLI output",
           "fetchAborted": "Rate-limit fetch aborted",
+          "geminiCredentialsNotFound": "Gemini CLI credentials not found",
+          "geminiOauthDisabled": "Gemini CLI OAuth is disabled in settings",
+          "geminiProjectIdLoadFailed": "Failed to load Gemini project ID (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "Gemini project ID not found in API response",
+          "geminiProjectIdNotFound": "Gemini project ID not found",
           "grokAuthInvalid": "Grok auth file is invalid",
           "grokAuthUnreadable": "Unable to read Grok auth file",
           "grokBillingConfigMissing": "Grok billing response did not include config",
@@ -108,11 +148,13 @@
           "opencodeNoWorkspaceIdShort": "No workspace ID found",
           "ptyTimeout": "PTY timeout",
           "ptyUsageTimeout": "PTY timeout — /usage panel did not render",
+          "quotaFetchFailed": "Quota fetch failed ({{status}})",
           "rpcFailed": "RPC failed",
           "rpcProcessExited": "RPC process exited unexpectedly",
           "rpcTimeout": "RPC timeout",
           "sessionCookieNotConfigured": "Session cookie not configured",
           "signInWithChatgpt": "Sign in with ChatGPT",
+          "tokenRefreshFailed": "Token refresh failed",
           "unknown": "Unknown error",
           "usagePageFetchFailed": "Usage page fetch failed ({{status}})",
           "waitingForClaudeSession": "Waiting for Claude session",
@@ -129,7 +171,8 @@
       "catchUpHours_one": "Within {{count}} hour",
       "catchUpHours_other": "Within {{count}} hours",
       "catchUpMinutes_one": "Within {{count}} minute",
-      "catchUpMinutes_other": "Within {{count}} minutes"
+      "catchUpMinutes_other": "Within {{count}} minutes",
+      "hostUnavailable": "Automations are unavailable on this host. Update ZGFA on that host and reconnect."
     },
     "orphanIssues": {
       "hostReselection": "Edit this automation and reselect its host before running it.",
@@ -188,7 +231,6 @@
       "codexAsk": "Codex sandbox: read-only until a request is approved.",
       "codexNoSandbox": "No Codex sandbox.",
       "codexOwnSandbox": "Codex uses its configured sandbox.",
-      "confirm": "Give access",
       "confirmApproveMany": "They can approve its prompts",
       "confirmApproveOne": "{{person}} can approve its prompts",
       "confirmComputer": "Run commands and change files",
@@ -206,7 +248,6 @@
       "controlNone": "Anyone you add can use {{name}} to work on {{computer}} as you: run commands, open and change files, and use your connected accounts.",
       "controlOne": "{{person}} can use {{name}} to work on {{computer}} as you: run commands, open and change files, and use your connected accounts.",
       "decideFailed": "Couldn’t save your answer. Try again.",
-      "decline": "Decline",
       "descriptionOne": "{{person}} will be able to ask {{name}} from {{place}} and, through it, work on {{computer}} as you: run commands, open and change files, use your connected accounts, and approve its requests.",
       "executionComputer": "the computer this agent runs on",
       "fixAsk": "Start new conversations in Ask for approval",
@@ -259,12 +300,15 @@
       "titleMany": "Give {{count}} people access to {{name}}?",
       "titleOne": "Give {{person}} access to {{name}}?",
       "trust": "Add only people you’d trust at your keyboard.",
-      "undo": "Undo",
       "whatTheyCanDo": "What {{person}} can do",
       "whoCanAsk": "Who can ask {{name}}",
       "whoeverAskedApproves": "If it asks, whoever asked can approve.",
       "yourAccess": "Their requests use your access, not their own. Anything {{name}} can do {{there}}, they can ask it to do.",
       "yourComputer": "your computer"
+    },
+    "accessDecide": {
+      "grantedNotAdded": "Access was given, but {{person}} isn’t listed yet. ZGFA will add them.",
+      "signedOut": "Sign in to ZGFA on your computer to answer requests."
     },
     "apps": {
       "composioLine": {
@@ -320,6 +364,16 @@
       "moreMatches_other": "{{count}} more matches. Search for more of a name to narrow it.",
       "showMoreWorkers_one": "Show {{count}} more worker",
       "showMoreWorkers_other": "Show {{count}} more workers"
+    },
+    "connect": {
+      "finishOnHost": "Finish connecting {{service}} in ZGFA on {{host}}.",
+      "opensOnHost": "Opens in ZGFA’s browser on {{host}}."
+    },
+    "connectorOffer": {
+      "addGitHubAccess": "Add repositories or organizations in ZGFA on your computer, from the card in this chat.",
+      "addWorkspace": "Add another workspace in ZGFA on your computer, from the card in this chat.",
+      "onComputer": "Connect it in ZGFA on your computer, from the card in this chat.",
+      "paused": "Paused until {{host}} signs in to ZGFA."
     },
     "failures": {
       "attachmentExpired": "{{names}}: this attachment expired. Attach it again.",
@@ -417,6 +471,36 @@
       "toolValueMissing": "Enter a value for each row, or remove the row.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them."
     },
+    "firstScreen": {
+      "projectsNone": "No projects in ZGFA yet",
+      "projectsReading": "Projects: looking at what you have in ZGFA…"
+    },
+    "github": {
+      "connect": {
+        "notInstalled": "The ZGFA app is not on any of your repositories yet.",
+        "readsOnly": "ZGFA only reads your GitHub username and id.",
+        "requested": "An owner of the organization has been asked to approve the ZGFA app."
+      },
+      "connection": {
+        "removeNote": "People can no longer ask it on GitHub, and its GitHub people are cleared. The ZGFA app stays installed."
+      },
+      "errors": {
+        "alreadyLinked": "This ZGFA account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.",
+        "wrongAccount": "This sign-in was started from another ZGFA account. Sign in with GitHub again from this one."
+      },
+      "setup": {
+        "install": "Install the ZGFA app"
+      }
+    },
+    "google": {
+      "disconnect": {
+        "revokeNote": "Bots stop using this account here, and Google cancels ZGFA’s access everywhere it was allowed."
+      },
+      "hostChoice": {
+        "orca": "ZGFA hosted"
+      },
+      "signInWarning": "Google will show a warning because this app is yours and brand new. Choose Advanced, then Go to ZGFA, and tick every box on the next screen."
+    },
     "groups": {
       "items": {
         "needsYouCount_one": "{{count}} needs you",
@@ -432,14 +516,25 @@
       "membersHere_other": "{{names}} are here.",
       "moreCount_one": "{{count}} more",
       "moreCount_other": "{{count}} more",
+      "remoteOnComputer": "Add or remove bots from other computers in ZGFA on {{host}}.",
       "workingCount_one": "{{count}} working",
       "workingCount_other": "{{count}} working"
+    },
+    "host": {
+      "errors": {
+        "accountChanged": "{{host}}’s ZGFA sign-in changed. Start again.",
+        "notRouted": "{{service}}’s page has to open in ZGFA’s browser for {{host}}. Reconnect {{host}}, then start again.",
+        "signedOut": "Sign {{host}} in to ZGFA Cloud to connect {{service}}."
+      }
     },
     "import": {
       "folderItems_one": "{{count}} item",
       "folderItems_other": "{{count}} items"
     },
     "items": {
+      "activity": {
+        "startedAfterActor": "started:"
+      },
       "needYouCount_one": "{{count}} item needs you",
       "needYouCount_other": "{{count}} items need you",
       "pill": {
@@ -455,17 +550,54 @@
         "moveFailed_other": "Couldn’t move {{count}} items: {{why}}"
       }
     },
+    "linear": {
+      "connect": {
+        "stuck": "Stuck on a Linear page that says “Could not find OAuth client”? ZGFA’s Linear app isn’t open to this workspace yet. An admin of the workspace that owns the app must make it public."
+      },
+      "connection": {
+        "removeNote": "People in {{workspace}} can no longer hand it issues, and its Linear people are cleared. ZGFA stays installed there."
+      },
+      "errors": {
+        "alreadyLinked": "This ZGFA account is linked to another Linear user in that workspace. Unlink it from ⋯ on the Linear page first.",
+        "wrongAccount": "This sign-in was started from another ZGFA account. Connect Linear again from this one."
+      },
+      "howToAskPlain": "Mention @ZGFA {{handle}} on an issue, or add the label bot:{{handle}}.",
+      "setup": {
+        "install": "ZGFA is not installed in {{workspace}} yet. A Linear admin installs it once for everyone."
+      }
+    },
+    "link": {
+      "ambiguous": "This bot is on {{names}}. Open the chat in ZGFA on the one you want.",
+      "ambiguousUnnamed": "This bot is on more than one computer. Open the chat in ZGFA on the one you want.",
+      "itemNotOwner": "This work is tracked in its owner’s ZGFA. Only the agent’s owner can open it.",
+      "unreachable": "Couldn’t reach {{names}}. Make sure ZGFA is running on one, then try again.",
+      "unreachableSingle": "Couldn’t reach {{name}}. Make sure ZGFA is running there, then try again.",
+      "unreachableUnnamed": "Couldn’t reach your computer. Make sure ZGFA is running there, then try again.",
+      "unreachableUnnamedMany": "Couldn’t reach your computers. Make sure ZGFA is running on one, then try again.",
+      "updateNeeded": "Update ZGFA on {{names}} to open this link.",
+      "updateNeededUnnamed": "Update ZGFA on your computer to open this link.",
+      "updateOrca": "Update ZGFA"
+    },
     "list": {
       "showMoreBots_one": "Show {{count}} more bot",
-      "showMoreBots_other": "Show {{count}} more bots"
+      "showMoreBots_other": "Show {{count}} more bots",
+      "updateOrcaOn": "Update ZGFA on {{host}}",
+      "updateToSee": "Update ZGFA on {{host}} to see its bots."
     },
     "memory": {
       "topicLines_one": "{{count}} line",
       "topicLines_other": "{{count}} lines"
     },
+    "new": {
+      "otherAccount": "{{host}} uses its own ZGFA account ({{email}}). Its bots post and connect as that account.",
+      "updateDesktopFirst": "Update ZGFA on {{host}} first"
+    },
     "panel": {
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you"
+    },
+    "picture": {
+      "unreadable": "ZGFA can't read that image. Try PNG or JPEG."
     },
     "search": {
       "pausedMatches_one": "{{count}} paused match",
@@ -474,420 +606,53 @@
     "settings": {
       "memoryFiles_one": "{{count}} file",
       "memoryFiles_other": "{{count}} files",
+      "orcaAccount": "ZGFA account",
       "requests_one": "{{count}} request",
-      "requests_other": "{{count}} requests"
+      "requests_other": "{{count}} requests",
+      "signInChanged": "ZGFA sign-in changed",
+      "signedOut": "Signed out of ZGFA"
+    },
+    "share": {
+      "error": {
+        "avatarRefused": "ZGFA Cloud refused the bot’s picture. Pick another picture, then try again.",
+        "unavailable": "ZGFA Cloud doesn’t accept bot shares yet."
+      },
+      "reconnect": "Sign in to ZGFA again to share.",
+      "signIn": "Sign in to ZGFA to share.",
+      "signInFor": "Signs {{host}} in to ZGFA."
     },
     "skills": {
       "count_one": "{{count}} skill",
-      "count_other": "{{count}} skills"
+      "count_other": "{{count}} skills",
+      "missingShort": "No longer in ZGFA"
     },
-    "templateSkills": {
-      "lines": {
-        "bug-reproduction": "Write down the exact steps that show the bug before looking for its cause.",
-        "ci-failure-triage": "Tell a flaky check from a real failure or broken infrastructure, and find the commit that started it.",
-        "dependency-upgrade": "Upgrade one group at a time, read the changelog, run the tests, one pull request each.",
-        "feedback-themes": "Group feedback into themes with counts and short quotes; link existing issues.",
-        "incident-timeline": "Keep a timestamped timeline, then draft a blameless write-up.",
-        "issue-triage": "Label, find duplicates, ask for missing repro details in one comment.",
-        "pr-review-checklist": "Read a diff for behaviour changes, missing tests and risky edits; cite each finding.",
-        "release-notes-style": "Notes for users: new, fixed, changed; leave out refactors and code names.",
-        "release-readiness": "What blocks a release and how to list it: checks, reviews, open blockers.",
-        "security-checklist": "Secrets, injection, auth checks and unsafe defaults to look for in a change.",
-        "spec-format": "A one-page spec: problem, decision, scope, open questions.",
-        "status-brief": "Changed, blocked, needs a decision: a brief in under ten lines.",
-        "workspace-hygiene": "When a workspace is done or abandoned, and what to check before removing it."
+    "slack": {
+      "errors": {
+        "unknownBot": "ZGFA Cloud has not seen this bot yet. Try again in a minute.",
+        "unreachable": "ZGFA Cloud could not be reached. Check your connection and try again."
+      },
+      "postAs": {
+        "linePlain": "When you reply to a Slack thread from ZGFA, it posts as {{name}}.",
+        "orcaUser": "ZGFA user",
+        "viaOrca": "{{name}} (via ZGFA)"
+      },
+      "reconnect": {
+        "whyNeeded": "ZGFA has no working Slack token for this workspace."
+      },
+      "setup": {
+        "uncertain": "Slack may have created an app named {{name}} that ZGFA cannot use. Delete it in Slack app settings if it is there, then set up again."
+      },
+      "token": {
+        "kept": "ZGFA Cloud keeps this token encrypted so your next bots in this workspace can reuse it."
       }
     },
     "templates": {
-      "backlog-cleanup": {
-        "does": "Lists stale issues, likely duplicates and issues with no owner.",
-        "example1": "14 issues untouched since August.",
-        "example2": "ORC-511 and ORC-688 look like the same bug.",
-        "firstChat": "Lists issues untouched for 60 days, likely duplicates and issues with no owner, for a team you pick.",
-        "line": "Finds stale, duplicate and unowned issues.",
-        "name": "Backlog cleanup",
-        "reports": "Here, on the 1st of each month",
-        "schedules": {
-          "monthly-list": {
-            "what": "Cleanup list",
-            "when": "1st of each month at 9 AM"
-          }
-        },
-        "watches": "Linear issues for the team you pick"
-      },
-      "briefing": {
-        "does": "Writes what changed, what’s blocked and what needs a decision.",
-        "example1": "Mobile v2: 6 issues closed, 2 waiting on design.",
-        "example2": "Needs a decision: ORC-902, push permission copy.",
-        "firstChat": "Writes what changed, what’s blocked and what needs a decision for the projects you pick.",
-        "line": "A weekly brief on the projects you pick.",
-        "name": "Project briefing",
-        "reports": "Here, Fridays at 3 PM",
-        "schedules": {
-          "weekly-brief": {
-            "what": "The brief",
-            "when": "Fridays at 3 PM"
-          }
-        },
-        "watches": "Linear projects and GitHub repos"
-      },
-      "bug-intake": {
-        "does": "Drafts a Linear issue with repro steps for each bug report; files it once approved.",
-        "events": {
-          "bug-posted": {
-            "action": "Draft an issue",
-            "trigger": "When someone posts in your bugs channel"
-          }
-        },
-        "example1": "Drafted: “Terminal freezes after sleep on macOS 27”, steps from the thread.",
-        "example2": "Possible duplicate of ORC-702.",
-        "firstChat": "Reads the channel you pick and drafts an issue for each new bug report. It files them only after you approve.",
-        "line": "Turns bug reports in Slack into tracked issues with repro steps.",
-        "name": "Bug report intake",
-        "reports": "Here, when a bug is reported",
-        "watches": "The Slack channel where bugs are reported"
-      },
-      "bug-investigation": {
-        "does": "Reproduces the bug in a new workspace, finds where it starts, and proposes a fix.",
-        "events": {
-          "linear-assigned": {
-            "action": "Investigate it",
-            "trigger": "When a Linear issue is assigned to you"
-          }
-        },
-        "example1": "Reproduced ORC-640 on Windows: paste drops the last line when it has no newline.",
-        "example2": "Cause: the paste end marker goes out before the final chunk. Start a fix?",
-        "firstChat": "Give it a bug report or an issue link. It starts an agent in a new workspace that writes down how to reproduce it, then reports the cause. It writes a fix only after you agree.",
-        "line": "Reproduces a reported bug and finds where it starts.",
-        "name": "Bug investigation",
-        "reports": "Here, when it has a repro and a cause",
-        "watches": "Bug reports you hand it, and Linear issues assigned to you"
-      },
-      "ci-failures": {
-        "does": "Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.",
-        "events": {
-          "check-failed": {
-            "action": "Say whether it’s flaky or real",
-            "trigger": "When a check fails"
-          }
-        },
-        "example1": "#4130 typecheck: a renamed export, two call sites missed. Fix is one commit.",
-        "example2": "Flakiest this week: terminal-resize test, 4 of 30 runs.",
-        "firstChat": "Reads the last two weeks of check runs and lists the flaky ones, then explains each failing check on your open pull requests. It starts a fix only after you agree.",
-        "line": "Explains failed checks and keeps a list of flaky ones.",
-        "name": "CI failures",
-        "needsSetup": "GitHub can’t filter failures by branch yet, so the bot looks at every failure in the repo and skips the ones that don’t matter. Each one costs a turn.",
-        "reports": "Here, Mondays at 9 AM and when a check fails",
-        "schedules": {
-          "flaky-list": {
-            "what": "Flaky checks",
-            "when": "Mondays at 9 AM"
-          }
-        },
-        "watches": "Check runs in the repos you pick"
-      },
-      "dependency-updates": {
-        "does": "Lists advisories and outdated packages, most urgent first; upgrades one group per pull request once agreed.",
-        "example1": "1 advisory: http-client 6.19 has a high-severity fix in 6.21.",
-        "example2": "4 minor upgrades can go in one pull request.",
-        "firstChat": "Lists outdated and vulnerable packages in a repo you pick, most urgent first. After you agree, an agent opens one pull request per group.",
-        "line": "Checks for outdated and vulnerable packages and proposes upgrades.",
-        "name": "Dependency updates",
-        "reports": "Here, Mondays at 9 AM",
-        "schedules": {
-          "weekly-check": {
-            "what": "New advisories and major versions",
-            "when": "Mondays at 9 AM"
-          }
-        },
-        "watches": "Packages in the repos you pick"
-      },
-      "deploy-watch": {
-        "does": "Summarizes each deploy from the pull requests it shipped, and flags failed ones.",
-        "events": {
-          "deploy-called": {
-            "action": "Summarize the deploy",
-            "trigger": "When your deploy tool calls"
-          }
-        },
-        "example1": "Production deploy 14:02: 5 pull requests, including the relay retry fix.",
-        "example2": "Staging deploy failed at migrate: column already exists.",
-        "firstChat": "Gives you an automation address for your deploy tool to call, then summarizes each deploy from the pull requests it shipped.",
-        "line": "Posts what changed in each deploy and flags failed ones.",
-        "name": "Deploy watch",
-        "needsSetup": "No deploy-tool connector: you add the automation’s address to your deploy tool by hand.",
-        "reports": "Here, after each deploy",
-        "watches": "Calls from your deploy tool"
-      },
-      "docs-upkeep": {
-        "does": "Lists docs pages that no longer match what merged, with the line that is now wrong.",
-        "example1": "docs/remote.md still says SSH needs a restart; #4108 removed that.",
-        "example2": "1 more page mentions the old setting name.",
-        "firstChat": "Reads last week’s merged pull requests and lists docs pages that now say something wrong.",
-        "line": "Flags docs that no longer match merged code.",
-        "name": "Docs upkeep",
-        "reports": "Here, Wednesdays at 10 AM",
-        "schedules": {
-          "weekly-docs": {
-            "what": "Docs to update",
-            "when": "Wednesdays at 10 AM"
-          }
-        },
-        "watches": "Merged pull requests and the docs in the repos you pick"
-      },
-      "email-digest": {
-        "does": "Lists emails that need a reply from you, newest first. Never sends email.",
-        "example1": "2 need a reply: the security review date, and an invoice question.",
-        "example2": "14 newsletters skipped.",
-        "firstChat": "Reads today’s inbox and lists emails that need your reply, newest first. It never sends email.",
-        "line": "Twice a day, the emails that need a reply from you.",
-        "name": "Email digest",
-        "reports": "Here, weekdays at 9 AM and 2 PM",
-        "schedules": {
-          "afternoon": {
-            "what": "Emails that need you",
-            "when": "Weekdays at 2 PM"
-          },
-          "morning": {
-            "what": "Emails that need you",
-            "when": "Weekdays at 9 AM"
-          }
-        },
-        "watches": "Your inbox"
-      },
-      "feedback": {
-        "does": "Groups feedback into themes with quotes and counts, and links existing Linear issues.",
-        "example1": "Top theme: pasting in the Windows terminal, 7 people, linked ORC-640.",
-        "example2": "New this week: 3 people asked to export a bot.",
-        "firstChat": "Groups the last month of feedback in the channels you pick into themes, with counts and quotes.",
-        "line": "Turns feedback into a weekly list of themes.",
-        "name": "Feedback digest",
-        "reports": "Here, Mondays at 9 AM",
-        "schedules": {
-          "weekly-themes": {
-            "what": "Themes of the week",
-            "when": "Mondays at 9 AM"
-          }
-        },
-        "watches": "Slack feedback channels"
-      },
-      "followup": {
-        "does": "Finds questions to you with no reply, and things you said you’d do.",
-        "example1": "You told a teammate “I’ll check tomorrow” in #design, 2 days ago.",
-        "example2": "ORC-881 has a question for you from yesterday.",
-        "firstChat": "Finds questions to you with no reply, and things you said you’d do, in Slack threads and issue comments.",
-        "line": "Reminds you of replies you still owe.",
-        "name": "Replies you owe",
-        "reports": "Here, daily at 4 PM",
-        "schedules": {
-          "daily-owed": {
-            "what": "What you still owe",
-            "when": "Daily at 4 PM"
-          }
-        },
-        "watches": "Slack threads and Linear comments"
-      },
-      "incident-notes": {
-        "does": "Keeps a timestamped timeline, then drafts a blameless write-up.",
-        "events": {
-          "incident-posted": {
-            "action": "Add it to the timeline",
-            "trigger": "When someone posts in an incident channel"
-          }
-        },
-        "example1": "14:02 alert fired; 14:09 rollback started; 14:21 errors back to normal.",
-        "example2": "Write-up draft ready.",
-        "firstChat": "Follows the incident channel you pick and its threads, keeps a timestamped timeline, and drafts a blameless write-up when it’s over.",
-        "line": "Keeps a timeline in an incident channel and drafts the write-up.",
-        "name": "Incident notes",
-        "reports": "Here, during and after an incident",
-        "watches": "The incident channel you pick, and its threads"
-      },
-      "issue-triage": {
-        "does": "Proposes labels and duplicates, and lists missing details, for each new issue.",
-        "events": {
-          "issue-opened": {
-            "action": "Propose labels and duplicates",
-            "trigger": "When an issue is opened"
-          }
-        },
-        "example1": "#2210: bug, windows, duplicate of #2188.",
-        "example2": "#2214 has no version or steps. Ask for them?",
-        "firstChat": "Goes through the last week of new issues in a repo you pick and proposes labels and duplicates here.",
-        "line": "Labels new issues, finds duplicates and asks for missing details.",
-        "name": "GitHub issue triage",
-        "reports": "Here, when an issue is opened",
-        "watches": "New issues in the repos you pick"
-      },
-      "meeting-prep": {
-        "does": "Before each meeting, lists the issues, pull requests and docs it is about.",
-        "events": {
-          "meeting-soon": {
-            "action": "Prep note",
-            "trigger": "15 minutes before a meeting"
-          }
-        },
-        "example1": "Mobile sync at 11: ORC-902 needs a decision; #4130 is waiting on you.",
-        "example2": "Doc: “Push permission copy”.",
-        "firstChat": "Looks at today’s calendar and writes a short prep note for each meeting.",
-        "line": "Before each meeting, the issues, pull requests and docs it’s about.",
-        "name": "Meeting prep",
-        "reports": "Here, before each meeting",
-        "watches": "Your calendar"
-      },
-      "oncall-handoff": {
-        "does": "Summarizes the week’s alerts and incidents, and lists open follow-ups.",
-        "example1": "12 alerts, 2 incidents. Disk alert on cell-3 fired 5 times.",
-        "example2": "3 follow-ups still open.",
-        "firstChat": "Reads your alert channel and incident issues from the past week and writes the handoff.",
-        "line": "A weekly summary of alerts, incidents and open follow-ups.",
-        "name": "On-call handoff",
-        "needsSetup": "No paging-tool connector: it reads alerts only where they’re posted in Slack.",
-        "reports": "Here, Fridays at 4 PM",
-        "schedules": {
-          "weekly-handoff": {
-            "what": "Handoff",
-            "when": "Fridays at 4 PM"
-          }
-        },
-        "watches": "Your alert channel and incident issues"
-      },
-      "pr-review": {
-        "does": "Reviews each one and lists risky changes and missing tests, with file and line.",
-        "events": {
-          "review-requested": {
-            "action": "Review it and post here",
-            "trigger": "When you’re asked to review a pull request"
-          }
-        },
-        "example1": "#4121: the retry counter is never reset, so a second outage stops retries.",
-        "example2": "No test covers the new timeout path.",
-        "firstChat": "Asks which repos to cover, then reviews the open pull requests waiting on your review and posts its findings here, with file and line. It doesn’t comment on GitHub until you say it can.",
-        "line": "Reviews pull requests you’re asked to review and lists risky changes.",
-        "name": "Pull request review",
-        "reports": "Here, when a review is requested",
-        "watches": "Pull requests waiting on your review, in the repos you pick"
-      },
-      "release": {
-        "does": "Keeps a short readiness list: failing checks, pull requests waiting for review, open blockers.",
-        "example1": "1.5 is blocked by one failing check: typecheck on #4121.",
-        "example2": "Two pull requests still need a review: #4108, #4130.",
-        "firstChat": "Keeps a short readiness list: failing checks, pull requests waiting for review, open blockers.",
-        "line": "Tracks what’s blocking the next release.",
-        "name": "Release readiness",
-        "reports": "Here, weekday mornings",
-        "schedules": {
-          "readiness-list": {
-            "what": "Readiness list",
-            "when": "Weekdays at 9 AM"
-          }
-        },
-        "watches": "Pull requests, checks and workspaces"
-      },
-      "release-notes": {
-        "does": "Drafts release notes for users in three groups: new, fixed, changed.",
-        "example1": "Draft for 1.5: 4 new, 9 fixed, 2 changed.",
-        "example2": "Biggest change: bots can share skills.",
-        "firstChat": "Finds the last release tag and drafts notes in three groups: new, fixed, changed. You edit them here.",
-        "line": "Drafts the next release’s notes from merged pull requests.",
-        "name": "Release notes",
-        "reports": "Here, when you ask",
-        "watches": "Pull requests merged since the last release"
-      },
-      "security-check": {
-        "does": "Checks them for leaked secrets, injection, missing auth and unsafe defaults.",
-        "events": {
-          "pr-merged": {
-            "action": "Check it",
-            "trigger": "When a pull request merges"
-          }
-        },
-        "example1": "#4133 logs the full request headers, including the auth token.",
-        "example2": "Nothing else this week.",
-        "firstChat": "Reviews last week’s merged pull requests in a repo you pick and lists anything that needs a second look, with file and line.",
-        "line": "Looks at merged changes for leaked secrets and risky code.",
-        "name": "Security check",
-        "reports": "Here, Mondays at 9 AM and when a pull request merges",
-        "schedules": {
-          "weekly-review": {
-            "what": "The week’s merged changes",
-            "when": "Mondays at 9 AM"
-          }
-        },
-        "watches": "Merged pull requests in the repos you pick"
-      },
-      "spec-drafts": {
-        "does": "Drafts a one-page spec: problem, decision, scope, open questions.",
-        "example1": "Draft: “Bot sharing v2”. 3 decisions, 2 open questions.",
-        "example2": "Saved to your Drive as a doc.",
-        "firstChat": "Give it a Slack thread or a doc. It drafts a one-page spec and asks about anything left open.",
-        "line": "Turns a discussion into a short spec you can share.",
-        "name": "Spec drafting",
-        "reports": "Here, when you ask",
-        "watches": "Slack threads and docs you hand it"
-      },
-      "standup": {
-        "does": "Writes yesterday’s notes and today’s plan.",
-        "example1": "Yesterday: merged #4121, relay retry. Agents finished 2 workspaces.",
-        "example2": "Today: ORC-702, review #4130.",
-        "firstChat": "Writes yesterday’s notes from your workspaces, merged pull requests and moved issues. You copy them where your team reads them.",
-        "line": "What you and your agents did yesterday, and what’s next.",
-        "name": "Daily standup notes",
-        "reports": "Here, weekdays at 9 AM",
-        "schedules": {
-          "daily-notes": {
-            "what": "Standup notes",
-            "when": "Weekdays at 9 AM"
-          }
-        },
-        "watches": "Your workspaces, pull requests and issues"
-      },
-      "support": {
-        "does": "Lists unanswered questions with links, and notes which already have a Linear issue.",
-        "example1": "3 new questions in #help since 11 AM. Oldest: SSH remote keeps disconnecting, 2 hours.",
-        "example2": "“Can I export a bot?” already has SUP-212.",
-        "firstChat": "Lists unanswered questions in the Slack channels you pick, with links, and notes which already have an issue.",
-        "line": "Keeps a list of questions nobody has answered.",
-        "name": "Support triage",
-        "reports": "Here, every 2 hours on weekdays",
-        "schedules": {
-          "unanswered": {
-            "what": "Unanswered questions",
-            "when": "Weekdays, every 2 hours from 9 AM to 5 PM"
-          }
-        },
-        "watches": "Slack channels you pick"
-      },
+      "byOrca": "{{category}} · by ZGFA",
       "unreviewed-work": {
-        "does": "Lists workspaces whose agent finished with changes nobody reviewed or opened a pull request for.",
-        "example1": "mobile-pairing finished yesterday with a 340-line diff, no pull request.",
-        "example2": "2 more finished this week.",
         "firstChat": "Lists workspaces whose agent finished with changes you haven’t reviewed or turned into a pull request. ZGFA already tells you when an agent is waiting on you; this covers what’s done.",
-        "line": "A daily list of finished agent work nobody has looked at yet.",
-        "name": "Unreviewed agent work",
-        "reports": "Here, weekdays at 9 AM",
-        "schedules": {
-          "daily-list": {
-            "what": "Finished work waiting for review",
-            "when": "Weekdays at 9 AM"
-          }
-        },
         "watches": "Your ZGFA workspaces"
       },
       "workspace-cleanup": {
-        "does": "Lists workspaces that are done or abandoned, with uncommitted changes; removes only the ones you pick.",
-        "example1": "6 workspaces are done: their pull requests merged this week.",
-        "example2": "2 folders haven’t changed since Oct 20.",
-        "firstChat": "Lists workspaces whose pull request merged or that haven’t changed in two weeks, with any uncommitted changes. It removes only the ones you pick.",
-        "line": "Finds finished or abandoned workspaces and offers to remove them.",
-        "name": "Workspace cleanup",
-        "reports": "Here, Fridays at 4 PM",
-        "schedules": {
-          "weekly-list": {
-            "what": "Workspaces ready to remove",
-            "when": "Fridays at 4 PM"
-          }
-        },
         "watches": "Your ZGFA workspaces and their pull requests"
       }
     },
@@ -901,17 +666,76 @@
       "readChats_one": "read {{count}} chat",
       "readChats_other": "read {{count}} chats"
     },
+    "tools": {
+      "face": {
+        "updateHost": "Update ZGFA on {{host}}"
+      },
+      "signIn": {
+        "step3Detail": "ZGFA finishes the sign-in on {{host}}."
+      },
+      "signInFailure": {
+        "desktopOnly": "Sign in from ZGFA on {{host}}."
+      }
+    },
     "webhooks": {
       "hookCount_one": "{{count}} hook",
       "hookCount_other": "{{count}} hooks",
+      "orphanedNote": "{{bot}}’s ZGFA no longer lists this automation, so calls aren’t run.",
       "rotate": {
         "stopCancels_one": "For a leaked key. {{count}} waiting call it let in is cancelled.",
         "stopCancels_other": "For a leaked key. {{count}} waiting calls it let in are cancelled."
+      },
+      "secret": {
+        "generateNote": "ZGFA makes this secret. You copy it into {{sender}} next.",
+        "modeGenerate": "ZGFA makes one"
       }
+    }
+  },
+  "browser": {
+    "loadFailure": {
+      "certificateAuthorityInvalid": "ZGFA doesn't trust the authority that issued the certificate for {{value0}}.",
+      "certificateProceedFailed": "ZGFA could not approve this certificate request. Retry the page and try again.",
+      "certificateVerificationFailed": "ZGFA couldn't verify the certificate for {{value0}}."
+    },
+    "stream": {
+      "updateApp": "Update the ZGFA app to stream browser tabs here."
     }
   },
   "chat": {
     "botCards": {
+      "composio": {
+        "browseOnComputer": "Browse more apps from the bot’s Tools in ZGFA on your computer.",
+        "byHandDoneNote": "ZGFA then turns on {{trigger}} and saves Composio’s signing secret.",
+        "connectKeyNote": "Opens Composio to enter your {{app}} API key. Composio keeps it, not ZGFA.",
+        "connectNote": "Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not ZGFA.",
+        "eventsOneAddressNote": "ZGFA turns on {{trigger}} for your sign-in. Your Composio project’s events come to ZGFA at one address, and each goes to the bot it’s for."
+      },
+      "google": {
+        "action": {
+          "onComputer": "For “{{action}}”, use ZGFA on your computer."
+        },
+        "blocker": {
+          "checkFailed": "ZGFA couldn’t check {{services}}.",
+          "noKey": "ZGFA needs the app’s key first."
+        },
+        "connect": {
+          "onComputer": "Sign in to Google in ZGFA on your computer."
+        },
+        "notes": {
+          "branding": {
+            "name": "App name <b>ZGFA</b>, and your email as the support email."
+          },
+          "client": {
+            "download": "Click <b>Download JSON</b>. ZGFA saves the key."
+          }
+        },
+        "path": {
+          "guideHereNote": "You click, in ZGFA"
+        }
+      },
+      "importDone": {
+        "soulOnComputer": "Open the soul and memory in ZGFA on your computer."
+      },
       "memory": {
         "added": "Added",
         "indexChanged": "MEMORY.md changed",
@@ -979,7 +803,12 @@
       "checks_one": "{{count}} check",
       "checks_other": "{{count}} checks"
     },
+    "lookAroundOff": {
+      "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
+      "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
+    },
     "mcp": {
+      "needsNewerOrca": "Update ZGFA on {{host}} to manage MCP servers here.",
       "status": {
         "tools_one": "{{count}} tool",
         "tools_other": "{{count}} tools"
@@ -989,10 +818,25 @@
         "needsAuth_other": "{{count}} need sign-in"
       }
     },
+    "nativeChatImageViewer": {
+      "photosAccessDenied": "Allow ZGFA to add photos in Settings"
+    },
     "notice": {
       "accountNotMoved": "Couldn't move this chat to {{to}}: {{reason}}",
       "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
       "modelFallback": "Claude switched models: {{from}} → {{to}}."
+    },
+    "offlineQueue": {
+      "closed": "Not sent before ZGFA closed"
+    },
+    "orcaStop": {
+      "crash": "ZGFA on {{machine}} stopped unexpectedly while this response was in progress.",
+      "quit": "ZGFA on {{machine}} was closed while this response was in progress.",
+      "remote": "ZGFA on {{machine}} stopped while this response was in progress.",
+      "update": "ZGFA on {{machine}} restarted for an update while this response was in progress."
+    },
+    "permission": {
+      "newerVersionRequired": "This request needs a newer version of ZGFA."
     },
     "queuedMessages": {
       "queuedCount_one": "{{count}} queued message",
@@ -1007,6 +851,12 @@
       "notConnected": "ZGFA couldn't reconnect this chat after the restart, so it didn't ask the agent to continue.",
       "refused": "ZGFA couldn't continue this chat after the restart. Send a message to continue it.",
       "unconfirmed": "ZGFA asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message."
+    },
+    "rewind": {
+      "fileRestoreFailed": "ZGFA could not restore the workspace files for this message. Nothing was changed.",
+      "outcomeUnknown": "ZGFA couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent.",
+      "outcomeUnknownReturned": "ZGFA couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and ZGFA checks the conversation before your next message is sent.",
+      "refused": "ZGFA couldn't go back to this message. Check the conversation before continuing."
     },
     "subagentGroup": {
       "ran_one": "Ran {{count}} subagent",
@@ -1023,6 +873,14 @@
       "stateUnverifiableCount_other": "{{count}} with status unavailable",
       "stateWorkingCount_one": "{{count}} working",
       "stateWorkingCount_other": "{{count}} working"
+    },
+    "tidyUp": {
+      "changes_one": "{{count}} change",
+      "changes_other": "{{count}} changes"
+    },
+    "tidyUpOff": {
+      "turnedOff_one": "Tidy-up turned off: the last {{count}} tidy-up failed. {{error}}",
+      "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}"
     },
     "toolActivity": {
       "count_one": "{{count}} tool call",
@@ -1073,12 +931,25 @@
     "turnStatus": {
       "seconds_one": "{{count}}s",
       "seconds_other": "{{count}}s"
+    },
+    "usageLimit": {
+      "statusContinuesShortly": "ZGFA continues shortly",
+      "statusContinuesThen": "ZGFA continues then",
+      "statusWontContinue": "ZGFA won't continue automatically"
+    }
+  },
+  "common": {
+    "offline": {
+      "message": "Check that the host is awake and ZGFA is running."
     }
   },
   "components": {
     "codexResetCredit": {
       "available_one": "{{count}} reset available",
       "available_other": "{{count}} resets available"
+    },
+    "desktopLinkPairing": {
+      "message": "This phone was paired with a link for another ZGFA app, so its chats are hidden. Pair again with the code in Settings → Mobile on your computer, or run orca pair --mobile on your server."
     },
     "diffReviewBody": {
       "unchangedLines_one": "{{count}} unchanged line",
@@ -1100,6 +971,9 @@
       "needsYou_one": "{{count}} needs you",
       "needsYou_other": "{{count}} need you"
     },
+    "jiraConnectPrompt": {
+      "connectHint": "Add your Jira site in ZGFA desktop under Settings → Integrations, then check again."
+    },
     "native-chat": {
       "connectorAsker": {
         "earlierMessages_one": "{{count}} earlier message in the thread",
@@ -1116,6 +990,17 @@
         "workerCount_other": "{{count}} workers"
       }
     },
+    "protocolBlockScreen": {
+      "desktopUpdateFeature": "This phone needs a newer ZGFA there. On the computer, open ZGFA and check for updates.",
+      "getVersion": "Get ZGFA {{version}}",
+      "mobileTooOldAppStore": "This host needs a newer ZGFA Mobile app. Update ZGFA Mobile from the App Store, then try this host again.",
+      "mobileTooOldGitHubReleases": "This host needs a newer ZGFA Mobile app. Update ZGFA Mobile from GitHub Releases, then try this host again.",
+      "mobileTooOldGooglePlay": "This host needs a newer ZGFA Mobile app. Update ZGFA Mobile from Google Play, then try this host again.",
+      "updateMobileTitle": "Update ZGFA Mobile",
+      "workspaceNeedsUpdateAppStore": "This host's mobile workspace needs a newer ZGFA Mobile app. Update ZGFA Mobile from the App Store, then try this host again.",
+      "workspaceNeedsUpdateGitHubReleases": "This host's mobile workspace needs a newer ZGFA Mobile app. Update ZGFA Mobile from GitHub Releases, then try this host again.",
+      "workspaceNeedsUpdateGooglePlay": "This host's mobile workspace needs a newer ZGFA Mobile app. Update ZGFA Mobile from Google Play, then try this host again."
+    },
     "worktreeAgentList": {
       "hideChildAgents_one": "Hide {{count}} child agent",
       "hideChildAgents_other": "Hide {{count}} child agents",
@@ -1127,7 +1012,24 @@
       "children_other": "{{count}} children"
     }
   },
+  "connection": {
+    "connectionHealth": {
+      "hostOfflineDetail": "Check it's awake, ZGFA is running, and you're signed in",
+      "signInDetail": "Sign in to ZGFA on your desktop to reconnect"
+    }
+  },
   "diagnostics": {
+    "connectionDiagnosticsView": {
+      "sendReport": "Send report to ZGFA"
+    },
+    "troubleshootCommonIssues": {
+      "allowNotifications": "Check that system settings allow ZGFA notifications and that Focus or Do Not Disturb is off.",
+      "desktopIssue": "ZGFA isn’t running on the computer",
+      "macosFirewall": "macOS: System Settings → Network → Firewall — allow ZGFA.",
+      "openDesktop": "ZGFA must be open on your desktop to accept connections.",
+      "restartDesktop": "Try restarting ZGFA — the companion server starts on launch.",
+      "windowsFirewall": "Windows: Defender Firewall → Allow app — enable ZGFA for Private networks."
+    },
     "troubleshootView": {
       "problems_one": "{{count}} problem",
       "problems_other": "{{count}} problems"
@@ -1142,13 +1044,22 @@
     },
     "setup": {
       "alreadyActive": "Dictation is already in use on the computer or another phone. Update ZGFA on the computer to dictate from several devices at once.",
+      "desktopUpdateRequired": "Update the paired desktop ZGFA app to use mobile voice settings.",
       "modelBusy": "Another device is dictating with a different speech model. Try again when it finishes.",
       "repairRequired": "Re-pair this phone with the computer to use dictation.",
+      "serverUpdateRequired": "Update ZGFA on this server to use voice dictation.",
       "sessionLimit": "Too many devices are dictating on this computer. Try again when one finishes.",
       "sessionLost": "Dictation lost its connection to the computer. Try again."
     }
   },
   "files": {
+    "documentPreview": {
+      "attachmentNeedsUpdate": "Update ZGFA Mobile to open chat attachments in another app.",
+      "updateRequired": "Update ZGFA Mobile to open Office documents"
+    },
+    "fileExplorerRowActions": {
+      "shareHostOutdated": "Update ZGFA where this workspace runs to share files"
+    },
     "fileExplorerUpload": {
       "clashTitleSeveral_one": "{{count}} file is already in {{folder}}",
       "clashTitleSeveral_other": "{{count}} files are already in {{folder}}",
@@ -1156,10 +1067,21 @@
       "lost_other": "{{count}} files weren't uploaded: the phone let go of them. Pick them again.",
       "uploaded_one": "Uploaded {{count}} file to {{folder}}",
       "uploaded_other": "Uploaded {{count}} files to {{folder}}"
+    },
+    "pdfPreview": {
+      "updateRequired": "Update ZGFA Mobile to open PDFs"
     }
   },
   "home": {
+    "appUpdateCard": {
+      "dismissAccessibilityLabel": "Dismiss ZGFA {{version}} update",
+      "title": "ZGFA {{version}} is available",
+      "updateAccessibilityLabel": "ZGFA {{version}} is available, tap to update"
+    },
     "bots": {
+      "offManyBody": "To turn them on, open ZGFA on each computer and go to Settings › Bots › Enable bots.",
+      "offOneBody": "To turn them on, open ZGFA on {{host}} and go to Settings › Bots › Enable bots.",
+      "offServerBody": "To turn them on, open ZGFA on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.",
       "waits": {
         "access_one": "{{count}} access request",
         "access_other": "{{count}} access requests",
@@ -1170,30 +1092,73 @@
         "workers_one": "{{count}} worker",
         "workers_other": "{{count}} workers"
       }
+    },
+    "emptyState": {
+      "openSettingsMobile": "Open ZGFA on your computer, then Settings → Mobile."
+    },
+    "screen": {
+      "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to ZGFA on your computer and pair again."
+    },
+    "usage": {
+      "addAccountsOnComputer": "Add accounts in ZGFA on your computer, in Settings → Accounts."
     }
   },
   "host": {
+    "edit": {
+      "orcaVersion": "ZGFA version",
+      "updateStepsDesktop": "On the computer, open ZGFA and check for updates.",
+      "updateStepsServer": "Update ZGFA on the server, then restart it."
+    },
+    "updateNotice": {
+      "title": "Update ZGFA on {{host}}",
+      "toast": "Needs a newer ZGFA on {{host}}"
+    },
     "updates": {
+      "alreadyCurrent": "ZGFA is up to date",
+      "impactUnknown": "Couldn’t check what’s running there. Agents and terminals ZGFA runs itself will stop.",
+      "orca": "ZGFA",
+      "restartOrca": "Restart ZGFA",
+      "restarting": "Restarting ZGFA on {{host}}…",
       "terminals_one": "{{count}} terminal",
-      "terminals_other": "{{count}} terminals"
+      "terminals_other": "{{count}} terminals",
+      "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when ZGFA’s server restarts.",
+      "updateAnywayUncounted": "ZGFA couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals ZGFA’s server runs itself will end.",
+      "updateOrca": "Update ZGFA"
     }
+  },
+  "hostMutation": {
+    "renameUnconfirmed": "Not confirmed yet. ZGFA checks the name when {{host}} is back."
   },
   "hostScreen": {
     "deleteConfirm": {
       "changes_one": "{{count}} uncommitted change",
-      "changes_other": "{{count}} uncommitted changes"
+      "changes_other": "{{count}} uncommitted changes",
+      "removeFolderMessage": "Remove \"{{name}}\" from ZGFA? The folder on disk is kept."
     },
     "hostBottomBar": {
       "activeFilters_one": "Workspace options ({{count}} filter active)",
       "activeFilters_other": "Workspace options ({{count}} filters active)"
+    },
+    "hostScreenOverlays": {
+      "deleteDestroysEnvironment": "This also destroys the environment \"{{environment}}\" that ZGFA created for it, with any uncommitted work and running terminals on it.",
+      "deleteKeepsEnvironment": "The environment \"{{environment}}\" that ZGFA created for it keeps running: its recipe has no destroy step."
+    },
+    "serverOwnPairing": {
+      "updateDesktop": "Update ZGFA on {{desktop}} to keep {{server}} reachable."
+    },
+    "workspaceDetailsSheet": {
+      "createdFromCli": "Created from ZGFA CLI"
     }
   },
   "mcpServers": {
+    "agentFileMessage": "ZGFA will keep your MCP servers in {{agent}}’s settings file ({{file}}). Your own entries stay as they are.",
+    "agentFilesMessage": "ZGFA will keep your MCP servers in their settings files. Your own entries stay as they are.",
     "appliesBusy_one": "Applies to new sessions · {{count}} busy session",
     "appliesBusy_other": "Applies to new sessions · {{count}} busy sessions",
-    "restartSessions": "Restart {{count}} sessions",
-    "restartSessions_one": "Restart {{count}} session",
-    "restartSessions_other": "Restart {{count}} sessions",
+    "copyToOrca": "Copy to ZGFA",
+    "moveMessage": "ZGFA uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, ZGFA backs up that file.",
+    "moveTitle": "Move {{name}} to ZGFA?",
+    "moveToOrca": "Move to ZGFA",
     "restartSkippedOnly_one": "Couldn’t restart {{count}} session (busy or closed)",
     "restartSkippedOnly_other": "Couldn’t restart {{count}} sessions (busy or closed)",
     "restarted": "Restarted {{count}} sessions",
@@ -1205,8 +1170,21 @@
     "workspacesCount_other": "{{count}} workspaces"
   },
   "newWorkspace": {
+    "createdSetupReview": {
+      "hostUnsupported": "Approved. Update ZGFA on the workspace host to run setup for an existing workspace."
+    },
     "groupProjects_one": "Group · {{count}} project",
     "groupProjects_other": "Group · {{count}} projects"
+  },
+  "notifications": {
+    "desktopChannel": {
+      "silentName": "ZGFA silent notifications"
+    }
+  },
+  "onboarding": {
+    "onboardingPage": {
+      "notificationsLine": "ZGFA’s push service tells this phone when an agent finishes or needs you while your computer is idle."
+    }
   },
   "pullRequest": {
     "commentCard": {
@@ -1281,6 +1259,10 @@
       "minutes_one": "{{count}}m",
       "minutes_other": "{{count}}m"
     },
+    "aiVaultResumePreparation": {
+      "ownershipUnknown": "ZGFA could not confirm who owns this {{agent}} conversation. Refresh Session History and try again.",
+      "preparationRefused": "ZGFA could not prepare this {{agent}} conversation. Start a new chat to continue."
+    },
     "backgroundTask": {
       "countAgents_one": "{{count}} agent",
       "countAgents_other": "{{count}} agents",
@@ -1322,30 +1304,47 @@
       "uncommittedFiles_other": "{{count}} uncommitted"
     },
     "failure": {
+      "agentCommandNotRunnable": "{{agent}}'s Command in Settings → Agents must be a program path or name ZGFA can find, with no arguments or variables. Change it or reset it.",
       "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
       "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of ZGFA's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
       "botToolsNeedStatusHooks": "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
       "claudeBackgroundSessionOwned": "Claude is already running this conversation in a background session; to continue here, find it with `claude agents` and stop it, which interrupts its work.",
+      "codexSystemHomeMissing": "Codex’s System Default folder was missing when this chat tried to start. On the computer running this chat, use a terminal with the same HOME as this chat and run `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` with the same supported Codex installation. Once Codex has created ~/.codex, stop that command and retry the chat.",
       "forkOriginalLatestOnly": "{{agent}} can only fork the latest response in the original chat. Open that chat and fork its latest response once it has finished.",
       "forkOriginalLatestOnlyNamed": "{{agent}} can only fork the latest response in \"{{detail}}\". Open that chat and fork its latest response once it has finished.",
       "forkOriginalMissing": "{{agent}} could not find this response in the original chat. Open it and fork from there.",
       "forkOriginalMissingNamed": "{{agent}} could not find this response in \"{{detail}}\". Open that chat and fork from there.",
       "forkOriginalUnavailable": "{{agent}} cannot fork this response in the original chat. Open it and fork from there.",
       "forkOriginalUnavailableNamed": "{{agent}} cannot fork this response in \"{{detail}}\". Open that chat and fork from there.",
+      "hostFault": "ZGFA ran into a problem, so this didn't go through.",
+      "hostFaultTryAgain": "ZGFA ran into a problem, so this didn't go through. Try again.",
+      "hostRestarted": "ZGFA restarted before this message was sent.",
+      "hostStopped": "{{agent}} never finished starting, so ZGFA stopped it.",
+      "launchPreparationFailed": "ZGFA couldn't prepare {{agent}} to start on the computer running this chat.",
       "pluginInputRequired": "{{agent}} stopped because the \"{{plugin}}\" plugin is waiting for input in a terminal pane. Disable the plugin for chat sessions, or run the task in a {{agent}} terminal.",
       "providerResponseFailed": "{{agent}} couldn't finish this response. Open Details for more information.",
       "providerResponseFailedQuoted": "{{agent}} couldn't finish this response: {{detail}}.",
       "providerSafetyStopped": "{{agent}} stopped this response after a safety check. Review your request and send again.",
       "providerUnavailable": "{{agent}} couldn't respond because the service is busy. Pick another model, or wait a little and send again.",
-      "selectedModel": "the selected model"
+      "runtimeNotInstalled": "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of ZGFA.",
+      "selectedModel": "the selected model",
+      "writeFailed": "ZGFA couldn't hand this message to the agent, so it was not sent."
     },
     "fileReader": {
       "reviewNotes_one": "{{count}} review note",
       "reviewNotes_other": "{{count}} review notes"
     },
+    "linkActionSheet": {
+      "openInOrca": "Open in ZGFA browser"
+    },
     "queuedMessageCardRow": {
       "images_one": "{{count}} image",
       "images_other": "{{count}} images"
+    },
+    "structuredOpen": {
+      "projectRemoved": "The project was removed from ZGFA.",
+      "unsupported": "{{agent}}'s chat can't be reopened until ZGFA is updated.",
+      "unsupportedGeneric": "Agent's chat can't be reopened until ZGFA is updated."
     },
     "tabBar": {
       "needYou_one": "{{count}} needs you",
@@ -1358,16 +1357,75 @@
       "closeFinished_other": "Close {{count}} finished tabs",
       "panes_one": "{{count}} pane",
       "panes_other": "{{count}} panes"
+    },
+    "terminalChatContinuation": {
+      "terminalChanged": "This terminal changed while ZGFA checked it. Try again.",
+      "uncheckable": "ZGFA couldn't check what's running in this terminal. Try again.",
+      "unconfirmed": "ZGFA couldn't confirm the chat opened. Check your tabs before trying again."
+    },
+    "useCloseActions": {
+      "closeFailedDesktopNotReady": "Couldn't close the tab. ZGFA on your computer is still loading. Try again in a moment."
+    },
+    "useDiffReviewController": {
+      "commitMissing": "Update the ZGFA app to open commit files here."
+    },
+    "useStartup": {
+      "wakeAgents": "Open ZGFA on the host to wake sleeping agents."
+    },
+    "writeNotice": {
+      "cannotRunHere": "ZGFA can't run this agent in a chat here.",
+      "capacity": "ZGFA on the computer running this chat has hit a request limit. Update ZGFA there, then try again.",
+      "chatNotFound": "ZGFA can't find this chat.",
+      "chatSavedByNewerOrca": "This chat was saved by a newer ZGFA.",
+      "historyUnavailable": "ZGFA couldn't open this chat's history right now.",
+      "historyUnreadable": "ZGFA couldn't read this chat's saved history.",
+      "hostReconciling": "ZGFA is still checking on this chat after restarting.",
+      "mailOwnerUnconfirmed": "ZGFA couldn't confirm this message is still meant for this chat.",
+      "outcomeUnknown": "ZGFA couldn't confirm what happened. Check the chat.",
+      "recordFailed": "ZGFA couldn't save this to the chat's history.",
+      "recordUnreadable": "ZGFA couldn't read this chat's saved state.",
+      "requestLimit": "ZGFA hit a request limit.",
+      "savedByNewerOrca": "Chats were saved by a newer ZGFA.",
+      "sendOutcomeLost": "ZGFA couldn't confirm your message reached the agent. Check the chat, then send it again if needed.",
+      "unreachable": "ZGFA couldn't reach the agent.",
+      "unsupported": "This needs a newer ZGFA on the computer running this chat. Update ZGFA there, then try again.",
+      "updateOrcaToKeepUsing": "Update ZGFA to keep using them.",
+      "updateOrcaToOpenChat": "Update ZGFA to open it."
     }
   },
   "settings": {
+    "aboutScreen": {
+      "socialProfile": "ZGFA on X",
+      "sourceCode": "ZGFA source code",
+      "website": "ZGFA website"
+    },
     "appUpdateSettingsRows": {
       "lastCheckedDays_one": "Last checked {{count}}d ago",
       "lastCheckedDays_other": "Last checked {{count}}d ago",
       "lastCheckedHours_one": "Last checked {{count}}h ago",
       "lastCheckedHours_other": "Last checked {{count}}h ago",
       "lastCheckedMinutes_one": "Last checked {{count}}m ago",
-      "lastCheckedMinutes_other": "Last checked {{count}}m ago"
+      "lastCheckedMinutes_other": "Last checked {{count}}m ago",
+      "updateToVersion": "Update to ZGFA {{version}}"
+    },
+    "bots": {
+      "githubStatus": {
+        "notInstalled": "ZGFA not installed"
+      },
+      "linearStatus": {
+        "notInstalled": "ZGFA not installed"
+      }
+    },
+    "browserSettingsScreen": {
+      "desktopBrowser": "ZGFA browser on desktop"
+    },
+    "notificationDisplayTest": {
+      "accepted": "Accepted by ZGFA’s push service. Check for the notification.",
+      "disabled": "Notifications are turned off in ZGFA. Enable notifications and try again.",
+      "hostClockSkew": "The clock on {{host}} is off by {{seconds}} seconds, so ZGFA’s push service refused it. Set its clock to the correct time and try again.",
+      "hostClockSkewDuration": "The clock on {{host}} is off by {{duration}}, so ZGFA’s push service refused it. Set its clock to the correct time and try again.",
+      "liveFallbackScheduled": "{{reason}} Local test scheduled. Check for the notification. Live alerts are available while ZGFA is running and connected.",
+      "pushServiceFailed": "Could not send through ZGFA’s push service. Try again."
     },
     "pendingCredentialCleanupCard": {
       "cleanupUnconfirmed_one": "Couldn't confirm cleanup for {{count}} credential on this device.",
@@ -1393,6 +1451,9 @@
       "baseNewer_one": "1 newer commit",
       "baseNewer_other": "{{count}} newer commits"
     },
+    "conflictActions": {
+      "needsNewerHost": "Update ZGFA on the computer running this workspace to resolve merge conflicts from your phone."
+    },
     "dropdownCounts": {
       "fastForwardCount_one": "Fast-forward {{count}} commit",
       "fastForwardCount_other": "Fast-forward {{count}} commits",
@@ -1408,6 +1469,9 @@
       "titleManualForcePush_other": "Force push {{count}} local commits with lease to update {{upstreamName}}.",
       "titleUnpublishedForcePushCount_one": "Force push {{count}} branch commit with lease and set an upstream if needed.",
       "titleUnpublishedForcePushCount_other": "Force push {{count}} branch commits with lease and set an upstream if needed."
+    },
+    "folder": {
+      "setupChoiceMessage": "ZGFA couldn't confirm the last create in {{repo}}. Retrying it needs a setup choice; it will be created without running the repository's setup."
     },
     "gitHistory": {
       "days_one": "{{count}}d",
@@ -1427,6 +1491,10 @@
       "checksRunning_one": "{{count}} check still running",
       "checksRunning_other": "{{count}} checks still running"
     },
+    "prCreate": {
+      "createdNotRefreshed": "{{titleLabel}} created, but ZGFA could not refresh it yet.",
+      "lookupUnconfirmed": "ZGFA could not confirm whether this branch already has a {{reviewLabel}}. Try again in a moment."
+    },
     "primaryAction": {
       "commitFiles_one": "Commit {{count}} file",
       "commitFiles_other": "Commit {{count}} files",
@@ -1434,6 +1502,10 @@
       "pullCommits_other": "Pull {{count}} commits",
       "pushCommits_one": "Push {{count}} commit",
       "pushCommits_other": "Push {{count}} commits"
+    },
+    "textGenerationFailure": {
+      "kimiUnreadableOutput": "Kimi returned output ZGFA couldn't read. Try again.",
+      "windowsBatchUnsafeArguments": "{{label}} runs through a Windows batch script that cannot take the multi-line prompt as an argument. Point Settings at the agent's executable, or use a custom command without {prompt} so ZGFA sends the prompt on stdin."
     }
   },
   "tasks": {
@@ -1453,6 +1525,12 @@
       "moreFields_one": "+{{count}} field",
       "moreFields_other": "+{{count}} fields"
     },
+    "githubProjectPickers": {
+      "unsupportedLayout": "ZGFA doesn't support this GitHub Project layout yet."
+    },
+    "jiraConnect": {
+      "serverNeedsUpdate": "This server needs an ZGFA update first. Connect Jira in ZGFA desktop instead."
+    },
     "pickerProjection": {
       "repos_one": "{{count}} repo",
       "repos_other": "{{count}} repos",
@@ -1463,6 +1541,12 @@
       "comments_one": "{{count}} comment",
       "comments_other": "{{count}} comments"
     },
+    "projectDetailDrawer": {
+      "addRepositoryFromDesktop": "{{repository}} is not added to ZGFA. Add this repository from the desktop app, then refresh mobile Tasks.",
+      "mergeRepositoryRequirement": "Merge requires this repository in ZGFA.",
+      "notInOrca": "Not in ZGFA",
+      "repositoryNotInOrca": "Repository not in ZGFA"
+    },
     "providerViewProjection": {
       "teams_one": "{{count}} team",
       "teams_other": "{{count}} teams"
@@ -1470,6 +1554,22 @@
     "workspaceTrustDrawers": {
       "directories_one": "{{count}} directory",
       "directories_other": "{{count}} directories"
+    }
+  },
+  "webShell": {
+    "iosTooOld": {
+      "cannotUpdate": "ZGFA needs iOS {{version}} or newer, which this device can’t install.",
+      "noUpdateOffered": "If no update is offered, ZGFA can’t run on this device.",
+      "update": "ZGFA needs iOS {{version}} or newer. Update it in Settings > General > Software Update."
+    },
+    "pageRouteUnavailable": {
+      "updateMessage": "This screen needs a newer ZGFA on your phone or on {{host}}.",
+      "updateMessageNoHost": "This screen needs a newer ZGFA.",
+      "updateTitle": "Update ZGFA"
+    },
+    "shellStateScreen": {
+      "isolationUnavailableAndroid": "ZGFA needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.",
+      "sameBuildFailed": "Your computer is still serving the same app build. Update ZGFA on your computer or check diagnostics."
     }
   },
   "worktree": {
@@ -1480,6 +1580,10 @@
       "hours_other": "{{count}}h",
       "minutes_one": "{{count}}m",
       "minutes_other": "{{count}}m"
+    },
+    "hostWorkspaceListStates": {
+      "checkHost": "Check that your computer is awake and ZGFA is running",
+      "pairAgain": "Pair again from ZGFA on your computer."
     }
   }
 }

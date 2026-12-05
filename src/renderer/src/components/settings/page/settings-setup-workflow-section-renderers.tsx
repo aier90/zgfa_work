@@ -203,7 +203,9 @@ export function renderShareSkillsSettingsSection(
       )}
       searchEntries={navigation.getSectionSearchEntries('share-skills')}
     >
-      {view.isSectionMounted('share-skills') ? <ShareSkillsSettingsPane /> : null}
+      {view.isSectionMounted('share-skills') ? (
+        <ShareSkillsSettingsPane hostScope={context.model.settingsHostScope} />
+      ) : null}
     </SettingsSection>
   )
 }

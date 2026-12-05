@@ -47,6 +47,10 @@
       "description": "Agents there use the distro's default Claude and Codex accounts until ZGFA in WSL is updated."
     }
   },
+  "activityInbox": {
+    "rowCount_one": "{{count}} item",
+    "rowCount_other": "{{count}} items"
+  },
   "agentCliUpdate": {
     "antigravityProduct": "Antigravity CLI",
     "auggieProduct": "Auggie",
@@ -82,26 +86,6 @@
     "toastUpdating_other": "Updating {{current}} of {{count}} CLIs",
     "unreadAfterUpdate": "ZGFA could not read the version of {{location}} after the update."
   },
-  "agentHookConsent": {
-    "approvedNext": "ZGFA adds them where {{agent}} is installed, the next time it starts there.",
-    "body": {
-      "claude": "Hooks let {{agent}} tell ZGFA what it’s doing. Without them you lose approval alerts and subagent tracking, and status is less accurate.",
-      "codex": "Hooks let {{agent}} tell ZGFA what it’s doing. Without them you lose richer notifications and details on what it’s waiting on, and status is less accurate.",
-      "other": "Hooks let {{agent}} tell ZGFA what it’s doing. Without them you lose richer notifications and workspace details, and status is less accurate."
-    },
-    "error": {
-      "otherReason": "ZGFA couldn’t update {{path}}.",
-      "parseReason": "Its settings file {{path}} has a syntax error, so ZGFA left it untouched.",
-      "parseReasonNoPath": "Its settings file has a syntax error, so ZGFA left it untouched.",
-      "raceReason": "{{path}} changed while ZGFA was updating it.",
-      "writeReason": "ZGFA can’t write to {{path}}."
-    },
-    "safe": {
-      "onlyOrca": "Only active in ZGFA. {{agent}} outside ZGFA works exactly as before.",
-      "writes": "Adds ZGFA’s hooks to"
-    },
-    "title": "ZGFA works best with hooks"
-  },
   "agentLaunch": {
     "opencode": {
       "invalidConfig": "OpenCode could not apply this model choice to the launch configuration. Check the OpenCode launch configuration and try again, or omit the model choice.",
@@ -111,6 +95,10 @@
     "reconnectServer": "Reconnect to this workspace’s ZGFA server, then try again.",
     "terminalPromptFailed": "ZGFA opened a terminal for {{value0}}, but could not pass it your prompt. Send the prompt in that terminal.",
     "updateServer": "Update ZGFA on this workspace’s server, then try again."
+  },
+  "agentPicker": {
+    "searchAllModelsAndAgents": "Search all models and agents",
+    "searchModels": "Search models"
   },
   "agentSendTargets": {
     "disabledReason": {
@@ -130,6 +118,8 @@
       "openCodeWslDatabaseUnsupported": "{{label}} sessions inside WSL can't be searched from Windows yet.",
       "openCodeWslReaderNotPrepared": "The WSL SQLite reader is not prepared. Refresh Vault to retry.",
       "openCodeWslReaderPreparing": "Preparing the WSL SQLite reader. Refresh Vault after setup finishes.",
+      "orcaJournalScanIncomplete": "ZGFA chat history scan incomplete: {{detail}}",
+      "orcaJournalScannerUnavailable": "ZGFA chat history was skipped because its scanner could not start.",
       "scanTimedOut": "Session scan timed out after {{seconds}}s — the machine may be busy. Refresh to try again.",
       "scanTimedOutOnSshHost": "Session scan timed out after {{seconds}}s on this SSH host. Refresh to try again.",
       "scannerBusy": "Too many session scans in flight. Wait a moment, then refresh.",
@@ -817,6 +807,9 @@
         }
       },
       "mobile": {
+        "DesktopPairingNotificationToast": {
+          "pairedRelayBody": "{{deviceName}} connected via ZGFA Relay."
+        },
         "MobileHero": {
           "266c18c105": "Open ZGFA Mobile to pick up where you left off, or pair another device.",
           "5410d55d79": "ZGFA Mobile",
@@ -982,12 +975,6 @@
           },
           "PluginPanel": {
             "needsDesktop": "This panel runs only in the ZGFA desktop app."
-          },
-          "Search": {
-            "fileCount_one": "{{count}} file",
-            "fileCount_other": "{{count}} files",
-            "resultCount_one": "{{count}} result",
-            "resultCount_other": "{{count}} results"
           },
           "SourceControl": {
             "0453ca3a9a": "{{value0}} created, but ZGFA could not refresh it yet.",
@@ -1267,9 +1254,11 @@
           "3fe7862418": "No managed Claude accounts for {{value0}}. ZGFA will use that environment's system default Claude login until you add one here.",
           "72b36ea174": "Optional. ZGFA can use your normal Claude login; add accounts only if you want quick switching without moving chat sessions.",
           "b4c9450319": "No managed Codex accounts for {{value0}}. ZGFA will use that environment's system default Codex login until you add one here.",
+          "c2aee76420": "Extracts OAuth credentials from your local Gemini CLI installation to authenticate with Google for {{value0}}. This uses credentials issued to the Gemini CLI app, not ZGFA. May break if Google updates the CLI. Use at your own risk.",
           "cedfab35ab": "Optional. ZGFA can use your normal Codex login; add accounts only if you want quick switching in ZGFA.",
           "codexConfigSyncManagedHomeUnavailable": "ZGFA could not read this account’s Codex files just now, so settings may not be syncing. This usually clears on its own — antivirus or a backup tool briefly locks them.",
           "d0d53b7eb0": "Manage which Codex account ZGFA uses for live rate limit fetching.",
+          "d676c41fc6": "Extracts OAuth credentials from your local Gemini CLI installation to authenticate with Google. This uses credentials issued to the Gemini CLI app, not ZGFA. May break if Google updates the CLI. Use at your own risk.",
           "opencodeGo": {
             "apiKey": {
               "description": "Optional override. ZGFA otherwise uses the key OpenCode saved when you ran /connect, then OPENCODE_API_KEY."
@@ -1345,11 +1334,21 @@
           "6b5a2cd3a5": "Accessibility",
           "93255aaf18": "ZGFA Computer Use skill"
         },
+        "CopilotAccountsSection": {
+          "signedInFrom": "Signed in. ZGFA reads AI credits from {{source}}.",
+          "subtitle": "Shows AI credit usage for your Copilot CLI sign-in on this computer. ZGFA never uses or stores your GitHub token."
+        },
         "CursorAccountsSection": {
           "expired": "Sign-in expired — run cursor-agent login on the computer running ZGFA, then click Refresh usage.",
           "signedInFrom": "Signed in. ZGFA reads the session stored in {{source}}.",
           "signedInGeneric": "Signed in. ZGFA reads the Cursor session stored on this computer.",
           "subtitle": "Shows your Cursor plan usage from the sign-in already on this computer. ZGFA only reads it — it never changes your Cursor login."
+        },
+        "DeepSeekAccountsSection": {
+          "detailsUnavailable": "DeepSeek API key details are only readable on the computer running ZGFA.",
+          "hostOnly": "Change the DeepSeek API key in the desktop app on the computer running ZGFA.",
+          "usingEnvHelp": "ZGFA reads DEEPSEEK_API_KEY from this computer’s environment. Save a key below to override it.",
+          "usingEnvOnHostHelp": "ZGFA reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it."
         },
         "DevToolsPane": {
           "orcaCloud": "ZGFA Cloud",
@@ -1636,10 +1635,8 @@
           "externalWorktreesDescription": "Override whether worktrees created outside ZGFA appear for this project.",
           "hostSetupBlockedVersion": "ZGFA server version is incompatible",
           "hostSetupMissingCapability": "Update ZGFA on this host to set up projects",
-          "hostWorkspaceWindowClosedHelp": "The server is reachable but its ZGFA window is closed. Open ZGFA on {{value0}} to use this setup.",
           "removeProjectAllHosts": "Remove this project from ZGFA on all configured hosts.",
-          "removeProjectCheckout": "Remove this checkout from ZGFA. Other checkouts of this project stay.",
-          "removeProjectKeepCheckouts": "Remove this project from ZGFA. Checkouts that have their own settings stay."
+          "removeProjectCheckout": "Remove this checkout from ZGFA. Other checkouts of this project stay."
         },
         "RepositoryRemoveProjectSection": {
           "checkoutCount_one": "{{count}} checkout",
@@ -1777,6 +1774,9 @@
           "hostOnly": "Change the plan site and API key in the desktop app on the computer running ZGFA.",
           "usingCliHelp": "ZGFA reads the selected Coding Plan from the ZCode CLI credential store on this computer. Save an API key below to link the plan here instead.",
           "usingCliOnHostHelp": "ZGFA reads the selected Coding Plan from the ZCode CLI credential store on {{host}}. Save an API key below to link the plan there instead."
+        },
+        "accountsPaneActionErrors": {
+          "claudeCliNotFound": "Claude Code CLI not found. Install Claude Code and make sure `{{command}}` is on your {{pathVariable}} (restart ZGFA if you just installed it), then try again."
         },
         "agent-awake-copy": {
           "lidNoteDefault": "ZGFA also asks this device to stay awake when the lid is closed, subject to its power policy.",
@@ -2065,6 +2065,7 @@
         "restartServer": {
           "action": "Restart ZGFA’s server…",
           "description": "ZGFA restarts its server on this host from your current connection. It restarts only when no terminals are running on the host, because terminals that are still open stay cut off. Close them first.",
+          "keptChatsRunning": "This host still has kept chats. Close them and any running terminals, then restart ZGFA’s server.",
           "terminalsRunning_one": "{{count}} terminal is still running on this host. Close it, then restart ZGFA’s server.",
           "terminalsRunning_other": "{{count}} terminals are still running on this host. Close them, then restart ZGFA’s server.",
           "terminalsUnknown": "ZGFA couldn’t confirm whether terminals are running on this host, so it didn’t restart ZGFA’s server.",
@@ -2462,6 +2463,7 @@
           "b667b59632": "Some projects could not be removed from ZGFA",
           "childCount_one": "{{count}} child",
           "childCount_other": "{{count}} children",
+          "groupCreateFailedDesc": "ZGFA could not confirm the new group with the project's host. Recheck the groups after reconnecting before you try again.",
           "groupProjectsRemained_one": "{{remaining}} of {{count}} contained project remained after deleting the group.",
           "groupProjectsRemained_other": "{{remaining}} of {{count}} contained projects remained after deleting the group.",
           "groupRenameFailedDesc": "ZGFA could not confirm the new name with the group's host. Recheck the group after reconnecting.",
@@ -2494,8 +2496,8 @@
           "worktree": {
             "toast": {
               "905fc8efac": "Git already removed this workspace. Use Force Delete to clear it from ZGFA.",
-              "runningAgentSession": "ZGFA could not confirm every agent session in this workspace has closed, so it stopped before deleting any files. Use Force Delete to remove it anyway.",
-              "runningAgentSessionLive": "This workspace still has running agent sessions that ZGFA could not close, so it stopped before deleting any files. Force Delete will discard any work they hold.",
+              "runningAgentSession": "ZGFA could not confirm every agent session in this workspace has closed. Use Force Delete to remove it anyway.",
+              "runningAgentSessionLive": "This workspace still has running agent sessions that ZGFA could not close. Force Delete will discard any work they hold.",
               "unstoppedPty": "ZGFA could not confirm every terminal in this workspace has exited, so it stopped before deleting any files. Use Force Delete to remove it anyway.",
               "unstoppedPtyLive": "This workspace still has running terminals, so ZGFA stopped before deleting any files. Force Delete will kill them and discard any uncommitted work they hold."
             }
@@ -2521,12 +2523,8 @@
                 "0e0379f24a": "{{count}} branches kept",
                 "0e0379f24a_one": "{{count}} branch kept",
                 "0e0379f24a_other": "{{count}} branches kept",
-                "6310412304": "Review {{count}} Branches",
-                "6310412304_one": "Review {{count}} Branch",
-                "6310412304_other": "Review {{count}} Branches",
-                "a3cdd9d9e6": "Git kept {{count}} local branches because they may contain unmerged commits. Kept branches do not retain workspace folders; their commits remain in the repository. ZGFA may continue freeing workspace disk space in the background.",
-                "a3cdd9d9e6_one": "Git kept {{count}} local branch because it may contain unmerged commits. Kept branches do not retain workspace folders; their commits remain in the repository. ZGFA may continue freeing workspace disk space in the background.",
-                "a3cdd9d9e6_other": "Git kept {{count}} local branches because they may contain unmerged commits. Kept branches do not retain workspace folders; their commits remain in the repository. ZGFA may continue freeing workspace disk space in the background.",
+                "branchesToReview_one": "{{count}} branch to review",
+                "branchesToReview_other": "{{count}} branches to review",
                 "cea24c2b7d": "{{count}} workspaces removed",
                 "cea24c2b7d_one": "{{count}} workspace removed",
                 "cea24c2b7d_other": "{{count}} workspaces removed",
@@ -2989,6 +2987,9 @@
           "accounts": {
             "signInHostOnly": "Adding or re-signing an account is only available in the desktop app on the computer running ZGFA."
           },
+          "copilotAccounts": {
+            "hostOnly": "Copilot CLI sign-in details are only readable on the computer running ZGFA."
+          },
           "cursorAccounts": {
             "hostOnly": "Cursor sign-in details are only readable on the computer running ZGFA."
           }
@@ -3214,6 +3215,11 @@
           "failedToLoadUsage": "Failed to load usage data",
           "failedToParseCliOutput": "Failed to parse CLI output",
           "fetchAborted": "Rate-limit fetch aborted",
+          "geminiCredentialsNotFound": "Gemini CLI credentials not found",
+          "geminiOauthDisabled": "Gemini CLI OAuth is disabled in settings",
+          "geminiProjectIdLoadFailed": "Failed to load Gemini project ID (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "Gemini project ID not found in API response",
+          "geminiProjectIdNotFound": "Gemini project ID not found",
           "grokAuthInvalid": "Grok auth file is invalid",
           "grokAuthUnreadable": "Unable to read Grok auth file",
           "grokBillingConfigMissing": "Grok billing response did not include config",
@@ -3251,11 +3257,13 @@
           "opencodeNoWorkspaceIdShort": "No workspace ID found",
           "ptyTimeout": "PTY timeout",
           "ptyUsageTimeout": "PTY timeout — /usage panel did not render",
+          "quotaFetchFailed": "Quota fetch failed ({{status}})",
           "rpcFailed": "RPC failed",
           "rpcProcessExited": "RPC process exited unexpectedly",
           "rpcTimeout": "RPC timeout",
           "sessionCookieNotConfigured": "Session cookie not configured",
           "signInWithChatgpt": "Sign in with ChatGPT",
+          "tokenRefreshFailed": "Token refresh failed",
           "unknown": "Unknown error",
           "usagePageFetchFailed": "Usage page fetch failed ({{status}})",
           "waitingForClaudeSession": "Waiting for Claude session",
@@ -3364,9 +3372,6 @@
           }
         },
         "worktrees": {
-          "3b57982bf6": "Git could not safely delete branch \"{{value0}}\" after deleting workspace \"{{value1}}\", so ZGFA kept it to avoid losing local commits.",
-          "78e08cd877": "Git could not safely delete branch \"{{value0}}\", so ZGFA kept it to avoid losing local commits.",
-          "81f13f48d2": "Git could not safely delete branch \"{{value0}}\" after deleting worktree \"{{value1}}\", so ZGFA kept it to avoid losing local commits.",
           "localBaseRefLocalOnlyCommits_one": "{{count}} commit only on local {{value0}}.",
           "localBaseRefLocalOnlyCommits_other": "{{count}} commits only on local {{value0}}.",
           "localBaseRefRefreshTurnOffTooltip": "Turns off the ZGFA setting {{value0}}. ZGFA will stop updating local {{value1}} when you create a workspace, and this warning will stop appearing. New workspaces are unaffected. Turn it back on anytime in Settings › Git.",
@@ -3669,6 +3674,12 @@
       },
       "signInsUnreadNote": "ZGFA couldn’t ask Composio which apps {{bot}} uses."
     },
+    "connectorBrowser": {
+      "localOrcaBrowser": "ZGFA browser on this computer",
+      "localOrcaSignIn": "{{service}} sign-in in ZGFA on this computer.",
+      "pairedOrcaBrowser": "ZGFA browser on {{host}}",
+      "pairedOrcaSignIn": "{{service}} sign-in in ZGFA for {{host}}."
+    },
     "connectors": {
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you",
@@ -3901,9 +3912,9 @@
     },
     "items": {
       "activity": {
-        "anotherAgent": "Another agent",
         "onPr": "on PR #{{number}}",
         "setWait": "set wait {{name}}",
+        "startedAfterActor": "started:",
         "waitCancelled": "Wait {{name}} was cancelled",
         "waitExpired": "Wait {{name}} expired without waking",
         "waitWoke": "Wait {{name}} woke",
@@ -4045,7 +4056,12 @@
         "unavailable": "ZGFA Cloud doesn't accept bot shares yet."
       },
       "openFailed": "ZGFA could not open this file.",
+      "ownersComputer": "{{name}}’s computer",
       "reconnect": "Sign in to ZGFA again to share.",
+      "review": {
+        "files_one": "{{count}} file",
+        "files_other": "{{count}} files"
+      },
       "signIn": "Sign in to ZGFA to share."
     },
     "slack": {
@@ -4056,7 +4072,8 @@
       "errors": {
         "signedOut": "Sign in to ZGFA Cloud to connect Slack.",
         "unknownBot": "ZGFA Cloud has not seen this bot yet. Try again in a minute.",
-        "unreachable": "ZGFA Cloud could not be reached. Check your connection and try again."
+        "unreachable": "ZGFA Cloud could not be reached. Check your connection and try again.",
+        "wrongAccount": "This sign-in was started from another ZGFA account. Sign in with Slack again from this one."
       },
       "handOff": {
         "confirm": "ZGFA on this computer creates the Slack app with {{email}}’s token. {{host}} gets only this bot’s app.",
@@ -4093,6 +4110,9 @@
         "descriptionFor": "ZGFA Cloud keeps one encrypted token per workspace for {{account}}. The Slack user who connected it owns the bots it installs.",
         "otherTeam": "That token is for another workspace. ZGFA keeps it for that workspace."
       }
+    },
+    "teamShare": {
+      "addPlaceholderOrca": "Email or ZGFA account"
     },
     "templateSkills": {
       "lines": {
@@ -5108,6 +5128,7 @@
         "cliMissingInWslDistro": "{{agent}} isn't installed in the WSL distro {{distro}}. Install it inside {{distro}}, or check its Command in Settings → Agents.",
         "cliTooOld": "Your {{agent}} CLI on {{host}} is {{installedVersion}}. Chats need {{minimumVersion}} or newer.",
         "codexManagedNotSignedIn": "This Codex account isn't signed in. Sign in again in Codex Accounts settings.",
+        "codexSystemHomeMissing": "Codex’s System Default folder was missing when this chat tried to start. On the computer running this chat, use a terminal with the same HOME as this chat and run `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` with the same supported Codex installation. Once Codex has created ~/.codex, stop that command and retry the chat.",
         "codexSystemNotSignedIn": "Codex isn't signed in. Run `{{loginCommand}}`.",
         "commandAfterAnswer": "Answer the agent's question or approval, then run /{{command}}.",
         "commandRefused": "This command didn't run.",
@@ -5224,6 +5245,10 @@
         "outdatedHost": "This host runs an older ZGFA that ignores chat permissions, so {{value0}} would run here without asking. Update ZGFA on this host to use {{value1}}.",
         "unverified": "ZGFA couldn't confirm the host's permissions for {{value0}}."
       },
+      "lookAround": {
+        "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",
+        "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
+      },
       "mcp": {
         "status": {
           "tools_one": "{{count}} tool",
@@ -5253,6 +5278,7 @@
         "forkedFromUnknown": "Forked from another chat",
         "historyItemTooLarge": "This part of the chat was too large to show.",
         "historyRepaired": "Part of this chat's history couldn't be loaded.",
+        "idleCompaction": "Context compacted while idle",
         "modelFallback": "Claude switched models: {{from}} → {{to}}.",
         "orcaStopCanContinue": "You can continue in this conversation.",
         "orcaStopCrash": "ZGFA on {{machine}} stopped unexpectedly while this response was in progress.",
@@ -5305,6 +5331,7 @@
         "terminalExitUnproven": "ZGFA closed {{agent}}'s terminal but couldn't confirm it stopped, so the chat didn't open. Check the host connection, then open the conversation from Session History."
       },
       "rewind": {
+        "fileRestoreFailed": "ZGFA could not restore the workspace files for this message. Nothing was changed.",
         "outcomeUnknown": "ZGFA couldn't confirm whether the conversation went back to an earlier message. It checks before your next message is sent.",
         "outcomeUnknownReturned": "ZGFA couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and ZGFA checks the conversation before your next message is sent.",
         "refused": "ZGFA couldn't go back to this message. Check the conversation before continuing."
@@ -5425,7 +5452,9 @@
         "changes_one": "{{count}} change",
         "changes_other": "{{count}} changes",
         "reviewChanges_one": "Review {{count}} change",
-        "reviewChanges_other": "Review {{count}} changes"
+        "reviewChanges_other": "Review {{count}} changes",
+        "turnedOff_one": "Tidy-up turned off: the last {{count}} tidy-up failed. {{error}}",
+        "turnedOff_other": "Tidy-up turned off: the last {{count}} tidy-ups failed. {{error}}"
       },
       "tool": {
         "callCount_one": "{{count}} tool call",
@@ -5575,6 +5604,7 @@
         "outcomeUnknown": "ZGFA couldn't confirm what happened. Check the chat.",
         "ownerUnproven": "The previous agent in this chat may still be running.",
         "pendingWork": "Wait for pending work and messages to finish before using this command.",
+        "pickDropsApprovals": "That agent can't ask before it acts, and this chat asks for approval, so the chat stays on its agent.",
         "promptPending": "The agent is waiting for an answer to a question or approval.",
         "questionChanged": "This question was already answered or has changed.",
         "queueTooLarge": "Too much text is waiting in the queue.",
@@ -5803,6 +5833,7 @@
           "multipleErrorsCount_other": "Could not check {{count}} repositories ({{names}}). Some workspaces may be missing. Refresh to try again.",
           "multipleErrorsWithMore_one": "Could not check {{count}} repository ({{names}}, +{{moreCount}} more). Some workspaces may be missing. Refresh to try again.",
           "multipleErrorsWithMore_other": "Could not check {{count}} repositories ({{names}}, +{{moreCount}} more). Some workspaces may be missing. Refresh to try again.",
+          "pairedServerDisconnected": "The paired ZGFA server is disconnected.",
           "readyCount_one": "{{count}} workspace found.",
           "readyCount_other": "{{count}} workspaces found."
         }
@@ -5970,6 +6001,20 @@
       }
     }
   },
+  "fileExplorer": {
+    "combinedSearch": {
+      "fileOptionCollapsedWithFolder_one": "{{name}}, {{folder}}, {{count}} match, collapsed",
+      "fileOptionCollapsedWithFolder_other": "{{name}}, {{folder}}, {{count}} matches, collapsed",
+      "fileOptionCollapsed_one": "{{name}}, {{count}} match, collapsed",
+      "fileOptionCollapsed_other": "{{name}}, {{count}} matches, collapsed",
+      "fileOptionExpandedWithFolder_one": "{{name}}, {{folder}}, {{count}} match, expanded",
+      "fileOptionExpandedWithFolder_other": "{{name}}, {{folder}}, {{count}} matches, expanded",
+      "fileOptionExpanded_one": "{{name}}, {{count}} match, expanded",
+      "fileOptionExpanded_other": "{{name}}, {{count}} matches, expanded",
+      "textMatchCount_one": "{{count}} text match",
+      "textMatchCount_other": "{{count}} text matches"
+    }
+  },
   "files": {
     "changedFile": {
       "openInOrcaBrowserToSide": "Open in ZGFA Browser to the Side"
@@ -5989,6 +6034,12 @@
       "detail": "Safe graphics mode disables hardware acceleration and WebGL for this ZGFA version. Terminals and 3D content may render more slowly. Keep Running leaves graphics settings unchanged.",
       "message": "ZGFA's graphics process has crashed repeatedly.",
       "title": "Restart ZGFA in Safe Graphics Mode?"
+    }
+  },
+  "hosts": {
+    "relayedWsl": {
+      "label": "{{distro}} on {{machine}}",
+      "needsUpdate": "Update ZGFA on {{distro}} to open its projects here"
     }
   },
   "installDirAcl": {
@@ -6244,6 +6295,8 @@
       "noLocalOrcaPtys": "No local ZGFA PTYs",
       "sessionId": "ZGFA session ID"
     },
+    "terminalsNotMeasured_one": "{{count}} terminal not measured",
+    "terminalsNotMeasured_other": "{{count}} terminals not measured",
     "terminalsWithNoTab_one": "{{count}} terminal with no tab",
     "terminalsWithNoTab_other": "{{count}} terminals with no tab"
   },
@@ -6465,17 +6518,13 @@
       "dialogDescriptionNoEmail": "This permanently deletes your ZGFA account and its cloud data. You can’t undo it.",
       "dialogTitle": "Delete your ZGFA account?",
       "error": {
-        "afterFreezeDetail": "We’ve been notified. Check your email or contact <mail>help@stably.ai</mail>.",
+        "afterFreezeDetail": "We’ve been notified. Contact <mail>help@stably.ai</mail> if you need help.",
         "alreadyFrozenDetail": "Email <mail>help@stably.ai</mail> for help.",
         "previewDetail": "Try again, or email <mail>help@stably.ai</mail>.",
         "startDetail": "Nothing was changed. Try again, or email <mail>help@stably.ai</mail>.",
-        "unknownOutcomeDetail": "Check your email or check again before retrying. Questions: <mail>help@stably.ai</mail>."
+        "unknownOutcomeDetail": "Check again before retrying. Questions: <mail>help@stably.ai</mail>."
       },
       "groupTitle": "ZGFA account",
-      "nativeConfirm": {
-        "detail": "This permanently deletes your ZGFA cloud account and signs you out on every device. You can’t undo this.",
-        "message": "Delete ZGFA account {{email}}?"
-      },
       "title": "Delete ZGFA account",
       "toast": {
         "title": "Deleting your ZGFA account"
@@ -6509,8 +6558,13 @@
     },
     "integrations": {
       "gitea": {
-        "tokenNeedsServerUrlSuffix": ") so ZGFA only sends your token to your Gitea host."
+        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> is set. Enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) so ZGFA only sends your token to your Gitea host."
       }
+    },
+    "linkedAccounts": {
+      "signedOut": "Sign in to ZGFA again.",
+      "signedOutOnHost": "Sign {{host}} in to ZGFA again.",
+      "unreachable": "ZGFA Cloud could not be reached. Check your connection and try again."
     },
     "mcp": {
       "serverCount_one": "{{count}} server",
@@ -6608,6 +6662,9 @@
         "tooLong": "Proxy URL is too long.",
         "unsupportedProtocol": "Use an http, https, socks, socks4, or socks5 proxy URL."
       }
+    },
+    "pairedServerAccess": {
+      "updateServer": "Update ZGFA on {{server}}"
     },
     "repository": {
       "iconPickErrors": {
@@ -6993,7 +7050,9 @@
       "updatesCount_one": "{{count}} update",
       "updatesCount_other": "{{count}} updates",
       "updatesNeedAttention_one": "{{count}} update needs attention",
-      "updatesNeedAttention_other": "{{count}} updates need attention"
+      "updatesNeedAttention_other": "{{count}} updates need attention",
+      "wslUpdatesDeferred_one": "{{count}} update deferred",
+      "wslUpdatesDeferred_other": "{{count}} updates deferred"
     }
   },
   "tabHoverCard": {
@@ -7095,6 +7154,7 @@
       "automaticInstallCheckpointFailed": "ZGFA could not save the current window before restarting. Try installing the update again.",
       "automaticInstallTerminalBusy": "Some terminals would end on restart. ZGFA will try again on a later update check.",
       "channelUnsupportedPlatform": "{{channel}} builds are produced only for macOS and Windows.",
+      "daemonProtocolDowngrade": "This build may run an older terminal service than this copy of ZGFA, so installing it here could cut off your open terminals and chats. To use it anyway, close your terminals and chats, quit ZGFA, and install it manually from its release page.",
       "invalidReleaseTag": "\"{{tag}}\" is not a valid release tag.",
       "linuxPackageExternallyManaged": "This copy of ZGFA is managed by your system package manager, so ZGFA cannot install updates itself. Update ZGFA through your distribution instead.",
       "linuxPackageHashMismatch": "The downloaded package no longer matches the verified release, so ZGFA will not hand it to a package manager. Download the update again, or get it from the official release page.",
