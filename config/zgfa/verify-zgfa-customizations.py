@@ -151,6 +151,11 @@ def main() -> int:
         ['./.github/workflows/qualified-orcad-template.yml', "ORCA_REQUIRE_ORCAD_TEMPLATE: '1'"],
         'release workflow must bundle orcad-template so SSH remote hosts can deploy orcad',
     )
+    require(
+        'mobile/src/pairing/pairing.ts',
+        ['(?:zgfa|orca):\\/\\/'],
+        'mobile pairing parser must accept both zgfa:// and orca:// QR URLs',
+    )
 
     if errors:
         print('ZGFA customization guard failed:', file=sys.stderr)

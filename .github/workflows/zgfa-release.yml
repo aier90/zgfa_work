@@ -63,6 +63,7 @@ jobs:
             /src/renderer/src/components/onboarding/landing/landing-layout.tsx
             /src/renderer/src/components/mobile/mobile-platform-copy.ts
             /src/renderer/src/components/settings/mobile/MobileSettingsPane.tsx
+            /mobile/src/pairing/pairing.ts
             /src/renderer/src/components/settings/ssh/SshPane.tsx
             /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
             /src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts

@@ -2,11 +2,11 @@
   "expo": {
     "name": "众高AI工作台",
     "slug": "zgfa-mobile",
-    "version": "0.0.73",
+    "version": "0.0.75",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "orca",
+    "scheme": ["zgfa", "orca"],
     "newArchEnabled": true,
     "experiments": {
       "reactCompiler": true
