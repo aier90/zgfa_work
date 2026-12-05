@@ -122,6 +122,10 @@ export async function buildZgfaMobileDeviceMeta(): Promise<Record<string, string
   }
 }
 
+export function normalizeChinaPhone(raw: string): string {
+  return raw.replace(/[\s-]+/g, '').replace(/^\+?86/, '').trim()
+}
+
 export function maskZgfaPhone(phone: string): string {
   const clean = phone.trim()
   return /^1\d{10}$/.test(clean) ? `${clean.slice(0, 3)}****${clean.slice(7)}` : clean

@@ -1,5 +1,7 @@
 import { useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { AppState } from 'react-native'
+import { loadHostCatalog } from '../host-catalog/host-store'
 import {
   loadMobileOnboardingSteps,
   mobileOnboardingDestination
@@ -22,12 +24,16 @@ import {
 import {
   clearZgfaAccountSession,
   loadZgfaAccountSession,
+  normalizeChinaPhone,
   type ZgfaAccountHost,
   type ZgfaAccountSession
 } from './zgfa-account-storage'
 
 const AUTO_PAIR_TIMEOUT_MS = 25_000
 const POLL_INTERVAL_MS = 5_000
+
+// Prevent auto-reconnecting a computer immediately after the user explicitly removed it on Home.
+let autoConnectConsumedInProcess = false
 
 export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
   const router = useRouter()
@@ -52,7 +58,6 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
   const mountedRef = useRef(true)
   const activeAttemptRef = useRef<PreProfilePairingAttempt | null>(null)
   const connectingRef = useRef(false)
-  const autoConnectTriedRef = useRef(false)
 
   useEffect(() => {
     mountedRef.current = true
@@ -74,6 +79,17 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
       if (connectingRef.current) { return }
       if (!target.online) {
         setErrorMessage('这台电脑当前未在线，请先在电脑上打开「众高AI工作台」。')
+        return
+      }
+      // If this computer is already paired locally with valid credentials, open it directly.
+      const existingCatalog = await loadHostCatalog().catch(() => [])
+      const existing = existingCatalog.find(
+        (entry) =>
+          entry.credentialStatus === 'ready' &&
+          entry.profile?.relay?.relayHostId === target.relayHostId
+      )
+      if (existing) {
+        router.replace(`/h/${existing.id}`)
         return
       }
       if (!target.autoPairSupported) {
@@ -114,6 +130,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
         attempt.dispose()
         if (activeAttemptRef.current === attempt) { activeAttemptRef.current = null }
         if (!mountedRef.current) { return }
+        autoConnectConsumedInProcess = true
         refreshHostClient(hostId)
         triggerSuccess()
         const onboardingSteps = await loadMobileOnboardingSteps()
@@ -160,10 +177,10 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
         }
         setErrorMessage('')
         setHosts(res.data.hosts)
-        if (options.allowAutoConnect && !autoConnectTriedRef.current && !connectingRef.current) {
+        if (options.allowAutoConnect && !autoConnectConsumedInProcess && !connectingRef.current) {
           const connectable = res.data.hosts.filter((h) => h.online && h.autoPairSupported)
           if (connectable.length === 1 && connectable[0]) {
-            autoConnectTriedRef.current = true
+            autoConnectConsumedInProcess = true
             await connectHost(activeSession, connectable[0])
           }
         }
@@ -182,23 +199,30 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
       setSessionLoaded(true)
       if (loaded) { void refreshHosts(loaded, { allowAutoConnect: autoConnectOnSingle }) }
     })
-    return () => {
-      cancelled = true
-    }
+    return () => { cancelled = true }
   }, [autoConnectOnSingle, refreshHosts])
 
   useEffect(() => {
     if (!session) { return undefined }
     const timer = setInterval(() => {
-      if (!connectingRef.current) {
+      if (AppState.currentState === 'active' && !connectingRef.current) {
         void refreshHosts(session, { allowAutoConnect: autoConnectOnSingle, silent: true })
       }
     }, POLL_INTERVAL_MS)
-    return () => clearInterval(timer)
+    const sub = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active' && !connectingRef.current) {
+        void refreshHosts(session, { allowAutoConnect: autoConnectOnSingle, silent: true })
+      }
+    })
+    return () => {
+      clearInterval(timer)
+      sub.remove()
+    }
   }, [autoConnectOnSingle, refreshHosts, session])
 
   const sendSms = async () => {
-    if (!/^1\d{10}$/.test(phone.trim())) {
+    const cleanPhone = normalizeChinaPhone(phone)
+    if (!/^1[3-9]\d{9}$/.test(cleanPhone)) {
       setErrorMessage('请输入正确的 11 位手机号')
       return
     }
@@ -206,7 +230,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
     setErrorMessage('')
     setInfoMessage('')
     try {
-      const res = await sendZgfaSmsCode(phone.trim())
+      const res = await sendZgfaSmsCode(cleanPhone)
       if (!mountedRef.current) { return }
       if (!res.ok) {
         setErrorMessage(res.message)
@@ -220,8 +244,8 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
   }
 
   const submitLogin = async () => {
-    const cleanPhone = phone.trim()
-    if (!/^1\d{10}$/.test(cleanPhone)) { setErrorMessage('请输入正确的 11 位手机号'); return }
+    const cleanPhone = normalizeChinaPhone(phone)
+    if (!/^1[3-9]\d{9}$/.test(cleanPhone)) { setErrorMessage('请输入正确的 11 位手机号'); return }
     if (loginMode === 'sms' && smsCode.trim().length < 4) { setErrorMessage('请输入短信验证码'); return }
     if (loginMode === 'password' && !password) { setErrorMessage('请输入登录密码'); return }
     setSubmitting(true)
@@ -239,7 +263,7 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
         return
       }
       triggerSuccess()
-      autoConnectTriedRef.current = false
+      autoConnectConsumedInProcess = false
       setSession(res.data)
       setSmsCode('')
       setPassword('')
@@ -256,37 +280,18 @@ export function useZgfaAccountConnect(autoConnectOnSingle: boolean) {
     setHosts([])
     setErrorMessage('')
     setInfoMessage('')
-    autoConnectTriedRef.current = false
+    autoConnectConsumedInProcess = false
     await logoutZgfaAccount(token)
   }
 
   return {
-    sessionLoaded,
-    session,
-    loginMode,
+    sessionLoaded, session, loginMode, phone, setPhone, smsCode, setSmsCode,
+    password, setPassword, smsCountdown, sendingSms, submitting, hosts,
+    refreshingHosts, connectingHostId, connectingLabel, errorMessage, infoMessage,
+    sendSms, submitLogin, logout, refreshHosts, connectHost,
     setLoginMode: (m: 'sms' | 'password') => {
       setLoginMode(m)
       setErrorMessage('')
-    },
-    phone,
-    setPhone,
-    smsCode,
-    setSmsCode,
-    password,
-    setPassword,
-    smsCountdown,
-    sendingSms,
-    submitting,
-    hosts,
-    refreshingHosts,
-    connectingHostId,
-    connectingLabel,
-    errorMessage,
-    infoMessage,
-    sendSms,
-    submitLogin,
-    logout,
-    refreshHosts,
-    connectHost
+    }
   }
 }
