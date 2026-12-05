@@ -32,6 +32,7 @@ import { readWorkspaceRouteExecutionHost } from '../src/navigation/route-param-r
 import { consumeInitialLaunchIntent } from '../src/navigation/initial-launch-intent'
 import { recoverMobileRelayPairing } from '../src/pairing/mobile-relay-pairing-recovery'
 import { appUpdateChecker, isRetiredGithubAndroidApp } from '../src/app-update/app-update-runtime'
+import { useAppUpdatePrompt } from '../src/app-update/use-app-update-prompt'
 import { AppMoveScreen } from '../src/app-move/AppMoveScreen'
 import { SideSafeArea } from '../src/layout/side-safe-area'
 import { BotLinkRouter } from '../src/bots/BotLinkRouter'
@@ -106,6 +107,7 @@ export default function RootLayout() {
   useEffect(() => startPushTokenSync(), [])
   // Cold start, then foreground and timer checks on the desktop updater's cadence.
   useEffect(() => appUpdateChecker.start(), [])
+  useAppUpdatePrompt()
   useEffect(() => startAndroidForegroundPushPresentation(), [])
 
   // Notification taps arrive through expo-notifications, not Linking; route both cold and warm responses to their host/worktree.

@@ -5,7 +5,7 @@ import { isNewerReleaseVersion } from './app-update-source'
 
 const REPO_API = 'https://api.github.com/repos/aier90/zgfa_work'
 const ZGFA_ANDROID_VERSION_URL = 'https://m.zgfa.com/download/android/version.json'
-const ZGFA_ANDROID_DOWNLOAD_URL = 'https://m.zgfa.com/download/android/'
+const ZGFA_ANDROID_APK_URL = 'https://m.zgfa.com/downloads/zgfa-mobile-android.apk'
 // Use tag refs: newest-first release/Atom windows can fill with desktop releases and hide mobile updates; Android releases all carry prerelease flag.
 export const ANDROID_RELEASE_TAG_PREFIX = 'android-v'
 export const RETIRED_ANDROID_RELEASE_TAG_PREFIX = 'mobile-android-v'
@@ -16,7 +16,8 @@ type Fetch = typeof fetch
 
 const zgfaAndroidVersionSchema = z.looseObject({
   version: z.string(),
-  url: z.string().optional()
+  url: z.string().optional(),
+  apkUrl: z.string().optional()
 })
 
 const tagRefsSchema = z.array(z.looseObject({ ref: z.string() }))
@@ -95,7 +96,7 @@ export function createGithubReleaseUpdateSource(
         isNewerReleaseVersion(version, installedVersion)
       )
       return release
-        ? { kind: 'available', version: release.version, url: release.pageUrl }
+        ? { kind: 'available', version: release.version, url: release.apkUrl ?? release.pageUrl }
         : { kind: 'current' }
     }
   }
@@ -118,7 +119,7 @@ export function createZgfaAndroidUpdateSource(
               ? {
                   kind: 'available',
                   version: candidate,
-                  url: parsed.data.url || ZGFA_ANDROID_DOWNLOAD_URL
+                  url: parsed.data.apkUrl || parsed.data.url || ZGFA_ANDROID_APK_URL
                 }
               : { kind: 'current' }
           }
