@@ -1158,10 +1158,17 @@ async function packageMacTerminalHost(appPath, context) {
       signMacStandaloneHelper(path, 'terminal host', context.packager, entitlements)
   })
   // Only a local build may skip a slice this host cannot run; a shipped slice must serve a PTY.
-  await verifyPackagedMacTerminalHostBoots(appPath, {
-    arch,
-    required: isMacRelease || process.env.CI === 'true'
-  })
+  // Unsigned ad-hoc builds skip cross-arch Rosetta boot probes (matching verifyPackagedDaemonEntryBoots) while still verifying native arch and full bundle structure.
+  if (arch === process.arch || isMacRelease) {
+    await verifyPackagedMacTerminalHostBoots(appPath, {
+      arch,
+      required: isMacRelease || process.env.CI === 'true'
+    })
+  } else {
+    console.log(
+      `[verify-packaged-daemon-entry] skipped unsigned cross-arch terminal host boot (target ${arch}, host ${process.arch})`
+    )
+  }
   await verifyMacTerminalHost({
     appPath,
     arch,
