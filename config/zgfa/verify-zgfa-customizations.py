@@ -193,6 +193,11 @@ def main() -> int:
         'mobile diagnostics must not submit reports to upstream orca.dev',
     )
     forbid(
+        'src/main/ipc/feedback/feedback-request.ts',
+        ['https://orca.dev/v1/feedback'],
+        'desktop feedback/diagnostics must not submit reports to upstream orca.dev',
+    )
+    forbid(
         'mobile/fastlane/Fastfile',
         ['BUNDLE_ID = "com.stably.orca.mobile"', 'WORKSPACE = File.join(MOBILE_ROOT, "ios", "Orca.xcworkspace")'],
         'Fastfile must resolve ZGFA bundle ID and workspace dynamically',

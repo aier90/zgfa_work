@@ -76,6 +76,7 @@ jobs:
             /src/renderer/src/components/settings/ssh/SshPane.tsx
             /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
             /src/main/orca-profiles/cloud-auth/profile-cloud-auth-config.ts
+            /src/main/ipc/feedback/feedback-request.ts
             /src/shared/settings/default-experimental-settings.ts
             /src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.ts
             /src/shared/updater/release-channel.ts
