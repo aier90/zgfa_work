@@ -17,6 +17,7 @@ import {
 } from '../mcp-servers/session-mcp-launch'
 import { sessionHostMcpDelivered } from '../mcp-servers/session-host-mcp-delivery'
 import { createBotTurnContext } from './bot-turn-context'
+import { withBotZgfaCloudSshTurnContext } from '../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
 import type { TurnEndedVerdict } from '../native-chat/agent-session-wire/structured-agent-session-turn-context'
 import type { BotChatJournal } from './bot-turn-rows'
 import type { BotRecentChatsSection } from './bot-recent-chats'
@@ -104,7 +105,8 @@ export function botStructuredSessionWiring(deps: {
   const launchedTools = new BoundedMap<string, SessionLaunchedTools>({ maxEntries: 2_000 })
   /** Chats whose agent loaded the bot's folder and rereads it: a change needs only the names. */
   const liveSkills = new Set<string>()
-  const turnContext = createBotTurnContext(
+  const turnContext = withBotZgfaCloudSshTurnContext(
+    createBotTurnContext(
     localBotHomeFilesystem,
     {
       rules: (botId, sessionId) => (inFirstRun(botId, sessionId) ? BOT_FIRST_RUN_RULES : null),
@@ -138,7 +140,7 @@ export function botStructuredSessionWiring(deps: {
     deps.recentChats,
     deps.unansweredQuestionNote,
     (botId) => botById(botId)?.name ?? null
-  )
+  ))
   // The host's bots at install move their saved values out now, not when each next launches.
   const scrub = deps.scrubToolSecrets
   if (scrub) {

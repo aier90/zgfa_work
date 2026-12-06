@@ -40,7 +40,6 @@ import { type BotMemoryRecord, createBotMemoryRecord, tagBotMemoryFile } from '.
 import { readdGuard } from './bot-memory-readd-guard'
 
 import { writeBotTurnMemoryReceipt } from './bot-turn-memory-receipt'
-import { readBotZgfaCloudSshTurnUpdate } from '../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
 
 export { BOT_MEMORY_UPDATED_NOTE } from '../../shared/bots/bot-memory-updated-note'
 
@@ -99,7 +98,7 @@ export function createBotTurnContext(
     return withBotRulesUpdate(known, held, plan, (orcaRules) => update(sessionId, { orcaRules }))
   }
   return {
-    launched: (sessionId, botId, folder, files, delivered, orcaRules, cloudSsh) => {
+    launched: (sessionId, botId, folder, files, delivered, orcaRules) => {
       record.started(botId, files.memory)
       given.set(
         sessionId,
@@ -111,7 +110,6 @@ export function createBotTurnContext(
           memoryRecord: record.version(botId),
           skillProjects: linkedProjectsKey(linkedSkills.launchScanned(sessionId)),
           orcaRules,
-          cloudSsh,
           prior: given.get(sessionId)
         })
       )
@@ -163,17 +161,17 @@ export function createBotTurnContext(
         return null
       }
       const receiptVersion = record.version(stored.botId)
-      const [entry, files, work, topics, recent, unanswered, cloudSsh] = await Promise.all([
+      const [entry, files, work, topics, recent, unanswered] = await Promise.all([
         relinked(sessionId, stored),
         readBotHomeFiles(fs, stored.folder),
         workNote(sessionId, message).catch(() => null),
         readTopics(stored.folder),
         recentChats(stored.botId, sessionId).catch(() => null),
-        unansweredQuestionNote(sessionId, stored.botId, message, clientMessageId).catch(() => null),
-        readBotZgfaCloudSshTurnUpdate(stored.botId, stored.cloudSsh, fingerprint)
+        unansweredQuestionNote(sessionId, stored.botId, message, clientMessageId).catch(() => null)
       ])
       const soul = fingerprint(files.soul)
       const memory = fingerprint(files.memory)
+      const memoryRecord = record.version(entry.botId)
       update(sessionId, {
         memoryAtStart: memory,
         receiptAtStart: { memory: files.memory, topics, version: receiptVersion },
@@ -188,28 +186,19 @@ export function createBotTurnContext(
       const others = recent && recent.key !== entry.recentChats ? recent.text : null
       const soulNow = soul !== entry.soul ? botSoulUpdateText(files.soul) : null
       // The row names only a file that differs from what the chat last had, not a resume's resend.
+      const hadSoul = entry.soul ?? entry.lastHad.soul
+      const hadMemory = entry.memory ?? entry.lastHad.memory
       const changed: BotContextChange[] = [
-        ...(soul !== (entry.soul ?? entry.lastHad.soul) ? ['soul' as const] : []),
-        ...((memoryNow && memory !== (entry.memory ?? entry.lastHad.memory)) || topicsNow
-          ? ['memory' as const]
-          : [])
+        ...(soul !== hadSoul ? ['soul' as const] : []),
+        ...((memoryNow && memory !== hadMemory) || topicsNow ? ['memory' as const] : [])
       ]
-      const parts = [
-        rules,
-        soulNow,
-        memoryNow,
-        topicsNow,
-        skillsNow?.text,
-        cloudSsh.text,
-        others,
-        work,
-        unanswered?.text
-      ].filter(Boolean)
-      if (parts.length === 0) {
+      const workNotes = [work, unanswered?.text].filter(Boolean)
+      const updates = [soulNow, memoryNow, topicsNow, skillsNow?.text, others].filter(Boolean)
+      if (updates.length === 0 && !rules && workNotes.length === 0) {
         return withOrcaRules(sessionId, entry, held, null)
       }
       return withOrcaRules(sessionId, entry, held, {
-        text: parts.join('\n\n'),
+        text: [...(rules ? [rules] : []), ...updates, ...workNotes].join('\n\n'),
         ...(changed.length > 0
           ? { note: botContextNoteBody({ botId: entry.botId, changed }) }
           : {}),
@@ -218,9 +207,8 @@ export function createBotTurnContext(
             soul,
             memory,
             memoryText: botMemoryKnown(entry.memoryText, files.memory),
-            memoryRecord: record.version(entry.botId),
+            memoryRecord,
             topics,
-            cloudSsh: cloudSsh.key,
             ...(recent ? { recentChats: recent.key } : {}),
             ...(skillsNow ? { skills: skillsNow.skills } : {})
           })

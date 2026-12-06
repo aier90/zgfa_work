@@ -4,6 +4,7 @@ import {
   BOT_SSH_PERMISSION_LABELS,
   type BotSshPermissionMode
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
+import type { BotTurnContext } from '../../bots/bot-turn-context-types'
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
 import {
   getBotZgfaCloudSshBindings,
@@ -82,20 +83,48 @@ export async function buildBotZgfaCloudSshMarkdownAsync(botId: string): Promise<
   return formatBotSshSection(bindings)
 }
 
-export async function readBotZgfaCloudSshTurnUpdate(
-  botId: string,
-  prevKey: string | null,
-  hash: (value: string | null) => string | null
-): Promise<{ key: string | null; text: string | null }> {
-  const raw = await buildBotZgfaCloudSshMarkdownAsync(botId).catch(() => '')
-  const key = hash(raw || null)
-  if (key === prevKey) {
-    return { key, text: null }
+/** Wraps a bot turn context so cloud server switches take effect on the very next message of running chats. */
+export function withBotZgfaCloudSshTurnContext(inner: BotTurnContext): BotTurnContext {
+  const stateBySession = new Map<string, { botId: string; lastDelivered: string }>()
+  return {
+    ...inner,
+    launched: (sessionId, botId, folder, files, delivered, rules) => {
+      const prior = stateBySession.get(sessionId)?.lastDelivered ?? ''
+      stateBySession.set(sessionId, {
+        botId,
+        lastDelivered: delivered ? buildBotZgfaCloudSshMarkdown(botId) : prior
+      })
+      inner.launched(sessionId, botId, folder, files, delivered, rules)
+    },
+    plan: async (sessionId, message, held, clientMessageId) => {
+      const base = await inner.plan(sessionId, message, held, clientMessageId)
+      const tracked = stateBySession.get(sessionId)
+      if (!tracked) {
+        return base
+      }
+      const current = await buildBotZgfaCloudSshMarkdownAsync(tracked.botId).catch(() => '')
+      if (current === tracked.lastDelivered) {
+        return base
+      }
+      const updateBlock = current
+        ? `[众高云服务器权限已更新]\n${current}`
+        : '[众高云服务器权限已更新]\n用户已关闭你对所有众高云服务器的 SSH 运维权限，后续请勿再连接任何云服务器。'
+      const markGiven = (): void => {
+        stateBySession.set(sessionId, { botId: tracked.botId, lastDelivered: current })
+      }
+      if (!base) {
+        return { text: updateBlock, given: markGiven }
+      }
+      return {
+        ...base,
+        text: `${base.text}\n\n${updateBlock}`,
+        given: (receipt) => {
+          markGiven()
+          base.given(receipt)
+        }
+      }
+    }
   }
-  const text = raw
-    ? `[众高云服务器权限已更新]\n${raw}`
-    : '[众高云服务器权限已更新]\n用户已关闭你对所有众高云服务器的 SSH 运维权限，后续请勿再连接任何云服务器。'
-  return { key, text }
 }
 
 export function stripZgfaSshSection(content: string): string {

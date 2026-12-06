@@ -67,21 +67,13 @@ export async function botSessionInstructions(
   const { bot, files, agent } = holder.matched
   const neverLinked = bot.skillProjects === undefined
   const cloudSsh = (await buildBotZgfaCloudSshMarkdownAsync(bot.id).catch(() => '')) || null
-  context.launched(
-    record.sessionId,
-    bot.id,
-    launchDirectory,
-    files,
-    startsFresh(record),
-    {
-      block: botRulesBlock(agent),
-      name: bot.name,
-      delivered: rulesDelivered(record),
-      recorded: record.instructionsKey ?? null,
-      rebuilt: record.instructionsEachStart
-    },
-    cloudSsh
-  )
+  context.launched(record.sessionId, bot.id, launchDirectory, files, startsFresh(record), {
+    block: botRulesBlock(agent),
+    name: bot.name,
+    delivered: rulesDelivered(record),
+    recorded: record.instructionsKey ?? null,
+    rebuilt: record.instructionsEachStart
+  })
   context.linkedSkillsLaunched(
     record.sessionId,
     linkedSkills,
