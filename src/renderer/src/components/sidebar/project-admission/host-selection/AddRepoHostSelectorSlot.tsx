@@ -12,6 +12,7 @@ import {
 } from '../../../../runtime/hosts/wsl/use-wsl-hosts-enabled'
 import { getWslHostsPausedShortLabel } from '../../host-admission/wsl/wsl-host-row-status'
 import { useTranslate } from '../../../../i18n/use-translate'
+import { ZGFA_LOCAL_FIRST_CREATION } from '../../../../../../shared/zgfa/zgfa-local-first-policy'
 
 export function AddRepoHostSelectorSlot({
   hostSelection
@@ -22,6 +23,10 @@ export function AddRepoHostSelectorSlot({
   const [addRemoteHostMode, setAddRemoteHostMode] = useState<AddRemoteHostMode | null>(null)
   const wslHostsAcceptNewWork = useWslHostsAcceptNewWork()
   const wslHostsPaused = useWslHostsPaused()
+
+  if (ZGFA_LOCAL_FIRST_CREATION) {
+    return null
+  }
 
   return (
     <>

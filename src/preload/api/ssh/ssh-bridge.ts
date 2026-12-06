@@ -23,6 +23,16 @@ import type {
   ZgfaCloudEcsImportResult,
   ZgfaCloudEcsListResult
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ecs-types'
+import type {
+  BotZgfaCloudSshBinding,
+  ProjectCloudGitProbeResult,
+  ProjectCloudInitArgs,
+  ProjectCloudPullArgs,
+  ProjectCloudPushArgs,
+  ProjectCloudSyncMode,
+  ProjectCloudSyncResult,
+  ProjectZgfaCloudBinding
+} from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 import type { PreloadApi } from '../../api-types'
 
 export const sshApi = {
@@ -62,6 +72,44 @@ export const sshApi = {
     args: ZgfaCloudEcsImportArgs
   ): Promise<ZgfaCloudEcsImportResult> =>
     ipcRenderer.invoke('ssh:upgradeAndImportZgfaCloudHost', args),
+
+  getBotCloudBindings: (args: { botId: string }): Promise<BotZgfaCloudSshBinding[]> =>
+    ipcRenderer.invoke('ssh:getBotCloudBindings', args),
+
+  setBotCloudBindings: (args: {
+    botId: string
+    bindings: BotZgfaCloudSshBinding[]
+  }): Promise<BotZgfaCloudSshBinding[]> => ipcRenderer.invoke('ssh:setBotCloudBindings', args),
+
+  getProjectCloudBinding: (args: { repoId: string }): Promise<ProjectZgfaCloudBinding | null> =>
+    ipcRenderer.invoke('ssh:getProjectCloudBinding', args),
+
+  setProjectCloudSyncMode: (args: {
+    repoId: string
+    syncMode: ProjectCloudSyncMode
+  }): Promise<ProjectZgfaCloudBinding | null> =>
+    ipcRenderer.invoke('ssh:setProjectCloudSyncMode', args),
+
+  removeProjectCloudBinding: (args: { repoId: string }): Promise<boolean> =>
+    ipcRenderer.invoke('ssh:removeProjectCloudBinding', args),
+
+  probeProjectCloudGit: (args: {
+    localPath: string
+    targetId: string
+    remotePath: string
+  }): Promise<ProjectCloudGitProbeResult> => ipcRenderer.invoke('ssh:probeProjectCloudGit', args),
+
+  initProjectCloudGit: (args: ProjectCloudInitArgs): Promise<ProjectCloudSyncResult> =>
+    ipcRenderer.invoke('ssh:initProjectCloudGit', args),
+
+  pushProjectCloudGit: (args: ProjectCloudPushArgs): Promise<ProjectCloudSyncResult> =>
+    ipcRenderer.invoke('ssh:pushProjectCloudGit', args),
+
+  pullProjectCloudGit: (args: ProjectCloudPullArgs): Promise<ProjectCloudSyncResult> =>
+    ipcRenderer.invoke('ssh:pullProjectCloudGit', args),
+
+  syncProjectCloudLive: (args: { repoId: string }): Promise<ProjectCloudSyncResult> =>
+    ipcRenderer.invoke('ssh:syncProjectCloudLive', args),
 
   connect: async (args: {
     targetId: string

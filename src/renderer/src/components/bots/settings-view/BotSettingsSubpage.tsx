@@ -11,6 +11,7 @@ import { BotSkillsSection } from '../../settings/bots/BotSkillsSection'
 import { BotMemoryBody, BotSoulBody } from '../../settings/bots/BotSoulAndMemoryBodies'
 import { BotTidyUpSection } from '../../settings/bots/BotTidyUpSection'
 import { BotToolsSection } from '../../settings/bots/BotToolsSection'
+import { BotZgfaCloudSshSection } from '../../settings/bots/BotZgfaCloudSshSection'
 import { botFolderDisplay } from '../bot-presentation'
 import { BotComputerPage } from './BotComputerPage'
 import { BotMemoryTopicFiles } from './BotMemoryTopicFiles'
@@ -88,5 +89,7 @@ export function BotSettingsSubpage({
     case 'sharing':
       // Keyed, so an update or picks in flight for one agent never land on the next.
       return <BotSharingPage key={bot.id} bot={bot} />
+    case 'zgfa-cloud-ssh':
+      return <BotZgfaCloudSshSection key={bot.id} bot={bot} />
   }
 }

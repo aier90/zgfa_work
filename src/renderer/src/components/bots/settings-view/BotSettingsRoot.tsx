@@ -60,6 +60,7 @@ import { useBotComputerName } from './BotComputerPage'
 import type { BotSettingsPage } from './bot-settings-place'
 import { SettingsControlsOffContext, SettingsInsetGroup, SettingsInsetRow } from './BotSettingsRows'
 import { BotItemsSettingsGroup } from './BotItemsSettingsGroup'
+import { useBotZgfaCloudSshCount } from '../../settings/bots/BotZgfaCloudSshSection'
 
 type Update = (updates: BotUpdateParams['updates']) => Promise<Bot | null>
 
@@ -185,6 +186,7 @@ function AccessGroup({
   const t = useTranslate()
   const values = useAccessValues(bot)
   const { view } = useBotTools(bot, 'finished')
+  const cloudSshValue = useBotZgfaCloudSshCount(bot.id)
   const repos = useAppStore((state) => state.repos)
   const own = useBotOwnSkills(bot)
   const skills = countValue(
@@ -228,6 +230,13 @@ function AccessGroup({
         value={skills}
         page="skills"
         onOpen={() => open('skills')}
+      />
+      <SettingsInsetRow
+        icon={<Server />}
+        title="众高云主机 SSH"
+        value={cloudSshValue}
+        page="zgfa-cloud-ssh"
+        onOpen={() => open('zgfa-cloud-ssh')}
       />
     </SettingsInsetGroup>
   )

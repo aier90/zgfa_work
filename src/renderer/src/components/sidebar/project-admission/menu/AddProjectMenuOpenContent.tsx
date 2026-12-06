@@ -8,7 +8,11 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+import {
+  LOCAL_EXECUTION_HOST_ID,
+  type ExecutionHostId
+} from '../../../../../../shared/execution-host/execution-host'
+import { ZGFA_LOCAL_FIRST_CREATION } from '../../../../../../shared/zgfa/zgfa-local-first-policy'
 import type { AddRemoteHostMode } from '../../host-admission/ssh/AddRemoteHostDialog'
 import type {
   AddProjectMenuAction,
@@ -85,7 +89,9 @@ export function AddProjectMenuOpenContent({
 
   const handleSelectAction = useCallback(
     (action: AddProjectMenuAction) => {
-      const targetHostId = hostSelection.selectedHostId
+      const targetHostId = ZGFA_LOCAL_FIRST_CREATION
+        ? LOCAL_EXECUTION_HOST_ID
+        : hostSelection.selectedHostId
       if (!targetHostId) {
         return
       }
@@ -99,7 +105,7 @@ export function AddProjectMenuOpenContent({
     [hostSelection.selectedHostId, onBeforeLaunchAction, onCloseMenu, onOpenEntryRequest]
   )
 
-  const actionsDisabled = !hostSelection.selectedHostId
+  const actionsDisabled = !ZGFA_LOCAL_FIRST_CREATION && !hostSelection.selectedHostId
   const isComboboxRows = rowVariant === 'combobox'
   const closeHostSubmenu = (): void => {
     if (hostSubOpen) {
@@ -144,19 +150,21 @@ export function AddProjectMenuOpenContent({
         <span className="shrink-0 text-2xs font-semibold text-muted-foreground select-none">
           {t('auto.components.sidebar.SidebarHeader.addProject', 'Add project')}
         </span>
-        <AddProjectHostSubmenu
-          hostSelection={hostSelection}
-          subOpen={hostSubOpen}
-          onSubOpenChange={setHostSubOpen}
-          onOpenRemoteHostDialog={(mode) => {
-            onBeforeLaunchAction?.()
-            onOpenRemoteHostDialog(mode)
-          }}
-          onHostPicked={() => {
-            requestAnimationFrame(() => browseItemRef.current?.focus())
-          }}
-          preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
-        />
+        {!ZGFA_LOCAL_FIRST_CREATION ? (
+          <AddProjectHostSubmenu
+            hostSelection={hostSelection}
+            subOpen={hostSubOpen}
+            onSubOpenChange={setHostSubOpen}
+            onOpenRemoteHostDialog={(mode) => {
+              onBeforeLaunchAction?.()
+              onOpenRemoteHostDialog(mode)
+            }}
+            onHostPicked={() => {
+              requestAnimationFrame(() => browseItemRef.current?.focus())
+            }}
+            preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
+          />
+        ) : null}
       </div>
       {ACTION_ITEMS.map(({ action, Icon, label, showShortcut }) => (
         <DropdownMenuItem

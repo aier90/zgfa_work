@@ -232,6 +232,31 @@ def main() -> int:
         ["startsWith('zgfa:')"],
         'ZGFA tokens must never be sent to upstream share.onorca.dev for artifact shares',
     )
+    require(
+        'src/shared/zgfa/zgfa-local-first-policy.ts',
+        ['ZGFA_LOCAL_FIRST_CREATION: boolean = true'],
+        'ZGFA edition must default Bots and Projects to local-first creation',
+    )
+    require(
+        'src/main/bots/bot-home.ts',
+        ['buildBotZgfaCloudSshMarkdown'],
+        'Bound Bots must receive scoped ZGFA Cloud SSH ops instructions in AGENTS.md',
+    )
+    require(
+        'src/main/ssh/application/ssh-application.ts',
+        ['registerZgfaCloudSshBindingHandlers', 'startAllProjectLiveSyncWatchers'],
+        'ZGFA Cloud SSH binding handlers and live sync watchers must stay registered',
+    )
+    require(
+        'src/renderer/src/components/settings/repository/RepositoryPane.tsx',
+        ['RepositoryZgfaCloudSyncSection'],
+        'Project settings must keep ZGFA Cloud SSH & Git sync panel wired',
+    )
+    require(
+        'src/shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types.ts',
+        ['完全信任（完全信任Bot）'],
+        'Bot SSH full-trust label must preserve exact approved copy',
+    )
     icon_path = ROOT / 'mobile/assets/icon.png'
     if icon_path.is_file():
         hdr = icon_path.read_bytes()[:26]

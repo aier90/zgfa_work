@@ -30,6 +30,8 @@ import { recordForwardFailure } from '../../ipc/ssh/ssh-port-forward-unrestored'
 import { restoreManagedHostPortForwards } from '../../ipc/ssh/ssh-managed-port-forward-restore'
 import { broadcastPortForwards } from '../../ipc/ssh/ssh-renderer-broadcast'
 import { registerSshTargetCrudHandlers } from '../../ipc/ssh/ssh-target-crud-handlers'
+import { registerZgfaCloudSshBindingHandlers } from '../../ipc/ssh/zgfa-cloud-ssh-bindings-handlers'
+import { startAllProjectLiveSyncWatchers } from '../zgfa-cloud/zgfa-cloud-live-sync-watcher'
 import { registerSshConnectionHandlers } from '../../ipc/ssh/ssh-connection-handlers'
 import { registerSshPortForwardHandlers } from '../../ipc/ssh/ssh-port-forward-handlers'
 import { installManagedOrcadStartStatus } from '../../ipc/runtime-environments/managed-orcad/runtime-environment-managed-tunnel'
@@ -115,11 +117,13 @@ export async function startSshApplication({
   setSshConnectionManagerResolver(() => connectionManager)
 
   registerSshTargetCrudHandlers(handle)
+  registerZgfaCloudSshBindingHandlers(handle)
   registerSshConnectionHandlers(handle)
   registerSshPortForwardHandlers(handle)
   beforeReady?.()
 
   await ready
+  startAllProjectLiveSyncWatchers()
   void retainUnretainedOrcadMigrationSources(getAppEnvironment().getPath('userData'), store)
   installOrcadMigrationScrollbackRetention(getAppEnvironment().getPath('userData'), store)
   installManagedOrcadStartStatus()

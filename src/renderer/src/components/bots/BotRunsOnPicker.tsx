@@ -5,6 +5,8 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { cn } from '@/lib/class-names'
 import type { BotAgent } from '../../../../shared/bot-types'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
+import { ZGFA_LOCAL_FIRST_CREATION } from '../../../../shared/zgfa/zgfa-local-first-policy'
 import type { NewTabAgentMenuModel } from '../agent/launch-menu/new-tab-agent-menu-model'
 import { COMBOBOX_FIELD_SHELL } from '../new-workspace/type-ahead/type-ahead-combobox-styles'
 import {
@@ -99,6 +101,11 @@ export function BotRunsOnPicker({
     model.state === 'settled'
   const { finish } = wslSetup
   useEffect(() => {
+    if (ZGFA_LOCAL_FIRST_CREATION && host.hostId !== LOCAL_EXECUTION_HOST_ID) {
+      hostChoice.setHostId(LOCAL_EXECUTION_HOST_ID)
+    }
+  }, [host.hostId, hostChoice])
+  useEffect(() => {
     if (addedHostReady) {
       finish()
     }
@@ -111,26 +118,31 @@ export function BotRunsOnPicker({
   const agentLabel = t('bots.new.agent', 'Agent')
   const controls = (
     <>
-      <div className="min-w-0 space-y-1">
-        <Label variant="settings">{t('bots.new.computer', 'Host')}</Label>
-        <div ref={computerRef}>
-          <BotComputerPicker
-            hostChoice={hostChoice}
-            onAddHost={onAddHost}
-            onManageHosts={onManageHosts}
-            errorId={computerError ? computerErrorId : undefined}
-          />
+      {!ZGFA_LOCAL_FIRST_CREATION ? (
+        <div className="min-w-0 space-y-1">
+          <Label variant="settings">{t('bots.new.computer', 'Host')}</Label>
+          <div ref={computerRef}>
+            <BotComputerPicker
+              hostChoice={hostChoice}
+              onAddHost={onAddHost}
+              onManageHosts={onManageHosts}
+              errorId={computerError ? computerErrorId : undefined}
+            />
+          </div>
+          {computerHint ? (
+            <p
+              id={computerError ? computerErrorId : undefined}
+              role={computerError ? 'alert' : undefined}
+              className={cn(
+                'text-2xs',
+                computerError ? 'text-destructive' : 'text-muted-foreground'
+              )}
+            >
+              {computerHint}
+            </p>
+          ) : null}
         </div>
-        {computerHint ? (
-          <p
-            id={computerError ? computerErrorId : undefined}
-            role={computerError ? 'alert' : undefined}
-            className={cn('text-2xs', computerError ? 'text-destructive' : 'text-muted-foreground')}
-          >
-            {computerHint}
-          </p>
-        ) : null}
-      </div>
+      ) : null}
       <div className="min-w-0 space-y-1">
         <Label variant="settings">{agentLabel}</Label>
         <div
@@ -209,7 +221,14 @@ export function BotRunsOnPicker({
   )
   return (
     <div className="space-y-2">
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">{controls}</div>
+      <div
+        className={cn(
+          'grid gap-2',
+          ZGFA_LOCAL_FIRST_CREATION ? 'grid-cols-1' : 'grid-cols-[minmax(0,1fr)_minmax(0,1fr)]'
+        )}
+      >
+        {controls}
+      </div>
       <BotWslSetupCard
         state={setupState}
         onCancel={wslSetup.cancel}

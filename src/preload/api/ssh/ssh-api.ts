@@ -18,6 +18,16 @@ import type {
   ZgfaCloudEcsImportResult,
   ZgfaCloudEcsListResult
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ecs-types'
+import type {
+  BotZgfaCloudSshBinding,
+  ProjectCloudGitProbeResult,
+  ProjectCloudInitArgs,
+  ProjectCloudPullArgs,
+  ProjectCloudPushArgs,
+  ProjectCloudSyncMode,
+  ProjectCloudSyncResult,
+  ProjectZgfaCloudBinding
+} from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 
 export type SshApi = {
   listTargets: () => Promise<SshTarget[]>
@@ -34,6 +44,26 @@ export type SshApi = {
   listZgfaCloudHosts: () => Promise<ZgfaCloudEcsListResult>
   importZgfaCloudHost: (args: ZgfaCloudEcsImportArgs) => Promise<ZgfaCloudEcsImportResult>
   upgradeAndImportZgfaCloudHost: (args: ZgfaCloudEcsImportArgs) => Promise<ZgfaCloudEcsImportResult>
+  getBotCloudBindings: (args: { botId: string }) => Promise<BotZgfaCloudSshBinding[]>
+  setBotCloudBindings: (args: {
+    botId: string
+    bindings: BotZgfaCloudSshBinding[]
+  }) => Promise<BotZgfaCloudSshBinding[]>
+  getProjectCloudBinding: (args: { repoId: string }) => Promise<ProjectZgfaCloudBinding | null>
+  setProjectCloudSyncMode: (args: {
+    repoId: string
+    syncMode: ProjectCloudSyncMode
+  }) => Promise<ProjectZgfaCloudBinding | null>
+  removeProjectCloudBinding: (args: { repoId: string }) => Promise<boolean>
+  probeProjectCloudGit: (args: {
+    localPath: string
+    targetId: string
+    remotePath: string
+  }) => Promise<ProjectCloudGitProbeResult>
+  initProjectCloudGit: (args: ProjectCloudInitArgs) => Promise<ProjectCloudSyncResult>
+  pushProjectCloudGit: (args: ProjectCloudPushArgs) => Promise<ProjectCloudSyncResult>
+  pullProjectCloudGit: (args: ProjectCloudPullArgs) => Promise<ProjectCloudSyncResult>
+  syncProjectCloudLive: (args: { repoId: string }) => Promise<ProjectCloudSyncResult>
   /** `automatic`: a connect no user asked for; it never lifts a cancelled sign-in. */
   connect: (args: { targetId: string; automatic?: boolean }) => Promise<SshConnectionState | null>
   disconnect: (args: { targetId: string }) => Promise<void>

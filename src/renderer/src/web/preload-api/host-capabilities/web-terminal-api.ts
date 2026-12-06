@@ -188,6 +188,32 @@ export function createSshApi(): NonNullable<Partial<PreloadApi>['ssh']> {
       code: 'unsupported',
       message: '网页端不支持导入众高云主机'
     }),
+    getBotCloudBindings: async () => [],
+    setBotCloudBindings: async () => [],
+    getProjectCloudBinding: async () => null,
+    setProjectCloudSyncMode: async () => null,
+    removeProjectCloudBinding: async () => false,
+    probeProjectCloudGit: async () => ({ ok: false, message: '请在桌面端配置众高云同步' }),
+    initProjectCloudGit: async () => ({
+      ok: false,
+      code: 'unsupported',
+      message: '请在桌面端初始化众高云 Git 同步'
+    }),
+    pushProjectCloudGit: async () => ({
+      ok: false,
+      code: 'unsupported',
+      message: '请在桌面端执行众高云同步'
+    }),
+    pullProjectCloudGit: async () => ({
+      ok: false,
+      code: 'unsupported',
+      message: '请在桌面端执行众高云同步'
+    }),
+    syncProjectCloudLive: async () => ({
+      ok: false,
+      code: 'unsupported',
+      message: '请在桌面端执行众高云同步'
+    }),
     connect: async (args) => {
       const { state } = await callRuntimeResult<{ state: SshConnectionState | null }>(
         'ssh.connect',

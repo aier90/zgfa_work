@@ -48,6 +48,7 @@ import {
   RepositoryFormatterSection,
   getRepositoryFormatterSearchEntry
 } from './RepositoryFormatterSection'
+import { RepositoryZgfaCloudSyncSection } from './RepositoryZgfaCloudSyncSection'
 
 const EMPTY_WSL_DISTROS: string[] = []
 const EMPTY_REMOVAL_SETUPS: ProjectHostSetup[] = []
@@ -339,6 +340,13 @@ export function RepositoryPane({
           </>
         ) : null}
       </SettingsGroup>
+    ) : null,
+    !repo.connectionId ? (
+      <RepositoryZgfaCloudSyncSection
+        key={`zgfa-cloud-sync:${repo.id}`}
+        repo={repo}
+        forceVisible={forceFullPaneForRepoMatch}
+      />
     ) : null,
     <RepositoryWorkspaceCleanupSection
       key={`workspace-cleanup:${selectedHostId}:${repo.id}`}

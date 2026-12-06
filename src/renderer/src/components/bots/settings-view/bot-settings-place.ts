@@ -16,6 +16,7 @@ export type BotSettingsPage =
   | 'tools'
   | 'skills'
   | 'sharing'
+  | 'zgfa-cloud-ssh'
 
 export type BotSettingsHost = 'panel' | 'page'
 
@@ -76,5 +77,7 @@ export function botSettingsPageTitle(page: BotSettingsPage): string {
       return translate('settings.bots.skills.title', 'Skills')
     case 'sharing':
       return translate('bots.settingsView.sharing', 'Sharing')
+    case 'zgfa-cloud-ssh':
+      return '众高云主机 SSH'
   }
 }

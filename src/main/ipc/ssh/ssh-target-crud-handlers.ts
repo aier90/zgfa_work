@@ -44,6 +44,10 @@ import {
   listZgfaCloudHosts,
   upgradeAndImportZgfaCloudHost
 } from '../../ssh/zgfa-cloud/zgfa-cloud-ecs-importer'
+import { botsRootFolder } from '../../bots/bot-home'
+import { refreshBotAgentsMdById } from '../../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
+import { stopProjectLiveSyncWatcher } from '../../ssh/zgfa-cloud/zgfa-cloud-live-sync-watcher'
+import { removeAllZgfaBindingsForTarget } from '../../ssh/zgfa-cloud/zgfa-cloud-ssh-bindings-store'
 
 // Add/import can re-adopt orphaned workspaces; report them so the renderer refreshes repo ownership.
 function takeRepoReadoptions(): SshRepoReadoption[] {
@@ -201,6 +205,13 @@ async function removeSshTarget(id: string): Promise<void> {
   assertRemovalNotRefusedNow(id)
   // Rechecked for every host: a deploy queued ahead can claim one that is direct right now.
   await removeRegisteredSshTarget(id, () => assertNotManagedServerHost(id))
+  const removed = removeAllZgfaBindingsForTarget(id)
+  for (const repoId of removed.removedRepoIds) {
+    stopProjectLiveSyncWatcher(repoId)
+  }
+  for (const botId of removed.affectedBotIds) {
+    refreshBotAgentsMdById(botId, botsRootFolder())
+  }
   requestDesktopBrowserBridgeReconcile()
 }
 

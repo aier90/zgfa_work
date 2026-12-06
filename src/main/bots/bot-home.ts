@@ -13,6 +13,7 @@ import { getDiskBaselineSignature } from '../../shared/file-write/disk-baseline-
 import { writeLocalTextFileWithDiskPrecondition } from '../filesystem/local-file-io/local-disk-write-precondition'
 import { durableWriteTempPath, writeFileDurable } from '../filesystem/durable-file-write'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
+import { buildBotZgfaCloudSshMarkdown } from '../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
 
 /** The disk a bot home lives on; only this computer's today, an SSH/WSL adapter later. */
 export type BotHomeFilesystem = {
@@ -155,6 +156,7 @@ export const BOT_SHELL_QUOTING =
 /** Orca owns these and rewrites them whenever they differ. */
 export function generatedBotHomeFiles(bot: Bot): BotHomeFile[] {
   const clearedLook = bot.avatarRevision ? null : undefined
+  const sshSection = buildBotZgfaCloudSshMarkdown(bot.id)
   return [
     {
       path: 'AGENTS.md',
@@ -168,6 +170,7 @@ export function generatedBotHomeFiles(bot: Bot): BotHomeFile[] {
         `- Keep it current: date new lines, never store secrets. Remove or replace a line with \`orca bot memory forget --fact '<its words>'\` (single quotes, so the shell runs nothing in them; ${BOT_SHELL_QUOTING}); a line taken out any other way is put back.`,
         '',
         'Orca writes this file, CLAUDE.md and bot.json; edits to them are replaced.',
+        ...(sshSection ? ['', sshSection] : []),
         ''
       ].join('\n')
     },

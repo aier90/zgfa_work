@@ -20,6 +20,7 @@ import type { EphemeralVmRecipeOption } from '../run-target/run-target-options'
 import type { NeedsSetupProjectHostOption } from '../../../lib/workspace/creation/project-host-setup-options'
 import type { NewWorkspaceComposerCardProps } from './new-workspace-composer-card-props'
 import { EMPTY_PROJECT_OPTIONS } from './new-workspace-composer-card-props'
+import { ZGFA_LOCAL_FIRST_CREATION } from '../../../../../shared/zgfa/zgfa-local-first-policy'
 
 type NewWorkspaceComposerProjectSectionProps = Pick<
   NewWorkspaceComposerCardProps,
@@ -135,9 +136,10 @@ export function NewWorkspaceComposerProjectSection({
         : undefined,
     [defaultAddProjectHostId, handleOpenRemoteHostDialog, onAddProjectEntryRequest]
   )
+  const showRunTargetPicker = !ZGFA_LOCAL_FIRST_CREATION && shouldShowRunTargetPicker
   return (
     <fieldset disabled={disabled} className="space-y-1">
-      <div className={cn('grid gap-3', shouldShowRunTargetPicker && 'grid-cols-2')}>
+      <div className={cn('grid gap-3', showRunTargetPicker && 'grid-cols-2')}>
         <div className="min-w-0 space-y-1">
           <div className="flex h-5 items-center justify-between gap-2">
             <label className="text-xs font-medium text-muted-foreground">
@@ -236,7 +238,7 @@ export function NewWorkspaceComposerProjectSection({
             ) : null}
           </div>
         </div>
-        {shouldShowRunTargetPicker ? (
+        {showRunTargetPicker ? (
           <div className="min-w-0 space-y-1">
             <label className="flex h-5 min-w-0 items-center truncate text-xs font-medium text-muted-foreground">
               {t('auto.components.NewWorkspaceComposerCard.runOn', 'Run on')}
@@ -267,7 +269,7 @@ export function NewWorkspaceComposerProjectSection({
           </div>
         ) : null}
       </div>
-      {!shouldShowRunTargetPicker && ephemeralVmRecipeError ? (
+      {!showRunTargetPicker && ephemeralVmRecipeError ? (
         <p className="whitespace-pre-line text-2xs text-destructive">{ephemeralVmRecipeError}</p>
       ) : null}
       {selectedRepoRequiresConnection && selectedRepoConnectionId ? (
