@@ -1,6 +1,9 @@
-import { Smartphone, Trash2 } from 'lucide-react'
+import { Copy, Smartphone, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { PairedMobileDevice } from './paired-mobile-devices'
+
+const ZGFA_MOBILE_WEB_URL = 'https://m.zgfa.com'
 
 type HeroPairedProps = {
   devices: readonly PairedMobileDevice[]
@@ -17,6 +20,14 @@ export function HeroPaired({
 }: HeroPairedProps): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
+
+  const copyMobileWebUrl = (): void => {
+    void navigator.clipboard
+      .writeText(ZGFA_MOBILE_WEB_URL)
+      .then(() => toast.success(`已复制手机网页版链接：${ZGFA_MOBILE_WEB_URL}`))
+      .catch(() => toast.error('复制链接失败'))
+  }
+
   return (
     <div>
       <div className="mp-eyebrow-row">
@@ -71,7 +82,10 @@ export function HeroPaired({
           <Smartphone className="size-3.5" />
           {t('auto.components.mobile.MobileHero.ff48d9d520', 'Pair another device')}
         </button>
-        <span />
+        <button type="button" className="mp-text-link" onClick={copyMobileWebUrl}>
+          <Copy className="size-3.5" />
+          复制 m.zgfa.com
+        </button>
       </div>
     </div>
   )
