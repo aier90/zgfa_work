@@ -40,6 +40,7 @@ import { type BotMemoryRecord, createBotMemoryRecord, tagBotMemoryFile } from '.
 import { readdGuard } from './bot-memory-readd-guard'
 
 import { writeBotTurnMemoryReceipt } from './bot-turn-memory-receipt'
+import { buildBotZgfaCloudSshMarkdownAsync } from '../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
 
 export { BOT_MEMORY_UPDATED_NOTE } from '../../shared/bots/bot-memory-updated-note'
 
@@ -98,7 +99,7 @@ export function createBotTurnContext(
     return withBotRulesUpdate(known, held, plan, (orcaRules) => update(sessionId, { orcaRules }))
   }
   return {
-    launched: (sessionId, botId, folder, files, delivered, orcaRules) => {
+    launched: (sessionId, botId, folder, files, delivered, orcaRules, cloudSsh) => {
       record.started(botId, files.memory)
       given.set(
         sessionId,
@@ -110,6 +111,7 @@ export function createBotTurnContext(
           memoryRecord: record.version(botId),
           skillProjects: linkedProjectsKey(linkedSkills.launchScanned(sessionId)),
           orcaRules,
+          cloudSsh,
           prior: given.get(sessionId)
         })
       )
@@ -161,16 +163,24 @@ export function createBotTurnContext(
         return null
       }
       const receiptVersion = record.version(stored.botId)
-      const [entry, files, work, topics, recent, unanswered] = await Promise.all([
+      const [entry, files, work, topics, recent, unanswered, cloudSshRaw] = await Promise.all([
         relinked(sessionId, stored),
         readBotHomeFiles(fs, stored.folder),
         workNote(sessionId, message).catch(() => null),
         readTopics(stored.folder),
         recentChats(stored.botId, sessionId).catch(() => null),
-        unansweredQuestionNote(sessionId, stored.botId, message, clientMessageId).catch(() => null)
+        unansweredQuestionNote(sessionId, stored.botId, message, clientMessageId).catch(() => null),
+        buildBotZgfaCloudSshMarkdownAsync(stored.botId).catch(() => '')
       ])
       const soul = fingerprint(files.soul)
       const memory = fingerprint(files.memory)
+      const cloudSshKey = fingerprint(cloudSshRaw || null)
+      const cloudSshNow =
+        cloudSshKey !== entry.cloudSsh
+          ? cloudSshRaw
+            ? `[众高云服务器权限已更新]\n${cloudSshRaw}`
+            : '[众高云服务器权限已更新]\n用户已关闭你对所有众高云服务器的 SSH 运维权限，后续请勿再连接任何云服务器。'
+          : null
       const memoryRecord = record.version(entry.botId)
       update(sessionId, {
         memoryAtStart: memory,
@@ -193,7 +203,9 @@ export function createBotTurnContext(
         ...((memoryNow && memory !== hadMemory) || topicsNow ? ['memory' as const] : [])
       ]
       const workNotes = [work, unanswered?.text].filter(Boolean)
-      const updates = [soulNow, memoryNow, topicsNow, skillsNow?.text, others].filter(Boolean)
+      const updates = [soulNow, memoryNow, topicsNow, skillsNow?.text, cloudSshNow, others].filter(
+        Boolean
+      )
       if (updates.length === 0 && !rules && workNotes.length === 0) {
         return withOrcaRules(sessionId, entry, held, null)
       }
@@ -209,6 +221,7 @@ export function createBotTurnContext(
             memoryText: botMemoryKnown(entry.memoryText, files.memory),
             memoryRecord,
             topics,
+            cloudSsh: cloudSshKey,
             ...(recent ? { recentChats: recent.key } : {}),
             ...(skillsNow ? { skills: skillsNow.skills } : {})
           })

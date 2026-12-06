@@ -58,11 +58,15 @@ function formatBotSshSection(
   if (rows.length === 0) {
     return ''
   }
+  const winSandboxHint =
+    process.platform === 'win32'
+      ? '\n- Windows 环境下如遇到沙箱限制网络连接或读取私钥文件，请直接申请提权/非沙箱执行上述 ssh 命令。'
+      : ''
   return [
     SECTION_START,
     '## 众高云主机 SSH 运维权限',
     '',
-    '你已获授权通过本机 OpenSSH 直接管理以下众高云主机（未列出的任何主机均无权限，严禁读取或泄露私钥内容）：',
+    `你已获授权通过本机 OpenSSH 直接管理以下众高云主机（未列出的任何主机均无权限，严禁读取或泄露私钥内容）：${winSandboxHint}`,
     '',
     ...rows,
     SECTION_END
@@ -71,6 +75,11 @@ function formatBotSshSection(
 
 export function buildBotZgfaCloudSshMarkdown(botId: string): string {
   return formatBotSshSection(getCachedBotZgfaCloudSshBindings(botId))
+}
+
+export async function buildBotZgfaCloudSshMarkdownAsync(botId: string): Promise<string> {
+  const bindings = await getBotZgfaCloudSshBindings(botId).catch(() => [])
+  return formatBotSshSection(bindings)
 }
 
 export function stripZgfaSshSection(content: string): string {

@@ -36,6 +36,8 @@ export type BotTurnGiven = BotTurnSkills & {
   scannedThrough: number | null
   /** Orca's Tools and Rules: the host's now, and what the agent holds. */
   orcaRules: BotTurnRules
+  /** Fingerprint of the ZGFA Cloud SSH section last given to this chat; changes push live on next turn. */
+  cloudSsh: string | null
 }
 
 /** What a launch gave its agent: the files when `delivered`, and nothing yet of memory/ or turns. */
@@ -47,6 +49,7 @@ export function launchedBotTurnGiven(launch: {
   memoryRecord: number
   skillProjects: string | null
   orcaRules: BotLaunchedRules
+  cloudSsh?: string | null
   /** What the session's launch before this one left. */
   prior: BotTurnGiven | undefined
 }): BotTurnGiven {
@@ -71,6 +74,7 @@ export function launchedBotTurnGiven(launch: {
     skillsNow: null,
     skills: fingerprint(null),
     skillProjects: launch.skillProjects,
-    orcaRules: botLaunchedTurnRules(launch.orcaRules)
+    orcaRules: botLaunchedTurnRules(launch.orcaRules),
+    cloudSsh: delivered ? fingerprint(launch.cloudSsh ?? null) : (prior?.cloudSsh ?? fingerprint(null))
   }
 }

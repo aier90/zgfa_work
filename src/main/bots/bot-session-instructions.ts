@@ -1,7 +1,8 @@
 // A bot session's launch instructions, recorded in its turn context as what its agent was given.
 import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
 import type { Bot } from '../../shared/bot-types'
-import { botRulesBlock, botSessionPreamble } from './bot-preamble'
+import { buildBotZgfaCloudSshMarkdownAsync } from '../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
+import { botRulesBlock, botSessionPreamble, type BotHomeFiles } from './bot-preamble'
 import { type BotHomeFilesystem, localBotHomeFilesystem } from './bot-home'
 import type { BotTurnContext } from './bot-turn-context'
 
@@ -39,7 +40,14 @@ export async function botSessionInstructions(
   linkedSkills: string | null = null,
   fs: Pick<BotHomeFilesystem, 'readText'> = localBotHomeFilesystem
 ): Promise<string | null> {
-  let neverLinked = false
+  const holder: {
+    matched: {
+      bot: Pick<Bot, 'id' | 'name' | 'agent' | 'folderWorkspaceId'> &
+        Partial<Pick<Bot, 'skillProjects'>>
+      files: BotHomeFiles
+      agent: Bot['agent']
+    } | null
+  } = { matched: null }
   const preamble = await botSessionPreamble(
     bots,
     {
@@ -50,24 +58,34 @@ export async function botSessionInstructions(
     },
     fs,
     (bot, files, agent) => {
-      // Unlinking leaves an empty list, so a bot without one never had linked skills to replace.
-      neverLinked = bot.skillProjects === undefined
-      context.launched(record.sessionId, bot.id, launchDirectory, files, startsFresh(record), {
-        block: botRulesBlock(agent),
-        name: bot.name,
-        delivered: rulesDelivered(record),
-        recorded: record.instructionsKey ?? null,
-        rebuilt: record.instructionsEachStart
-      })
+      holder.matched = { bot, files, agent }
     }
   )
-  if (preamble === null) {
+  if (preamble === null || !holder.matched) {
     return null
   }
+  const { bot, files, agent } = holder.matched
+  const neverLinked = bot.skillProjects === undefined
+  const cloudSsh = (await buildBotZgfaCloudSshMarkdownAsync(bot.id).catch(() => '')) || null
+  context.launched(
+    record.sessionId,
+    bot.id,
+    launchDirectory,
+    files,
+    startsFresh(record),
+    {
+      block: botRulesBlock(agent),
+      name: bot.name,
+      delivered: rulesDelivered(record),
+      recorded: record.instructionsKey ?? null,
+      rebuilt: record.instructionsEachStart
+    },
+    cloudSsh
+  )
   context.linkedSkillsLaunched(
     record.sessionId,
     linkedSkills,
     startsFresh(record) || (neverLinked && linkedSkills === null)
   )
-  return linkedSkills ? `${preamble}\n\n${linkedSkills}` : preamble
+  return [preamble, cloudSsh, linkedSkills].filter(Boolean).join('\n\n')
 }
