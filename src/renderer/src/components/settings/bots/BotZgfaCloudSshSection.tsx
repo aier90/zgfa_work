@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Check, Cloud, KeyRound, Loader2, RefreshCw, Server, Trash2 } from 'lucide-react'
+import { Server, Check, Cloud, KeyRound, Loader2, RefreshCw, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useZgfaCloudHostPool } from '@/components/ssh/use-zgfa-cloud-host-pool'
+import type { BotSettingsPage } from '@/components/bots/settings-view/bot-settings-place'
+import { SettingsInsetRow } from '@/components/bots/settings-view/BotSettingsRows'
 import type { Bot } from '../../../../../shared/bot-types'
 import {
   BOT_SSH_PERMISSION_LABELS,
@@ -41,6 +43,25 @@ export function useBotZgfaCloudSshCount(botId: string): string {
     }
   }, [botId])
   return count > 0 ? `已绑定 ${count} 台` : '未绑定'
+}
+
+export function BotZgfaCloudSshAccessRow({
+  botId,
+  open
+}: {
+  botId: string
+  open: (page: BotSettingsPage) => void
+}): React.JSX.Element {
+  const value = useBotZgfaCloudSshCount(botId)
+  return (
+    <SettingsInsetRow
+      icon={<Server />}
+      title="众高云主机 SSH"
+      value={value}
+      page="zgfa-cloud-ssh"
+      onOpen={() => open('zgfa-cloud-ssh')}
+    />
+  )
 }
 
 export function BotZgfaCloudSshSection({ bot }: { bot: Bot }): React.JSX.Element {

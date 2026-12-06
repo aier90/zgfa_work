@@ -18,7 +18,7 @@ function isProtectedPath(relPosix: string): boolean {
   if (parts.some((p) => p === '.git' || p === 'node_modules' || p === '..')) {
     return true
   }
-  const base = parts[parts.length - 1] ?? ''
+  const base = parts.at(-1) ?? ''
   return base === '.env' || (base.startsWith('.env.') && base !== '.env.example')
 }
 
