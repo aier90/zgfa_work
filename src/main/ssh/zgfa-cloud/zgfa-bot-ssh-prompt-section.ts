@@ -82,6 +82,22 @@ export async function buildBotZgfaCloudSshMarkdownAsync(botId: string): Promise<
   return formatBotSshSection(bindings)
 }
 
+export async function readBotZgfaCloudSshTurnUpdate(
+  botId: string,
+  prevKey: string | null,
+  hash: (value: string | null) => string | null
+): Promise<{ key: string | null; text: string | null }> {
+  const raw = await buildBotZgfaCloudSshMarkdownAsync(botId).catch(() => '')
+  const key = hash(raw || null)
+  if (key === prevKey) {
+    return { key, text: null }
+  }
+  const text = raw
+    ? `[众高云服务器权限已更新]\n${raw}`
+    : '[众高云服务器权限已更新]\n用户已关闭你对所有众高云服务器的 SSH 运维权限，后续请勿再连接任何云服务器。'
+  return { key, text }
+}
+
 export function stripZgfaSshSection(content: string): string {
   const start = content.indexOf(SECTION_START)
   const end = content.indexOf(SECTION_END)

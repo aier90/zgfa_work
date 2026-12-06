@@ -40,7 +40,7 @@ import { type BotMemoryRecord, createBotMemoryRecord, tagBotMemoryFile } from '.
 import { readdGuard } from './bot-memory-readd-guard'
 
 import { writeBotTurnMemoryReceipt } from './bot-turn-memory-receipt'
-import { buildBotZgfaCloudSshMarkdownAsync } from '../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
+import { readBotZgfaCloudSshTurnUpdate } from '../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
 
 export { BOT_MEMORY_UPDATED_NOTE } from '../../shared/bots/bot-memory-updated-note'
 
@@ -163,25 +163,17 @@ export function createBotTurnContext(
         return null
       }
       const receiptVersion = record.version(stored.botId)
-      const [entry, files, work, topics, recent, unanswered, cloudSshRaw] = await Promise.all([
+      const [entry, files, work, topics, recent, unanswered, cloudSsh] = await Promise.all([
         relinked(sessionId, stored),
         readBotHomeFiles(fs, stored.folder),
         workNote(sessionId, message).catch(() => null),
         readTopics(stored.folder),
         recentChats(stored.botId, sessionId).catch(() => null),
         unansweredQuestionNote(sessionId, stored.botId, message, clientMessageId).catch(() => null),
-        buildBotZgfaCloudSshMarkdownAsync(stored.botId).catch(() => '')
+        readBotZgfaCloudSshTurnUpdate(stored.botId, stored.cloudSsh, fingerprint)
       ])
       const soul = fingerprint(files.soul)
       const memory = fingerprint(files.memory)
-      const cloudSshKey = fingerprint(cloudSshRaw || null)
-      const cloudSshNow =
-        cloudSshKey !== entry.cloudSsh
-          ? cloudSshRaw
-            ? `[众高云服务器权限已更新]\n${cloudSshRaw}`
-            : '[众高云服务器权限已更新]\n用户已关闭你对所有众高云服务器的 SSH 运维权限，后续请勿再连接任何云服务器。'
-          : null
-      const memoryRecord = record.version(entry.botId)
       update(sessionId, {
         memoryAtStart: memory,
         receiptAtStart: { memory: files.memory, topics, version: receiptVersion },
@@ -196,21 +188,28 @@ export function createBotTurnContext(
       const others = recent && recent.key !== entry.recentChats ? recent.text : null
       const soulNow = soul !== entry.soul ? botSoulUpdateText(files.soul) : null
       // The row names only a file that differs from what the chat last had, not a resume's resend.
-      const hadSoul = entry.soul ?? entry.lastHad.soul
-      const hadMemory = entry.memory ?? entry.lastHad.memory
       const changed: BotContextChange[] = [
-        ...(soul !== hadSoul ? ['soul' as const] : []),
-        ...((memoryNow && memory !== hadMemory) || topicsNow ? ['memory' as const] : [])
+        ...(soul !== (entry.soul ?? entry.lastHad.soul) ? ['soul' as const] : []),
+        ...((memoryNow && memory !== (entry.memory ?? entry.lastHad.memory)) || topicsNow
+          ? ['memory' as const]
+          : [])
       ]
-      const workNotes = [work, unanswered?.text].filter(Boolean)
-      const updates = [soulNow, memoryNow, topicsNow, skillsNow?.text, cloudSshNow, others].filter(
-        Boolean
-      )
-      if (updates.length === 0 && !rules && workNotes.length === 0) {
+      const parts = [
+        rules,
+        soulNow,
+        memoryNow,
+        topicsNow,
+        skillsNow?.text,
+        cloudSsh.text,
+        others,
+        work,
+        unanswered?.text
+      ].filter(Boolean)
+      if (parts.length === 0) {
         return withOrcaRules(sessionId, entry, held, null)
       }
       return withOrcaRules(sessionId, entry, held, {
-        text: [...(rules ? [rules] : []), ...updates, ...workNotes].join('\n\n'),
+        text: parts.join('\n\n'),
         ...(changed.length > 0
           ? { note: botContextNoteBody({ botId: entry.botId, changed }) }
           : {}),
@@ -219,9 +218,9 @@ export function createBotTurnContext(
             soul,
             memory,
             memoryText: botMemoryKnown(entry.memoryText, files.memory),
-            memoryRecord,
+            memoryRecord: record.version(entry.botId),
             topics,
-            cloudSsh: cloudSshKey,
+            cloudSsh: cloudSsh.key,
             ...(recent ? { recentChats: recent.key } : {}),
             ...(skillsNow ? { skills: skillsNow.skills } : {})
           })
