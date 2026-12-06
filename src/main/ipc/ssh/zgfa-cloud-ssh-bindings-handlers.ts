@@ -25,51 +25,54 @@ import {
 } from '../../ssh/zgfa-cloud/zgfa-cloud-ssh-bindings-store'
 
 export function registerZgfaCloudSshBindingHandlers(handle: RegisterSshRequest): void {
-  handle('ssh:getBotCloudBindings', (args: { botId?: unknown }) => {
+  handle('ssh:getBotCloudBindings', async (args: { botId?: unknown }) => {
     const botId = typeof args?.botId === 'string' ? args.botId.trim() : ''
-    return botId ? getBotZgfaCloudSshBindings(botId) : []
+    return botId ? await getBotZgfaCloudSshBindings(botId) : []
   })
 
   handle(
     'ssh:setBotCloudBindings',
-    (args: { botId?: unknown; bindings?: BotZgfaCloudSshBinding[] }) => {
+    async (args: { botId?: unknown; bindings?: BotZgfaCloudSshBinding[] }) => {
       const botId = typeof args?.botId === 'string' ? args.botId.trim() : ''
       if (!botId) {
         return []
       }
-      const saved = setBotZgfaCloudSshBindings(botId, Array.isArray(args.bindings) ? args.bindings : [])
-      refreshBotAgentsMdById(botId, botsRootFolder())
+      const saved = await setBotZgfaCloudSshBindings(
+        botId,
+        Array.isArray(args.bindings) ? args.bindings : []
+      )
+      await refreshBotAgentsMdById(botId, botsRootFolder())
       return saved
     }
   )
 
-  handle('ssh:getProjectCloudBinding', (args: { repoId?: unknown }) => {
+  handle('ssh:getProjectCloudBinding', async (args: { repoId?: unknown }) => {
     const repoId = typeof args?.repoId === 'string' ? args.repoId.trim() : ''
-    return repoId ? getProjectZgfaCloudBinding(repoId) : null
+    return repoId ? await getProjectZgfaCloudBinding(repoId) : null
   })
 
   handle(
     'ssh:setProjectCloudSyncMode',
-    (args: { repoId?: unknown; syncMode?: ProjectCloudSyncMode }) => {
+    async (args: { repoId?: unknown; syncMode?: ProjectCloudSyncMode }) => {
       const repoId = typeof args?.repoId === 'string' ? args.repoId.trim() : ''
-      const existing = repoId ? getProjectZgfaCloudBinding(repoId) : null
+      const existing = repoId ? await getProjectZgfaCloudBinding(repoId) : null
       if (!existing) {
         return null
       }
       const nextMode: ProjectCloudSyncMode = args.syncMode === 'live' ? 'live' : 'git'
-      const saved = saveProjectZgfaCloudBinding({ ...existing, syncMode: nextMode })
-      reconcileProjectLiveSyncWatcher(repoId)
+      const saved = await saveProjectZgfaCloudBinding({ ...existing, syncMode: nextMode })
+      await reconcileProjectLiveSyncWatcher(repoId)
       return saved
     }
   )
 
-  handle('ssh:removeProjectCloudBinding', (args: { repoId?: unknown }) => {
+  handle('ssh:removeProjectCloudBinding', async (args: { repoId?: unknown }) => {
     const repoId = typeof args?.repoId === 'string' ? args.repoId.trim() : ''
     if (!repoId) {
       return false
     }
     stopProjectLiveSyncWatcher(repoId)
-    return removeProjectZgfaCloudBinding(repoId)
+    return await removeProjectZgfaCloudBinding(repoId)
   })
 
   handle(
@@ -85,7 +88,7 @@ export function registerZgfaCloudSshBindingHandlers(handle: RegisterSshRequest):
   handle('ssh:initProjectCloudGit', async (args: ProjectCloudInitArgs) => {
     const result = await initializeProjectCloudGit(args)
     if (result.ok && result.binding) {
-      reconcileProjectLiveSyncWatcher(result.binding.repoId)
+      await reconcileProjectLiveSyncWatcher(result.binding.repoId)
     }
     return result
   })

@@ -205,12 +205,12 @@ async function removeSshTarget(id: string): Promise<void> {
   assertRemovalNotRefusedNow(id)
   // Rechecked for every host: a deploy queued ahead can claim one that is direct right now.
   await removeRegisteredSshTarget(id, () => assertNotManagedServerHost(id))
-  const removed = removeAllZgfaBindingsForTarget(id)
+  const removed = await removeAllZgfaBindingsForTarget(id)
   for (const repoId of removed.removedRepoIds) {
     stopProjectLiveSyncWatcher(repoId)
   }
   for (const botId of removed.affectedBotIds) {
-    refreshBotAgentsMdById(botId, botsRootFolder())
+    await refreshBotAgentsMdById(botId, botsRootFolder())
   }
   requestDesktopBrowserBridgeReconcile()
 }

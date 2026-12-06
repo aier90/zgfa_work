@@ -22,7 +22,7 @@ import {
 } from './zgfa-cloud-git-probe'
 
 export async function pushProjectToCloud(args: ProjectCloudPushArgs): Promise<ProjectCloudSyncResult> {
-  const binding = getProjectZgfaCloudBinding(args.repoId)
+  const binding = await getProjectZgfaCloudBinding(args.repoId)
   if (!binding) {
     return { ok: false, code: 'not_bound', message: '该项目尚未关联众高云主机' }
   }
@@ -78,12 +78,12 @@ export async function pushProjectToCloud(args: ProjectCloudPushArgs): Promise<Pr
   })
   if (pushRes.code !== 0) {
     const errMsg = pushRes.stderr.trim() || pushRes.stdout.trim() || 'Git 推送失败'
-    saveProjectZgfaCloudBinding({ ...binding, lastSyncError: errMsg })
+    await saveProjectZgfaCloudBinding({ ...binding, lastSyncError: errMsg })
     return { ok: false, code: 'push_failed', message: `推送到云端失败：${errMsg}` }
   }
 
   const commit = (await readLocalGitHead(binding.localPath)) ?? undefined
-  const updated = saveProjectZgfaCloudBinding({
+  const updated = await saveProjectZgfaCloudBinding({
     ...binding,
     lastSyncAt: Date.now(),
     lastSyncCommit: commit,
@@ -100,7 +100,7 @@ export async function pushProjectToCloud(args: ProjectCloudPushArgs): Promise<Pr
 }
 
 export async function pullProjectFromCloud(args: ProjectCloudPullArgs): Promise<ProjectCloudSyncResult> {
-  const binding = getProjectZgfaCloudBinding(args.repoId)
+  const binding = await getProjectZgfaCloudBinding(args.repoId)
   if (!binding) {
     return { ok: false, code: 'not_bound', message: '该项目尚未关联众高云主机' }
   }
@@ -149,7 +149,7 @@ export async function pullProjectFromCloud(args: ProjectCloudPullArgs): Promise<
     }
   }
   const commit = (await readLocalGitHead(binding.localPath)) ?? undefined
-  const updated = saveProjectZgfaCloudBinding({
+  const updated = await saveProjectZgfaCloudBinding({
     ...binding,
     lastSyncAt: Date.now(),
     lastSyncCommit: commit,

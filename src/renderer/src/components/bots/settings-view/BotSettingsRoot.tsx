@@ -230,7 +230,7 @@ function AccessGroup({
         page="skills"
         onOpen={() => open('skills')}
       />
-      <BotZgfaCloudSshAccessRow botId={bot.id} open={open} />
+      {bot.hostId === 'local' ? <BotZgfaCloudSshAccessRow botId={bot.id} open={open} /> : null}
     </SettingsInsetGroup>
   )
 }

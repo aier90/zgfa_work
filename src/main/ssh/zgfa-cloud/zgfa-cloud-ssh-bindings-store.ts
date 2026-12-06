@@ -1,12 +1,12 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { mkdir, readFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import type {
   BotSshPermissionMode,
   BotZgfaCloudSshBinding,
   ProjectCloudSyncMode,
   ProjectZgfaCloudBinding
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
-import { writeSecureFile } from '../../../shared/secure-storage/secure-file'
+import { durableWriteTempPath, writeFileDurable } from '../../filesystem/durable-file-write'
 import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
 
 const STORE_FILENAME = 'zgfa-cloud-ssh-bindings.json'
@@ -16,6 +16,9 @@ type BindingsFilePayload = {
   botBindings: Record<string, BotZgfaCloudSshBinding[]>
   projectBindings: Record<string, ProjectZgfaCloudBinding>
 }
+
+const payloadCache = new Map<string, BindingsFilePayload>()
+const pendingLoads = new Map<string, Promise<BindingsFilePayload>>()
 
 function emptyPayload(): BindingsFilePayload {
   return { version: 1, botBindings: {}, projectBindings: {} }
@@ -79,61 +82,107 @@ function normalizeProjectBinding(raw: unknown): ProjectZgfaCloudBinding | null {
   }
 }
 
-function readBindingsFile(userDataPath?: string): BindingsFilePayload {
-  const filePath = resolveStorePath(userDataPath)
-  if (!existsSync(filePath)) {
-    return emptyPayload()
-  }
-  try {
-    const parsed = JSON.parse(readFileSync(filePath, 'utf8')) as Partial<BindingsFilePayload>
-    const botBindings: Record<string, BotZgfaCloudSshBinding[]> = {}
-    if (parsed.botBindings && typeof parsed.botBindings === 'object') {
-      for (const [botId, entries] of Object.entries(parsed.botBindings)) {
-        if (!Array.isArray(entries)) {
-          continue
-        }
-        const cleaned = entries
-          .map(normalizeBotBinding)
-          .filter((item): item is BotZgfaCloudSshBinding => item !== null)
-        if (cleaned.length > 0) {
-          botBindings[botId] = cleaned
-        }
+function parseBindingsPayload(rawText: string): BindingsFilePayload {
+  const parsed = JSON.parse(rawText) as Partial<BindingsFilePayload>
+  const botBindings: Record<string, BotZgfaCloudSshBinding[]> = {}
+  if (parsed.botBindings && typeof parsed.botBindings === 'object') {
+    for (const [botId, entries] of Object.entries(parsed.botBindings)) {
+      if (!Array.isArray(entries)) {
+        continue
+      }
+      const cleaned = entries
+        .map(normalizeBotBinding)
+        .filter((item): item is BotZgfaCloudSshBinding => item !== null)
+      if (cleaned.length > 0) {
+        botBindings[botId] = cleaned
       }
     }
-    const projectBindings: Record<string, ProjectZgfaCloudBinding> = {}
-    if (parsed.projectBindings && typeof parsed.projectBindings === 'object') {
-      for (const [repoId, entry] of Object.entries(parsed.projectBindings)) {
-        const cleaned = normalizeProjectBinding(entry)
-        if (cleaned) {
-          projectBindings[repoId] = cleaned
-        }
+  }
+  const projectBindings: Record<string, ProjectZgfaCloudBinding> = {}
+  if (parsed.projectBindings && typeof parsed.projectBindings === 'object') {
+    for (const [repoId, entry] of Object.entries(parsed.projectBindings)) {
+      const cleaned = normalizeProjectBinding(entry)
+      if (cleaned) {
+        projectBindings[repoId] = cleaned
       }
     }
-    return { version: 1, botBindings, projectBindings }
-  } catch {
-    return emptyPayload()
   }
+  return { version: 1, botBindings, projectBindings }
 }
 
-function writeBindingsFile(payload: BindingsFilePayload, userDataPath?: string): void {
+async function readBindingsFile(userDataPath?: string): Promise<BindingsFilePayload> {
   const filePath = resolveStorePath(userDataPath)
-  writeSecureFile(filePath, `${JSON.stringify(payload, null, 2)}\n`, { durable: true })
+  const cached = payloadCache.get(filePath)
+  if (cached) {
+    return cached
+  }
+  const inflight = pendingLoads.get(filePath)
+  if (inflight) {
+    return inflight
+  }
+  const loader = (async () => {
+    try {
+      const raw = await readFile(filePath, 'utf8')
+      const loaded = parseBindingsPayload(raw)
+      payloadCache.set(filePath, loaded)
+      return loaded
+    } catch {
+      const fallback = emptyPayload()
+      payloadCache.set(filePath, fallback)
+      return fallback
+    } finally {
+      pendingLoads.delete(filePath)
+    }
+  })()
+  pendingLoads.set(filePath, loader)
+  return loader
 }
 
-export function getBotZgfaCloudSshBindings(
+async function writeBindingsFile(
+  payload: BindingsFilePayload,
+  userDataPath?: string
+): Promise<void> {
+  const filePath = resolveStorePath(userDataPath)
+  payloadCache.set(filePath, payload)
+  await mkdir(dirname(filePath), { recursive: true, mode: 0o700 })
+  await writeFileDurable(
+    durableWriteTempPath(filePath),
+    filePath,
+    `${JSON.stringify(payload, null, 2)}\n`,
+    0o600
+  )
+}
+
+export async function preloadZgfaCloudSshBindings(userDataPath?: string): Promise<void> {
+  await readBindingsFile(userDataPath)
+}
+
+export function getCachedBotZgfaCloudSshBindings(
   botId: string,
   userDataPath?: string
 ): BotZgfaCloudSshBinding[] {
-  const payload = readBindingsFile(userDataPath)
+  try {
+    const payload = payloadCache.get(resolveStorePath(userDataPath))
+    return payload?.botBindings[botId] ?? []
+  } catch {
+    return []
+  }
+}
+
+export async function getBotZgfaCloudSshBindings(
+  botId: string,
+  userDataPath?: string
+): Promise<BotZgfaCloudSshBinding[]> {
+  const payload = await readBindingsFile(userDataPath)
   return payload.botBindings[botId] ?? []
 }
 
-export function setBotZgfaCloudSshBindings(
+export async function setBotZgfaCloudSshBindings(
   botId: string,
   bindings: readonly BotZgfaCloudSshBinding[],
   userDataPath?: string
-): BotZgfaCloudSshBinding[] {
-  const payload = readBindingsFile(userDataPath)
+): Promise<BotZgfaCloudSshBinding[]> {
+  const payload = await readBindingsFile(userDataPath)
   const deduped = new Map<string, BotZgfaCloudSshBinding>()
   for (const item of bindings) {
     const normalized = normalizeBotBinding(item)
@@ -147,49 +196,54 @@ export function setBotZgfaCloudSshBindings(
   } else {
     payload.botBindings[botId] = next
   }
-  writeBindingsFile(payload, userDataPath)
+  await writeBindingsFile(payload, userDataPath)
   return next
 }
 
-export function getProjectZgfaCloudBinding(
+export async function getProjectZgfaCloudBinding(
   repoId: string,
   userDataPath?: string
-): ProjectZgfaCloudBinding | null {
-  const payload = readBindingsFile(userDataPath)
+): Promise<ProjectZgfaCloudBinding | null> {
+  const payload = await readBindingsFile(userDataPath)
   return payload.projectBindings[repoId] ?? null
 }
 
-export function listProjectZgfaCloudBindings(userDataPath?: string): ProjectZgfaCloudBinding[] {
-  const payload = readBindingsFile(userDataPath)
+export async function listProjectZgfaCloudBindings(
+  userDataPath?: string
+): Promise<ProjectZgfaCloudBinding[]> {
+  const payload = await readBindingsFile(userDataPath)
   return Object.values(payload.projectBindings)
 }
 
-export function saveProjectZgfaCloudBinding(
+export async function saveProjectZgfaCloudBinding(
   binding: ProjectZgfaCloudBinding,
   userDataPath?: string
-): ProjectZgfaCloudBinding {
-  const payload = readBindingsFile(userDataPath)
+): Promise<ProjectZgfaCloudBinding> {
+  const payload = await readBindingsFile(userDataPath)
   const next: ProjectZgfaCloudBinding = { ...binding, updatedAt: Date.now() }
   payload.projectBindings[next.repoId] = next
-  writeBindingsFile(payload, userDataPath)
+  await writeBindingsFile(payload, userDataPath)
   return next
 }
 
-export function removeProjectZgfaCloudBinding(repoId: string, userDataPath?: string): boolean {
-  const payload = readBindingsFile(userDataPath)
+export async function removeProjectZgfaCloudBinding(
+  repoId: string,
+  userDataPath?: string
+): Promise<boolean> {
+  const payload = await readBindingsFile(userDataPath)
   if (!payload.projectBindings[repoId]) {
     return false
   }
   delete payload.projectBindings[repoId]
-  writeBindingsFile(payload, userDataPath)
+  await writeBindingsFile(payload, userDataPath)
   return true
 }
 
-export function removeAllZgfaBindingsForTarget(
+export async function removeAllZgfaBindingsForTarget(
   targetId: string,
   userDataPath?: string
-): { affectedBotIds: string[]; removedRepoIds: string[] } {
-  const payload = readBindingsFile(userDataPath)
+): Promise<{ affectedBotIds: string[]; removedRepoIds: string[] }> {
+  const payload = await readBindingsFile(userDataPath)
   const affectedBotIds: string[] = []
   const removedRepoIds: string[] = []
 
@@ -211,7 +265,7 @@ export function removeAllZgfaBindingsForTarget(
     }
   }
   if (affectedBotIds.length > 0 || removedRepoIds.length > 0) {
-    writeBindingsFile(payload, userDataPath)
+    await writeBindingsFile(payload, userDataPath)
   }
   return { affectedBotIds, removedRepoIds }
 }

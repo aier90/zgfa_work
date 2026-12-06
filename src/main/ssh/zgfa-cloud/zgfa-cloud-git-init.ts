@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from 'node:fs'
+import { access, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { SshTarget } from '../../../shared/remote-runtime/ssh/ssh-types'
 import type {
@@ -40,6 +40,23 @@ const DEFAULT_GITIGNORE = [
   ''
 ].join('\n')
 
+async function initLocalGitWithBranch(
+  localPath: string,
+  branch: string
+): Promise<{ ok: true } | { ok: false; stderr: string }> {
+  const initRes = await runLocalGit(localPath, ['init', '-b', branch])
+  if (initRes.code === 0) {
+    return { ok: true }
+  }
+  // Fallback for Git < 2.28 where `git init -b` is unsupported.
+  const fallbackInit = await runLocalGit(localPath, ['init'])
+  if (fallbackInit.code !== 0) {
+    return { ok: false, stderr: fallbackInit.stderr || initRes.stderr }
+  }
+  await runLocalGit(localPath, ['symbolic-ref', 'HEAD', `refs/heads/${branch}`])
+  return { ok: true }
+}
+
 async function initLocalToRemote(
   args: ProjectCloudInitArgs,
   target: SshTarget,
@@ -49,14 +66,18 @@ async function initLocalToRemote(
   let branch = initialBranch
   const gitCheck = await runLocalGit(args.localPath, ['rev-parse', '--is-inside-work-tree'])
   if (gitCheck.code !== 0) {
-    const initRes = await runLocalGit(args.localPath, ['init', '-b', branch])
-    if (initRes.code !== 0) {
+    const initRes = await initLocalGitWithBranch(args.localPath, branch)
+    if (!initRes.ok) {
       return { ok: false, code: 'local_init_failed', message: `本地 Git 初始化失败：${initRes.stderr}` }
     }
   }
   const ignorePath = join(args.localPath, '.gitignore')
-  if (!existsSync(ignorePath)) {
-    writeFileSync(ignorePath, DEFAULT_GITIGNORE, 'utf8')
+  const hasIgnore = await access(ignorePath).then(
+    () => true,
+    () => false
+  )
+  if (!hasIgnore) {
+    await writeFile(ignorePath, DEFAULT_GITIGNORE, 'utf8')
   }
   await ensureLocalGitIdentity(args.localPath)
   if (!(await readLocalGitHead(args.localPath))) {
@@ -76,11 +97,13 @@ async function initLocalToRemote(
     branch = bRes.stdout.trim()
   }
   const qPath = shellQuotePosix(safeRemote)
+  const qRef = shellQuotePosix(`refs/heads/${branch}`)
   const prepScript = [
     'set -e',
     `mkdir -p ${qPath}`,
     `if ! git -C ${qPath} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
-    `  git -C ${qPath} init -b ${shellQuotePosix(branch)}`,
+    `  git -C ${qPath} init`,
+    `  git -C ${qPath} symbolic-ref HEAD ${qRef}`,
     'fi',
     `git -C ${qPath} config receive.denyCurrentBranch updateInstead`,
     `git -C ${qPath} config user.name >/dev/null 2>&1 || git -C ${qPath} config user.name "众高AI工作台"`,
@@ -113,11 +136,13 @@ async function initRemoteToLocal(
 ): Promise<{ ok: true; branch: string } | { ok: false; code: string; message: string }> {
   let branch = initialBranch
   const qPath = shellQuotePosix(safeRemote)
+  const qRef = shellQuotePosix(`refs/heads/${branch}`)
   const remotePrep = [
     'set -e',
     `mkdir -p ${qPath}`,
     `if ! git -C ${qPath} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
-    `  git -C ${qPath} init -b ${shellQuotePosix(branch)}`,
+    `  git -C ${qPath} init`,
+    `  git -C ${qPath} symbolic-ref HEAD ${qRef}`,
     `  [ -f ${qPath}/.gitignore ] || printf '%s' ${shellQuotePosix(DEFAULT_GITIGNORE)} > ${qPath}/.gitignore`,
     `  git -C ${qPath} config user.name "众高AI工作台"`,
     `  git -C ${qPath} config user.email "workbench@zgfa.com"`,
@@ -131,14 +156,14 @@ async function initRemoteToLocal(
   if (prepRes.code !== 0) {
     return { ok: false, code: 'remote_init_failed', message: `云端初始化 Git 失败：${prepRes.stderr.trim()}` }
   }
-  const detectedBranch = prepRes.stdout.trim().split('\n').pop()?.trim()
+  const detectedBranch = prepRes.stdout.trim().split('\n').at(-1)?.trim()
   if (detectedBranch) {
     branch = detectedBranch
   }
   const localGit = await runLocalGit(args.localPath, ['rev-parse', '--is-inside-work-tree'])
   if (localGit.code !== 0) {
-    const initRes = await runLocalGit(args.localPath, ['init', '-b', branch])
-    if (initRes.code !== 0) {
+    const initRes = await initLocalGitWithBranch(args.localPath, branch)
+    if (!initRes.ok) {
       return { ok: false, code: 'local_init_failed', message: `本地 Git 初始化失败：${initRes.stderr}` }
     }
   }
@@ -186,7 +211,7 @@ export async function initializeProjectCloudGit(
     return res
   }
   const commit = (await readLocalGitHead(args.localPath)) ?? undefined
-  const binding: ProjectZgfaCloudBinding = saveProjectZgfaCloudBinding({
+  const binding: ProjectZgfaCloudBinding = await saveProjectZgfaCloudBinding({
     repoId: args.repoId,
     localPath: args.localPath,
     targetId: args.targetId,

@@ -71,6 +71,22 @@ jobs:
           echo "version=${tag#android-v}" >> "$GITHUB_OUTPUT"
           echo "Building ZGFA Mobile Android APK: ${tag}"
 
+      - name: Sync app.json version and versionCode to release tag
+        env:
+          RELEASE_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const ver = process.env.RELEASE_VERSION.replace(/-.*/, "");
+            const parts = ver.split(".").map((n) => Number(n) || 0);
+            const app = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            app.expo.version = ver;
+            const computed = parts[0] * 10000 + parts[1] * 100 + parts[2];
+            app.expo.android.versionCode = Math.max(Number(app.expo.android.versionCode) || 1, computed);
+            fs.writeFileSync("app.json", JSON.stringify(app, null, 2) + "\n", "utf8");
+            console.log("Synced app.json -> version=" + app.expo.version + ", versionCode=" + app.expo.android.versionCode);
+          '
+
       - name: Setup JDK 17
         uses: actions/setup-java@v5
         with:

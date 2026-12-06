@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { readdir } from 'node:fs/promises'
 import type { SshTarget } from '../../../shared/remote-runtime/ssh/ssh-types'
 import type { ProjectCloudGitProbeResult } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
@@ -15,12 +15,10 @@ export function resolveCloudSshTarget(targetId: string): SshTarget | null {
   return getSshTargetRegistryStore()?.getTarget(targetId) ?? null
 }
 
-function hasVisibleLocalFiles(localPath: string): boolean {
-  if (!existsSync(localPath)) {
-    return false
-  }
+async function hasVisibleLocalFiles(localPath: string): Promise<boolean> {
   try {
-    return readdirSync(localPath).some((entry) => entry !== '.git')
+    const entries = await readdir(localPath)
+    return entries.some((entry) => entry !== '.git')
   } catch {
     return false
   }
@@ -71,7 +69,7 @@ export async function probeProjectCloudGit(
 
   const localGitCheck = await runLocalGit(localPath, ['rev-parse', '--is-inside-work-tree'])
   const localIsGit = localGitCheck.code === 0 && localGitCheck.stdout.trim() === 'true'
-  const localHasFiles = hasVisibleLocalFiles(localPath)
+  const localHasFiles = await hasVisibleLocalFiles(localPath)
   let localBranch: string | null = null
   let localDirtyCount = 0
   let localHead: string | null = null

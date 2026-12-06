@@ -1,11 +1,14 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import {
   BOT_SSH_PERMISSION_LABELS,
   type BotSshPermissionMode
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
-import { getBotZgfaCloudSshBindings } from './zgfa-cloud-ssh-bindings-store'
+import {
+  getBotZgfaCloudSshBindings,
+  getCachedBotZgfaCloudSshBindings
+} from './zgfa-cloud-ssh-bindings-store'
 
 const SECTION_START = '<!-- ZGFA_CLOUD_SSH_START -->'
 const SECTION_END = '<!-- ZGFA_CLOUD_SSH_END -->'
@@ -21,13 +24,9 @@ function permissionGuidance(mode: BotSshPermissionMode): string {
   }
 }
 
-export function buildBotZgfaCloudSshMarkdown(botId: string): string {
-  let bindings: ReturnType<typeof getBotZgfaCloudSshBindings>
-  try {
-    bindings = getBotZgfaCloudSshBindings(botId)
-  } catch {
-    return ''
-  }
+function formatBotSshSection(
+  bindings: ReturnType<typeof getCachedBotZgfaCloudSshBindings>
+): string {
   if (bindings.length === 0) {
     return ''
   }
@@ -70,6 +69,10 @@ export function buildBotZgfaCloudSshMarkdown(botId: string): string {
   ].join('\n')
 }
 
+export function buildBotZgfaCloudSshMarkdown(botId: string): string {
+  return formatBotSshSection(getCachedBotZgfaCloudSshBindings(botId))
+}
+
 export function stripZgfaSshSection(content: string): string {
   const start = content.indexOf(SECTION_START)
   const end = content.indexOf(SECTION_END)
@@ -81,50 +84,54 @@ export function stripZgfaSshSection(content: string): string {
   return after ? `${before}\n\n${after}\n` : `${before}\n`
 }
 
-export function applyZgfaSshSectionToAgentsMd(agentsMdPath: string, botId: string): boolean {
-  if (!existsSync(agentsMdPath)) {
+export async function applyZgfaSshSectionToAgentsMd(
+  agentsMdPath: string,
+  botId: string
+): Promise<boolean> {
+  const existing = await readFile(agentsMdPath, 'utf8').catch(() => null)
+  if (existing === null) {
     return false
   }
-  const existing = readFileSync(agentsMdPath, 'utf8')
   const base = stripZgfaSshSection(existing).trimEnd()
-  const section = buildBotZgfaCloudSshMarkdown(botId)
+  const bindings = await getBotZgfaCloudSshBindings(botId).catch(() => [])
+  const section = formatBotSshSection(bindings)
   const next = section ? `${base}\n\n${section}\n` : `${base}\n`
   if (next === existing) {
     return false
   }
-  writeFileSync(agentsMdPath, next, 'utf8')
+  await writeFile(agentsMdPath, next, 'utf8')
   return true
 }
 
-export function refreshBotAgentsMdInFolder(botFolderPath: string, botId: string): boolean {
+export function refreshBotAgentsMdInFolder(
+  botFolderPath: string,
+  botId: string
+): Promise<boolean> {
   return applyZgfaSshSectionToAgentsMd(join(botFolderPath, 'AGENTS.md'), botId)
 }
 
-export function refreshBotAgentsMdById(botId: string, botsRoot: string): boolean {
-  try {
-    if (!existsSync(botsRoot)) {
-      return false
-    }
-    for (const entry of readdirSync(botsRoot, { withFileTypes: true })) {
-      if (!entry.isDirectory()) {
-        continue
-      }
-      const folderPath = join(botsRoot, entry.name)
-      const metaPath = join(folderPath, 'bot.json')
-      if (!existsSync(metaPath)) {
-        continue
-      }
-      try {
-        const meta = JSON.parse(readFileSync(metaPath, 'utf8')) as { id?: unknown }
-        if (meta.id === botId) {
-          return refreshBotAgentsMdInFolder(folderPath, botId)
-        }
-      } catch {
-        // skip unreadable folder
-      }
-    }
-  } catch {
+export async function refreshBotAgentsMdById(botId: string, botsRoot: string): Promise<boolean> {
+  const entries = await readdir(botsRoot, { withFileTypes: true }).catch(() => null)
+  if (!entries) {
     return false
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory()) {
+      continue
+    }
+    const folderPath = join(botsRoot, entry.name)
+    const metaRaw = await readFile(join(folderPath, 'bot.json'), 'utf8').catch(() => null)
+    if (metaRaw === null) {
+      continue
+    }
+    try {
+      const meta = JSON.parse(metaRaw) as { id?: unknown }
+      if (meta.id === botId) {
+        return await refreshBotAgentsMdInFolder(folderPath, botId)
+      }
+    } catch {
+      // skip unreadable folder
+    }
   }
   return false
 }

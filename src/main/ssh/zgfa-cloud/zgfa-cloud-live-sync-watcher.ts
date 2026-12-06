@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, statSync, watch, type FSWatcher } from 'node:fs'
+import { watch, type FSWatcher } from 'node:fs'
+import { access, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { ProjectCloudSyncResult } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
@@ -57,39 +58,41 @@ function buildTarHeader(name: string, size: number, mtimeSec: number): Buffer {
   return header
 }
 
-function packFilesToTar(localPath: string, relFiles: readonly string[]): Buffer {
+async function packFilesToTar(
+  localPath: string,
+  relFiles: readonly string[]
+): Promise<{ tarBuf: Buffer; packedCount: number }> {
   const chunks: Buffer[] = []
   let totalBytes = 0
+  let packedCount = 0
   for (const rel of relFiles) {
     if (isProtectedPath(rel)) {
       continue
     }
     const full = join(localPath, rel)
-    if (!existsSync(full)) {
-      continue
-    }
-    const st = statSync(full)
-    if (!st.isFile() || st.size > MAX_SINGLE_FILE_BYTES) {
+    const st = await stat(full).catch(() => null)
+    if (!st || !st.isFile() || st.size > MAX_SINGLE_FILE_BYTES) {
       continue
     }
     totalBytes += st.size
     if (totalBytes > MAX_TOTAL_TAR_BYTES) {
       throw new Error('实时同步文件总大小超过 48 MB 限制，请使用 Git 同步')
     }
-    const content = readFileSync(full)
+    const content = await readFile(full)
     chunks.push(buildTarHeader(rel, content.length, st.mtimeMs / 1000))
     chunks.push(content)
     const pad = (512 - (content.length % 512)) % 512
     if (pad > 0) {
       chunks.push(Buffer.alloc(pad, 0))
     }
+    packedCount += 1
   }
   chunks.push(Buffer.alloc(1024, 0))
-  return Buffer.concat(chunks)
+  return { tarBuf: Buffer.concat(chunks), packedCount }
 }
 
 export async function syncProjectFilesLiveOnce(repoId: string): Promise<ProjectCloudSyncResult> {
-  const binding = getProjectZgfaCloudBinding(repoId)
+  const binding = await getProjectZgfaCloudBinding(repoId)
   if (!binding) {
     return { ok: false, code: 'not_bound', message: '该项目尚未关联众高云主机' }
   }
@@ -117,20 +120,27 @@ export async function syncProjectFilesLiveOnce(repoId: string): Promise<ProjectC
     return { ok: true, action: 'live', binding, message: '本地无新增或修改文件需要实时同步' }
   }
 
-  let tarBuf: Buffer
+  let packed: { tarBuf: Buffer; packedCount: number }
   try {
-    tarBuf = packFilesToTar(binding.localPath, files)
+    packed = await packFilesToTar(binding.localPath, files)
   } catch (err) {
     return { ok: false, code: 'pack_failed', message: err instanceof Error ? err.message : String(err) }
   }
+  if (packed.packedCount === 0) {
+    return { ok: true, action: 'live', binding, message: '本地无新增或修改文件需要实时同步' }
+  }
   const qPath = shellQuotePosix(binding.remotePath)
-  const sshRes = await streamTarOverSsh(target, `mkdir -p ${qPath} && tar -xf - -C ${qPath}`, tarBuf)
+  const sshRes = await streamTarOverSsh(
+    target,
+    `mkdir -p ${qPath} && tar -xf - -C ${qPath}`,
+    packed.tarBuf
+  )
   if (sshRes.code !== 0) {
     const errMsg = sshRes.stderr.trim() || '实时同步到云端失败'
-    saveProjectZgfaCloudBinding({ ...binding, lastSyncError: errMsg })
+    await saveProjectZgfaCloudBinding({ ...binding, lastSyncError: errMsg })
     return { ok: false, code: 'live_sync_failed', message: errMsg }
   }
-  const updated = saveProjectZgfaCloudBinding({
+  const updated = await saveProjectZgfaCloudBinding({
     ...binding,
     lastSyncAt: Date.now(),
     lastSyncError: null
@@ -139,7 +149,7 @@ export async function syncProjectFilesLiveOnce(repoId: string): Promise<ProjectC
     ok: true,
     action: 'live',
     binding: updated,
-    message: `已实时同步 ${files.length} 个变更文件到云端`
+    message: `已实时同步 ${packed.packedCount} 个变更文件到云端`
   }
 }
 
@@ -168,10 +178,17 @@ export function stopProjectLiveSyncWatcher(repoId: string): void {
   }
 }
 
-export function reconcileProjectLiveSyncWatcher(repoId: string): void {
+export async function reconcileProjectLiveSyncWatcher(repoId: string): Promise<void> {
   stopProjectLiveSyncWatcher(repoId)
-  const binding = getProjectZgfaCloudBinding(repoId)
-  if (!binding || binding.syncMode !== 'live' || !existsSync(binding.localPath)) {
+  const binding = await getProjectZgfaCloudBinding(repoId)
+  if (!binding || binding.syncMode !== 'live') {
+    return
+  }
+  const pathAccessible = await access(binding.localPath).then(
+    () => true,
+    () => false
+  )
+  if (!pathAccessible) {
     return
   }
   try {
@@ -218,10 +235,11 @@ export function reconcileProjectLiveSyncWatcher(repoId: string): void {
   }
 }
 
-export function startAllProjectLiveSyncWatchers(): void {
-  for (const binding of listProjectZgfaCloudBindings()) {
+export async function startAllProjectLiveSyncWatchers(): Promise<void> {
+  const bindings = await listProjectZgfaCloudBindings()
+  for (const binding of bindings) {
     if (binding.syncMode === 'live') {
-      reconcileProjectLiveSyncWatcher(binding.repoId)
+      await reconcileProjectLiveSyncWatcher(binding.repoId)
     }
   }
 }
