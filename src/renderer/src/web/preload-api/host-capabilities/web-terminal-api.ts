@@ -191,8 +191,10 @@ export function createSshApi(): NonNullable<Partial<PreloadApi>['ssh']> {
     getBotCloudBindings: async () => [],
     setBotCloudBindings: async () => [],
     getProjectCloudBinding: async () => null,
+    listProjectCloudBindings: async () => [],
     setProjectCloudSyncMode: async () => null,
     removeProjectCloudBinding: async () => false,
+    listProjectCloudDirs: async () => ({ ok: false, message: '请在桌面端浏览云端目录' }),
     probeProjectCloudGit: async () => ({ ok: false, message: '请在桌面端配置众高云同步' }),
     initProjectCloudGit: async () => ({
       ok: false,

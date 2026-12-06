@@ -71,7 +71,7 @@ export async function pushProjectToCloud(args: ProjectCloudPushArgs): Promise<Pr
   }
 
   await runRemoteSshCommand(target, `git -C ${qPath} config receive.denyCurrentBranch updateInstead`)
-  await ensureLocalCloudRemote(binding.localPath, buildSshGitRemoteUrl(target, binding.remotePath))
+  await ensureLocalCloudRemote(binding.localPath, buildSshGitRemoteUrl(target, binding.remotePath), target)
   const pushRes = await runLocalGit(binding.localPath, ['push', CLOUD_REMOTE_NAME, binding.branch], {
     target,
     timeoutMs: 120_000
@@ -128,7 +128,7 @@ export async function pullProjectFromCloud(args: ProjectCloudPullArgs): Promise<
     }
   }
 
-  await ensureLocalCloudRemote(binding.localPath, buildSshGitRemoteUrl(target, binding.remotePath))
+  await ensureLocalCloudRemote(binding.localPath, buildSshGitRemoteUrl(target, binding.remotePath), target)
   const fetchRes = await runLocalGit(binding.localPath, ['fetch', CLOUD_REMOTE_NAME, binding.branch], {
     target,
     timeoutMs: 120_000

@@ -113,7 +113,7 @@ async function initLocalToRemote(
   if (prepRes.code !== 0) {
     return { ok: false, code: 'remote_init_failed', message: `云端 Git 初始化失败：${prepRes.stderr.trim()}` }
   }
-  await ensureLocalCloudRemote(args.localPath, buildSshGitRemoteUrl(target, safeRemote))
+  await ensureLocalCloudRemote(args.localPath, buildSshGitRemoteUrl(target, safeRemote), target)
   const pushRes = await runLocalGit(args.localPath, ['push', '-u', CLOUD_REMOTE_NAME, branch], {
     target,
     timeoutMs: 120_000
@@ -167,7 +167,7 @@ async function initRemoteToLocal(
       return { ok: false, code: 'local_init_failed', message: `本地 Git 初始化失败：${initRes.stderr}` }
     }
   }
-  await ensureLocalCloudRemote(args.localPath, buildSshGitRemoteUrl(target, safeRemote))
+  await ensureLocalCloudRemote(args.localPath, buildSshGitRemoteUrl(target, safeRemote), target)
   const fetchRes = await runLocalGit(args.localPath, ['fetch', CLOUD_REMOTE_NAME, branch], {
     target,
     timeoutMs: 120_000

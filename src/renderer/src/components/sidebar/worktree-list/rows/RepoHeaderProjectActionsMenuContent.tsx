@@ -1,6 +1,7 @@
 import React from 'react'
 import {
   CircleX,
+  Cloud,
   Eye,
   EyeOff,
   FolderInput,
@@ -21,6 +22,14 @@ import {
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { getRepositoryIconSectionId } from '@/components/settings/repository/repository-settings-targets'
+import {
+  openZgfaProjectCloudDialog,
+  useZgfaProjectCloudBinding
+} from '@/components/settings/repository/zgfa-project-cloud-dialog-store'
+import {
+  getRepoExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID
+} from '../../../../../../shared/execution-host/execution-host'
 import { WslMoveProjectMenuItem } from '@/components/wsl-move/WslMoveProjectMenuItem'
 import { WslMovedRepoUseHereMenuItem } from '@/components/wsl-move/WslMovedUseHereMenuItem'
 import type { ProjectGroup } from '../../../../../../shared/project/groups/project-group-types'
@@ -73,6 +82,8 @@ export function RepoHeaderProjectActionsMenuContent({
   actions: RepoHeaderProjectActions
 }): React.JSX.Element {
   const t = useTranslate()
+  const isLocalRepo = getRepoExecutionHostId(repo) === LOCAL_EXECUTION_HOST_ID
+  const zgfaCloudBinding = useZgfaProjectCloudBinding(repo.id)
   return (
     <DropdownMenuContent
       align="end"
@@ -90,6 +101,12 @@ export function RepoHeaderProjectActionsMenuContent({
         <SlidersHorizontal className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project Settings')}
       </DropdownMenuItem>
+      {isLocalRepo ? (
+        <DropdownMenuItem onSelect={() => openZgfaProjectCloudDialog(repo)}>
+          <Cloud className="size-3.5" />
+          {zgfaCloudBinding ? '众高云服务器（已关联）' : '关联众高云服务器'}
+        </DropdownMenuItem>
+      ) : null}
       <DropdownMenuItem
         onSelect={() => actions.onOpenRepoSettings(repo.id, getRepositoryIconSectionId(repo.id))}
       >

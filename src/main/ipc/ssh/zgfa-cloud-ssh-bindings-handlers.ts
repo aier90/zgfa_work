@@ -9,7 +9,11 @@ import { botsRootFolder } from '../../bots/bot-home'
 import type { RegisterSshRequest } from '../../ssh/application/ssh-application-requests'
 import { refreshBotAgentsMdById } from '../../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
 import { initializeProjectCloudGit } from '../../ssh/zgfa-cloud/zgfa-cloud-git-init'
-import { probeProjectCloudGit } from '../../ssh/zgfa-cloud/zgfa-cloud-git-probe'
+import {
+  clearLocalCloudRemoteConfig,
+  listRemoteProjectDirs,
+  probeProjectCloudGit
+} from '../../ssh/zgfa-cloud/zgfa-cloud-git-probe'
 import { pullProjectFromCloud, pushProjectToCloud } from '../../ssh/zgfa-cloud/zgfa-cloud-git-sync'
 import {
   reconcileProjectLiveSyncWatcher,
@@ -19,6 +23,7 @@ import {
 import {
   getBotZgfaCloudSshBindings,
   getProjectZgfaCloudBinding,
+  listProjectZgfaCloudBindings,
   removeProjectZgfaCloudBinding,
   saveProjectZgfaCloudBinding,
   setBotZgfaCloudSshBindings
@@ -51,6 +56,8 @@ export function registerZgfaCloudSshBindingHandlers(handle: RegisterSshRequest):
     return repoId ? await getProjectZgfaCloudBinding(repoId) : null
   })
 
+  handle('ssh:listProjectCloudBindings', async () => await listProjectZgfaCloudBindings())
+
   handle(
     'ssh:setProjectCloudSyncMode',
     async (args: { repoId?: unknown; syncMode?: ProjectCloudSyncMode }) => {
@@ -71,9 +78,21 @@ export function registerZgfaCloudSshBindingHandlers(handle: RegisterSshRequest):
     if (!repoId) {
       return false
     }
+    const existing = await getProjectZgfaCloudBinding(repoId)
     stopProjectLiveSyncWatcher(repoId)
-    return await removeProjectZgfaCloudBinding(repoId)
+    const removed = await removeProjectZgfaCloudBinding(repoId)
+    if (existing?.localPath) {
+      await clearLocalCloudRemoteConfig(existing.localPath)
+    }
+    return removed
   })
+
+  handle('ssh:listProjectCloudDirs', (args: { targetId?: unknown; basePath?: unknown }) =>
+    listRemoteProjectDirs(
+      String(args?.targetId ?? ''),
+      typeof args?.basePath === 'string' ? args.basePath : undefined
+    )
+  )
 
   handle(
     'ssh:probeProjectCloudGit',

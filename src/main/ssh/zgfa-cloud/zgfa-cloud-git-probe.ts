@@ -1,9 +1,13 @@
 import { readdir } from 'node:fs/promises'
 import type { SshTarget } from '../../../shared/remote-runtime/ssh/ssh-types'
-import type { ProjectCloudGitProbeResult } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
+import type {
+  ProjectCloudDirListResult,
+  ProjectCloudGitProbeResult
+} from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
 import {
   assertSafeRemotePath,
+  buildGitSshCommand,
   runLocalGit,
   runRemoteSshCommand,
   shellQuotePosix
@@ -35,20 +39,66 @@ export async function ensureLocalGitIdentity(localPath: string): Promise<void> {
   }
 }
 
-export async function ensureLocalCloudRemote(localPath: string, url: string): Promise<void> {
+export async function ensureLocalCloudRemote(
+  localPath: string,
+  url: string,
+  target?: SshTarget
+): Promise<void> {
   const existing = await runLocalGit(localPath, ['remote', 'get-url', CLOUD_REMOTE_NAME])
   if (existing.code === 0) {
     if (existing.stdout.trim() !== url) {
       await runLocalGit(localPath, ['remote', 'set-url', CLOUD_REMOTE_NAME, url])
     }
-    return
+  } else {
+    await runLocalGit(localPath, ['remote', 'add', CLOUD_REMOTE_NAME, url])
   }
-  await runLocalGit(localPath, ['remote', 'add', CLOUD_REMOTE_NAME, url])
+  if (target) {
+    // Pin repo-local core.sshCommand so any AI agent or terminal can run `git push/pull zgfa-cloud` passwordlessly.
+    await runLocalGit(localPath, ['config', 'core.sshCommand', buildGitSshCommand(target)])
+  }
+}
+
+export async function clearLocalCloudRemoteConfig(localPath: string): Promise<void> {
+  await runLocalGit(localPath, ['config', '--unset', 'core.sshCommand']).catch(() => undefined)
 }
 
 export async function readLocalGitHead(localPath: string): Promise<string | null> {
   const res = await runLocalGit(localPath, ['rev-parse', '--short', 'HEAD'])
   return res.code === 0 && res.stdout.trim() ? res.stdout.trim() : null
+}
+
+export async function listRemoteProjectDirs(
+  targetId: string,
+  preferredBase?: string
+): Promise<ProjectCloudDirListResult> {
+  const target = resolveCloudSshTarget(targetId)
+  if (!target) {
+    return { ok: false, message: '未找到对应的众高云主机配置' }
+  }
+  const trimmedBase = preferredBase?.trim() ?? ''
+  const script = trimmedBase
+    ? [
+        `BASE=${shellQuotePosix(trimmedBase)}`,
+        'echo "BASE=$BASE"',
+        'if [ -d "$BASE" ]; then find "$BASE" -maxdepth 1 -mindepth 1 -type d ! -name ".*" 2>/dev/null | sort | head -n 60; fi'
+      ].join('\n')
+    : [
+        'if [ -d /www/wwwroot ]; then BASE=/www/wwwroot; else BASE="$HOME"; fi',
+        'echo "BASE=$BASE"',
+        'if [ -d "$BASE" ]; then find "$BASE" -maxdepth 1 -mindepth 1 -type d ! -name ".*" 2>/dev/null | sort | head -n 60; fi'
+      ].join('\n')
+  const res = await runRemoteSshCommand(target, script, { timeoutMs: 20_000 })
+  if (res.code !== 0) {
+    return {
+      ok: false,
+      message: `读取云端目录失败：${res.stderr.trim() || '请检查主机连接状态'}`
+    }
+  }
+  const lines = res.stdout.split('\n').map((l) => l.trim()).filter(Boolean)
+  const baseLine = lines.find((l) => l.startsWith('BASE='))
+  const basePath = baseLine ? baseLine.slice(5).trim() || '/www/wwwroot' : '/www/wwwroot'
+  const dirs = lines.filter((l) => !l.startsWith('BASE=') && l.startsWith('/'))
+  return { ok: true, basePath, dirs }
 }
 
 export async function probeProjectCloudGit(

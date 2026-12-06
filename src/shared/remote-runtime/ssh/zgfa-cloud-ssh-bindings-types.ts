@@ -42,6 +42,17 @@ export type ProjectCloudGitProbeResult =
       message: string
     }
 
+export type ProjectCloudDirListResult =
+  | {
+      ok: true
+      basePath: string
+      dirs: string[]
+    }
+  | {
+      ok: false
+      message: string
+    }
+
 export type ProjectCloudGitInitDirection = 'local-to-remote' | 'remote-to-local'
 
 export type ProjectCloudSyncResult =

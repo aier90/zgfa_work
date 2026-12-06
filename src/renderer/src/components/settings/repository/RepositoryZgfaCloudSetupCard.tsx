@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Check, Cloud, GitBranch, Loader2, RefreshCw, SearchCheck, Server } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { AlertTriangle, CheckCircle2, FolderOpen, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,6 +12,7 @@ import type {
   ProjectCloudGitProbeResult,
   ProjectZgfaCloudBinding
 } from '../../../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
+import { RepositoryZgfaCloudHostPicker } from './RepositoryZgfaCloudHostPicker'
 
 function sanitizeRemoteSlug(name: string): string {
   const slug = name
@@ -24,22 +25,105 @@ function sanitizeRemoteSlug(name: string): string {
 
 export function RepositoryZgfaCloudSetupCard({
   repo,
-  onBound
+  initialTargetId = '',
+  initialRemotePath = '',
+  onBound,
+  onCancel
 }: {
   repo: Repo
+  initialTargetId?: string
+  initialRemotePath?: string
   onBound: (binding: ProjectZgfaCloudBinding) => void
+  onCancel: () => void
 }): React.JSX.Element {
   const pool = useZgfaCloudHostPool()
-  const [selectedTargetId, setSelectedTargetId] = useState<string>('')
+  const [selectedTargetId, setSelectedTargetId] = useState<string>(initialTargetId)
+  const [pendingUpgradeInst, setPendingUpgradeInst] = useState<ZgfaCloudEcsInstance | null>(null)
   const [remotePath, setRemotePath] = useState<string>(
-    `/www/wwwroot/${sanitizeRemoteSlug(repo.displayName)}`
+    initialRemotePath || `/www/wwwroot/${sanitizeRemoteSlug(repo.displayName)}`
   )
-  const [branch, setBranch] = useState<string>('main')
+  const [remoteDirs, setRemoteDirs] = useState<string[]>([])
+  const [loadingDirs, setLoadingDirs] = useState(false)
   const [probing, setProbing] = useState(false)
   const [probe, setProbe] = useState<ProjectCloudGitProbeResult | null>(null)
+  const [direction, setDirection] = useState<ProjectCloudGitInitDirection>('local-to-remote')
   const [initializing, setInitializing] = useState(false)
 
-  const handleSelectCloudInstance = async (instance: ZgfaCloudEcsInstance): Promise<void> => {
+  useEffect(() => {
+    if (!selectedTargetId) {
+      setRemoteDirs([])
+      setProbe(null)
+      return
+    }
+    let cancelled = false
+    setLoadingDirs(true)
+    void window.api.ssh
+      .listProjectCloudDirs({ targetId: selectedTargetId })
+      .then((res) => {
+        if (cancelled) {
+          return
+        }
+        if (res.ok) {
+          setRemoteDirs(res.dirs)
+          if (!initialRemotePath && res.basePath) {
+            const nextDefault = `${res.basePath.replace(/\/+$/, '')}/${sanitizeRemoteSlug(repo.displayName)}`
+            setRemotePath((prev) => (prev.startsWith('/www/wwwroot/') ? nextDefault : prev))
+          }
+        } else {
+          setRemoteDirs([])
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingDirs(false)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [selectedTargetId, initialRemotePath, repo.displayName])
+
+  const runProbe = useCallback(
+    async (targetId: string, pathVal: string) => {
+      const cleanPath = pathVal.trim()
+      if (!targetId || !cleanPath.startsWith('/') || cleanPath === '/') {
+        setProbe(null)
+        return
+      }
+      setProbing(true)
+      try {
+        const res = await window.api.ssh.probeProjectCloudGit({
+          localPath: repo.path,
+          targetId,
+          remotePath: cleanPath
+        })
+        setProbe(res)
+        if (res.ok) {
+          setDirection(
+            !res.localHasFiles && (res.remoteHasFiles || res.remoteIsGit)
+              ? 'remote-to-local'
+              : 'local-to-remote'
+          )
+        }
+      } finally {
+        setProbing(false)
+      }
+    },
+    [repo.path]
+  )
+
+  useEffect(() => {
+    if (!selectedTargetId) {
+      return
+    }
+    const timer = setTimeout(() => {
+      void runProbe(selectedTargetId, remotePath)
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [selectedTargetId, remotePath, runProbe])
+
+  const completeSelectCloudInstance = async (instance: ZgfaCloudEcsInstance): Promise<void> => {
+    setPendingUpgradeInst(null)
     const target = await pool.ensureImportedTarget(instance)
     if (!target) {
       toast.error('未能获取该众高云主机的 SSH 密钥')
@@ -47,41 +131,27 @@ export function RepositoryZgfaCloudSetupCard({
     }
     setSelectedTargetId(target.id)
     setProbe(null)
-    toast.success(`已选定众高云主机「${target.label || instance.instanceName}」`)
   }
 
-  const handleProbe = async (): Promise<void> => {
-    if (!selectedTargetId) {
-      toast.error('请先选择一台众高云主机')
+  const handleClickCloudInstance = (instance: ZgfaCloudEcsInstance): void => {
+    const imported = pool.findImportedTarget(instance)
+    if (imported && imported.id === selectedTargetId) {
+      setSelectedTargetId('')
+      setPendingUpgradeInst(null)
       return
     }
-    setProbing(true)
-    setProbe(null)
-    try {
-      const res = await window.api.ssh.probeProjectCloudGit({
-        localPath: repo.path,
-        targetId: selectedTargetId,
-        remotePath: remotePath.trim()
-      })
-      setProbe(res)
-      if (res.ok) {
-        if (res.localBranch) {
-          setBranch(res.localBranch)
-        } else if (res.remoteBranch) {
-          setBranch(res.remoteBranch)
-        }
-      } else {
-        toast.error(res.message)
-      }
-    } finally {
-      setProbing(false)
+    if (!imported && (!instance.hasManagedKey || instance.loginAuth !== 'key')) {
+      setPendingUpgradeInst(instance)
+      return
     }
+    void completeSelectCloudInstance(instance)
   }
 
-  const handleInit = async (direction: ProjectCloudGitInitDirection): Promise<void> => {
-    if (!selectedTargetId) {
+  const handleConfirmBind = async (): Promise<void> => {
+    if (!selectedTargetId || !probe?.ok || !probe.gitInstalledRemote) {
       return
     }
+    const branch = probe.localBranch || probe.remoteBranch || 'main'
     setInitializing(true)
     try {
       const res = await window.api.ssh.initProjectCloudGit({
@@ -89,7 +159,7 @@ export function RepositoryZgfaCloudSetupCard({
         localPath: repo.path,
         targetId: selectedTargetId,
         remotePath: remotePath.trim(),
-        branch: branch.trim() || 'main',
+        branch,
         direction,
         syncMode: 'git'
       })
@@ -97,7 +167,7 @@ export function RepositoryZgfaCloudSetupCard({
         toast.error(res.message)
         return
       }
-      toast.success(res.message)
+      toast.success('已关联众高云服务器，AI 助手现已自动打通云端同步')
       if (res.binding) {
         onBound(res.binding)
       }
@@ -106,197 +176,149 @@ export function RepositoryZgfaCloudSetupCard({
     }
   }
 
-  const customTargets = pool.targets.filter(
-    (t) => !pool.cloudInstances.some((inst) => pool.findImportedTarget(inst)?.id === t.id)
+  const bothHaveFiles = Boolean(
+    probe?.ok &&
+      (probe.localHasFiles || probe.localIsGit) &&
+      (probe.remoteHasFiles || probe.remoteIsGit)
   )
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-card p-4">
-      <div className="flex items-center justify-between gap-2">
-        <div className="space-y-0.5">
-          <div className="text-sm font-medium text-foreground">绑定众高云主机并启用 Git 直连同步</div>
-          <p className="text-xs text-muted-foreground">
-            项目默认保存在本机，通过 SSH 密钥直连众高云并强制使用 Git 保证本地与云端代码一致。
-          </p>
-        </div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          disabled={pool.loading}
-          onClick={() => void pool.refresh()}
-        >
-          <RefreshCw className={pool.loading ? 'size-3.5 animate-spin' : 'size-3.5'} />
-          刷新
-        </Button>
-      </div>
+    <div className="space-y-4">
+      <RepositoryZgfaCloudHostPicker
+        pool={pool}
+        selectedTargetId={selectedTargetId}
+        pendingUpgradeInst={pendingUpgradeInst}
+        onClickCloudInstance={handleClickCloudInstance}
+        onConfirmUpgrade={(inst) => void completeSelectCloudInstance(inst)}
+        onCancelUpgrade={() => setPendingUpgradeInst(null)}
+        onToggleCustomTarget={(targetId) => {
+          setPendingUpgradeInst(null)
+          setSelectedTargetId((prev) => (prev === targetId ? '' : targetId))
+          setProbe(null)
+        }}
+      />
 
-      <div className="space-y-2">
-        <Label className="text-xs">1. 选择众高云主机（免手填 IP 与私钥）</Label>
-        {pool.cloudError ? (
-          <p className="text-xs text-muted-foreground">{pool.cloudError}</p>
-        ) : null}
-        <div className="space-y-1.5">
-          {pool.cloudInstances.map((inst) => {
-            const imported = pool.findImportedTarget(inst)
-            const active = Boolean(imported && imported.id === selectedTargetId)
-            const busy = pool.importingId === inst.id
-            return (
-              <button
-                key={inst.id}
-                type="button"
-                disabled={busy}
-                onClick={() => void handleSelectCloudInstance(inst)}
-                className={`flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-xs transition ${
-                  active
-                    ? 'border-primary bg-primary/10 text-foreground'
-                    : 'border-border bg-background hover:bg-muted/50'
-                }`}
-              >
-                <span className="min-w-0">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <Cloud className="size-3.5 shrink-0 text-muted-foreground" />
-                    <span className="truncate">{inst.instanceName || `众高云 #${inst.id}`}</span>
-                  </span>
-                  <span className="block truncate text-[11px] text-muted-foreground">
-                    {inst.publicIp || inst.privateIp} · {inst.regionName || '众高云'} ·{' '}
-                    {inst.loginAuth === 'key' ? 'SSH 密钥' : '点击自动升级密钥'}
-                  </span>
-                </span>
-                {busy ? (
-                  <Loader2 className="size-3.5 shrink-0 animate-spin" />
-                ) : active ? (
-                  <Check className="size-4 shrink-0 text-primary" />
-                ) : null}
-              </button>
-            )
-          })}
-          {customTargets.map((target) => {
-            const active = target.id === selectedTargetId
-            return (
-              <button
-                key={target.id}
-                type="button"
-                onClick={() => {
-                  setSelectedTargetId(target.id)
-                  setProbe(null)
-                }}
-                className={`flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-xs transition ${
-                  active
-                    ? 'border-primary bg-primary/10 text-foreground'
-                    : 'border-border bg-background hover:bg-muted/50'
-                }`}
-              >
-                <span className="min-w-0">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <Server className="size-3.5 shrink-0 text-muted-foreground" />
-                    <span className="truncate">{target.label || target.host}</span>
-                  </span>
-                  <span className="block truncate text-[11px] text-muted-foreground">
-                    {target.username || 'root'}@{target.host}:{target.port || 22}
-                  </span>
-                </span>
-                {active ? <Check className="size-4 shrink-0 text-primary" /> : null}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_120px]">
-        <div className="space-y-1">
-          <Label className="text-xs">2. 云端项目目录（绝对路径）</Label>
+      {selectedTargetId ? (
+        <div className="space-y-2.5 border-t border-border pt-3">
+          <Label className="text-xs font-medium">2. 选择或输入云端项目目录</Label>
           <Input
             value={remotePath}
-            onChange={(e) => {
-              setRemotePath(e.target.value)
-              setProbe(null)
-            }}
+            onChange={(e) => setRemotePath(e.target.value)}
             placeholder="/www/wwwroot/my-app"
             className="h-8 text-xs"
           />
-        </div>
-        <div className="space-y-1">
-          <Label className="text-xs">同步分支</Label>
-          <Input
-            value={branch}
-            onChange={(e) => setBranch(e.target.value)}
-            placeholder="main"
-            className="h-8 text-xs"
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          disabled={!selectedTargetId || !remotePath.trim() || probing}
-          onClick={() => void handleProbe()}
-        >
-          {probing ? <Loader2 className="size-3.5 animate-spin" /> : <SearchCheck className="size-3.5" />}
-          检测本地与云端 Git 状态
-        </Button>
-      </div>
-
-      {probe && probe.ok ? (
-        <div className="space-y-3 rounded-md border border-border bg-muted/35 p-3 text-xs">
-          <div className="grid gap-2 sm:grid-cols-2">
-            <div>
-              <div className="font-medium text-foreground">本地目录</div>
-              <div className="text-muted-foreground">
-                {probe.localIsGit
-                  ? `已是 Git 仓库（分支 ${probe.localBranch || '未提交'}，未提交 ${probe.localDirtyCount} 项）`
-                  : probe.localHasFiles
-                    ? '非 Git 文件夹（已有代码文件，将引导一键 git init）'
-                    : '空文件夹（非 Git）'}
+          {loadingDirs ? (
+            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+              <Loader2 className="size-3 animate-spin" />
+              正在读取服务器上的常用目录…
+            </div>
+          ) : remoteDirs.length > 0 ? (
+            <div className="space-y-1">
+              <div className="text-[11px] text-muted-foreground">点击快速选择云端已有目录：</div>
+              <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
+                {remoteDirs.map((dir) => {
+                  const active = remotePath.trim() === dir
+                  const label = dir.split('/').at(-1) || dir
+                  return (
+                    <button
+                      key={dir}
+                      type="button"
+                      onClick={() => setRemotePath(dir)}
+                      className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] transition ${
+                        active
+                          ? 'border-primary bg-primary/10 text-foreground'
+                          : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      <FolderOpen className="size-3 shrink-0" />
+                      {label}
+                    </button>
+                  )
+                })}
               </div>
             </div>
-            <div>
-              <div className="font-medium text-foreground">云端目录</div>
-              <div className="text-muted-foreground">
-                {!probe.gitInstalledRemote
-                  ? '云端尚未安装 git，请先在服务器安装 git'
-                  : probe.remoteIsGit
-                    ? `已是 Git 仓库（分支 ${probe.remoteBranch || '未提交'}，未提交 ${probe.remoteDirtyCount} 项）`
-                    : probe.remoteHasFiles
-                      ? '已有代码文件（非 Git，将引导一键初始化并建仓）'
-                      : '目录为空或尚未创建（将自动初始化 Git）'}
-              </div>
-            </div>
-          </div>
+          ) : null}
 
-          {probe.gitInstalledRemote ? (
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Button
-                type="button"
-                size="sm"
-                disabled={initializing}
-                onClick={() => void handleInit('local-to-remote')}
-              >
-                {initializing ? (
-                  <Loader2 className="size-3.5 animate-spin" />
-                ) : (
-                  <GitBranch className="size-3.5" />
-                )}
-                以本地为主：一键初始化 Git 并推到云端
-              </Button>
-              {probe.remoteHasFiles || probe.remoteIsGit ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  disabled={initializing}
-                  onClick={() => void handleInit('remote-to-local')}
-                >
-                  以云端为主：一键初始化 Git 并拉回本地
-                </Button>
-              ) : null}
+          {probing ? (
+            <div className="flex items-center gap-1.5 rounded-md bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+              <Loader2 className="size-3.5 animate-spin" />
+              正在自动检测本地与云端目录状态…
+            </div>
+          ) : probe && !probe.ok ? (
+            <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+              <span>{probe.message}</span>
+            </div>
+          ) : probe && probe.ok && !probe.gitInstalledRemote ? (
+            <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+              <span>该云服务器尚未安装 Git，请先在服务器安装 git 后再关联。</span>
+            </div>
+          ) : probe && probe.ok ? (
+            <div className="space-y-2 rounded-md border border-border bg-muted/35 p-3 text-xs">
+              {bothHaveFiles ? (
+                <>
+                  <div className="font-medium text-foreground">
+                    本地与云端目录均有文件，请选择首次对齐方向：
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDirection('local-to-remote')}
+                      className={`rounded-md border p-2 text-left transition ${
+                        direction === 'local-to-remote'
+                          ? 'border-primary bg-primary/10 text-foreground'
+                          : 'border-border bg-background text-muted-foreground'
+                      }`}
+                    >
+                      <div className="font-medium text-foreground">以本地代码为准</div>
+                      <div className="text-[11px] text-muted-foreground">初始化后推送到云端</div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDirection('remote-to-local')}
+                      className={`rounded-md border p-2 text-left transition ${
+                        direction === 'remote-to-local'
+                          ? 'border-primary bg-primary/10 text-foreground'
+                          : 'border-border bg-background text-muted-foreground'
+                      }`}
+                    >
+                      <div className="font-medium text-foreground">以云端代码为准</div>
+                      <div className="text-[11px] text-muted-foreground">初始化后拉取到本地</div>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="flex items-start gap-2 text-foreground">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+                  <span>
+                    {direction === 'remote-to-local'
+                      ? '本地为空目录，确认后将自动从云端拉取现有代码到本地并打通 AI 同步（安全无覆盖）。'
+                      : '云端目录为空，确认后将自动初始化 Git 并与本机对齐，打通 AI 自动同步（安全无覆盖）。'}
+                  </span>
+                </div>
+              )}
             </div>
           ) : null}
         </div>
       ) : null}
+
+      <div className="flex items-center justify-end gap-2 border-t border-border pt-3">
+        <Button type="button" variant="ghost" size="sm" disabled={initializing} onClick={onCancel}>
+          取消
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          disabled={
+            !selectedTargetId || !probe?.ok || !probe.gitInstalledRemote || probing || initializing
+          }
+          onClick={() => void handleConfirmBind()}
+        >
+          {initializing ? <Loader2 className="size-3.5 animate-spin" /> : null}
+          {direction === 'remote-to-local' ? '确认关联并拉取代码' : '确认关联'}
+        </Button>
+      </div>
     </div>
   )
 }

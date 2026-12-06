@@ -78,6 +78,6 @@ export function botSettingsPageTitle(page: BotSettingsPage): string {
     case 'sharing':
       return translate('bots.settingsView.sharing', 'Sharing')
     case 'zgfa-cloud-ssh':
-      return '众高云主机 SSH'
+      return '众高云服务器权限'
   }
 }

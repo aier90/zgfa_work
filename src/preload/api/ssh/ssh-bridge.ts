@@ -25,6 +25,7 @@ import type {
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ecs-types'
 import type {
   BotZgfaCloudSshBinding,
+  ProjectCloudDirListResult,
   ProjectCloudGitProbeResult,
   ProjectCloudInitArgs,
   ProjectCloudPullArgs,
@@ -84,6 +85,9 @@ export const sshApi = {
   getProjectCloudBinding: (args: { repoId: string }): Promise<ProjectZgfaCloudBinding | null> =>
     ipcRenderer.invoke('ssh:getProjectCloudBinding', args),
 
+  listProjectCloudBindings: (): Promise<ProjectZgfaCloudBinding[]> =>
+    ipcRenderer.invoke('ssh:listProjectCloudBindings'),
+
   setProjectCloudSyncMode: (args: {
     repoId: string
     syncMode: ProjectCloudSyncMode
@@ -92,6 +96,11 @@ export const sshApi = {
 
   removeProjectCloudBinding: (args: { repoId: string }): Promise<boolean> =>
     ipcRenderer.invoke('ssh:removeProjectCloudBinding', args),
+
+  listProjectCloudDirs: (args: {
+    targetId: string
+    basePath?: string
+  }): Promise<ProjectCloudDirListResult> => ipcRenderer.invoke('ssh:listProjectCloudDirs', args),
 
   probeProjectCloudGit: (args: {
     localPath: string

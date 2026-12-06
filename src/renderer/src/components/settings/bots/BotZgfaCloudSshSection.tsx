@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Server, Check, Cloud, KeyRound, Loader2, RefreshCw, Trash2 } from 'lucide-react'
+import { Cloud, Loader2, RefreshCw, Server } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 import { useZgfaCloudHostPool } from '@/components/ssh/use-zgfa-cloud-host-pool'
 import type { BotSettingsPage } from '@/components/bots/settings-view/bot-settings-place'
 import { SettingsInsetRow } from '@/components/bots/settings-view/BotSettingsRows'
@@ -18,11 +19,11 @@ const PERMISSION_MODES: readonly BotSshPermissionMode[] = ['readonly', 'standard
 function permissionHint(mode: BotSshPermissionMode): string {
   switch (mode) {
     case 'readonly':
-      return '仅允许查日志、看状态等只读排查，禁止写操作与重启'
+      return '只能查看日志与运行状态，禁止修改文件或重启服务'
     case 'standard':
-      return '只读排查自动执行，删除/改配置/重启等高危操作先向你确认'
+      return '看日志自动执行；改配置、删除或重启前先向你确认（推荐）'
     case 'full':
-      return '完全信任Bot，允许直接执行运维、配置修改与部署命令'
+      return '完全信任Bot，允许直接执行运维、改配置与部署上线命令'
   }
 }
 
@@ -42,7 +43,7 @@ export function useBotZgfaCloudSshCount(botId: string): string {
       active = false
     }
   }, [botId])
-  return count > 0 ? `已绑定 ${count} 台` : '未绑定'
+  return count > 0 ? `已开启 ${count} 台` : '未开启'
 }
 
 export function BotZgfaCloudSshAccessRow({
@@ -56,7 +57,7 @@ export function BotZgfaCloudSshAccessRow({
   return (
     <SettingsInsetRow
       icon={<Server />}
-      title="众高云主机 SSH"
+      title="众高云服务器权限"
       value={value}
       page="zgfa-cloud-ssh"
       onOpen={() => open('zgfa-cloud-ssh')}
@@ -64,9 +65,70 @@ export function BotZgfaCloudSshAccessRow({
   )
 }
 
+function BotServerSwitchCard({
+  icon,
+  title,
+  subtitle,
+  binding,
+  busy,
+  importing,
+  onToggle,
+  onPermissionChange
+}: {
+  icon: React.JSX.Element
+  title: string
+  subtitle: string
+  binding: BotZgfaCloudSshBinding | undefined
+  busy: boolean
+  importing: boolean
+  onToggle: (checked: boolean) => void
+  onPermissionChange: (mode: BotSshPermissionMode) => void
+}): React.JSX.Element {
+  return (
+    <div className="space-y-2.5 rounded-lg border border-border bg-card p-3">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+            {icon}
+            <span className="truncate">{title}</span>
+          </div>
+          <div className="truncate text-xs text-muted-foreground">{subtitle}</div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {importing ? <Loader2 className="size-3.5 animate-spin text-muted-foreground" /> : null}
+          <Switch checked={Boolean(binding)} disabled={busy} onCheckedChange={onToggle} />
+        </div>
+      </div>
+      {binding ? (
+        <div className="space-y-1.5 border-t border-border pt-2.5">
+          <div className="flex flex-wrap gap-1.5">
+            {PERMISSION_MODES.map((mode) => (
+              <Button
+                key={mode}
+                type="button"
+                size="sm"
+                variant={binding.permission === mode ? 'default' : 'outline'}
+                disabled={busy}
+                className="h-7 px-2.5 text-xs"
+                onClick={() => onPermissionChange(mode)}
+              >
+                {BOT_SSH_PERMISSION_LABELS[mode]}
+              </Button>
+            ))}
+          </div>
+          <p className="text-[11px] leading-4 text-muted-foreground">
+            {permissionHint(binding.permission)}
+          </p>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
 export function BotZgfaCloudSshSection({ bot }: { bot: Bot }): React.JSX.Element {
   const pool = useZgfaCloudHostPool()
   const [bindings, setBindings] = useState<BotZgfaCloudSshBinding[]>([])
+  const [pendingUpgradeInst, setPendingUpgradeInst] = useState<ZgfaCloudEcsInstance | null>(null)
   const [saving, setSaving] = useState(false)
 
   const loadBindings = useCallback(async () => {
@@ -85,13 +147,13 @@ export function BotZgfaCloudSshSection({ bot }: { bot: Bot }): React.JSX.Element
       setBindings(saved)
       toast.success(toastMsg)
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : '保存众高云主机绑定失败')
+      toast.error(err instanceof Error ? err.message : '保存服务器权限失败')
     } finally {
       setSaving(false)
     }
   }
 
-  const bindTargetId = async (targetId: string, label: string): Promise<void> => {
+  const enableTarget = async (targetId: string, label: string): Promise<void> => {
     if (bindings.some((b) => b.targetId === targetId)) {
       return
     }
@@ -99,16 +161,39 @@ export function BotZgfaCloudSshSection({ bot }: { bot: Bot }): React.JSX.Element
       ...bindings,
       { targetId, permission: 'standard', addedAt: Date.now() }
     ]
-    await commitBindings(next, `已为 ${bot.name} 授权主机「${label}」`)
+    await commitBindings(next, `已允许 ${bot.name} 管理「${label}」`)
   }
 
-  const handleBindCloudInstance = async (instance: ZgfaCloudEcsInstance): Promise<void> => {
+  const disableTarget = async (targetId: string, label: string): Promise<void> => {
+    const next = bindings.filter((b) => b.targetId !== targetId)
+    await commitBindings(next, `已关闭 ${bot.name} 对「${label}」的权限`)
+  }
+
+  const completeEnableCloudInstance = async (instance: ZgfaCloudEcsInstance): Promise<void> => {
+    setPendingUpgradeInst(null)
     const target = await pool.ensureImportedTarget(instance)
     if (!target) {
-      toast.error('未能导入该众高云主机的 SSH 密钥，请查看提示后重试')
+      toast.error('未能获取该众高云服务器的 SSH 密钥，请稍后重试')
       return
     }
-    await bindTargetId(target.id, target.label || instance.instanceName || instance.publicIp)
+    await enableTarget(target.id, target.label || instance.instanceName || instance.publicIp)
+  }
+
+  const handleToggleCloudInstance = (instance: ZgfaCloudEcsInstance, checked: boolean): void => {
+    const imported = pool.findImportedTarget(instance)
+    const label = imported?.label || instance.instanceName || instance.publicIp
+    if (!checked) {
+      setPendingUpgradeInst(null)
+      if (imported) {
+        void disableTarget(imported.id, label)
+      }
+      return
+    }
+    if (!imported && (!instance.hasManagedKey || instance.loginAuth !== 'key')) {
+      setPendingUpgradeInst(instance)
+      return
+    }
+    void completeEnableCloudInstance(instance)
   }
 
   const handlePermissionChange = async (
@@ -116,193 +201,111 @@ export function BotZgfaCloudSshSection({ bot }: { bot: Bot }): React.JSX.Element
     permission: BotSshPermissionMode
   ): Promise<void> => {
     const next = bindings.map((b) => (b.targetId === targetId ? { ...b, permission } : b))
-    await commitBindings(next, `已更新权限为「${BOT_SSH_PERMISSION_LABELS[permission]}」`)
+    await commitBindings(next, `已切换为「${BOT_SSH_PERMISSION_LABELS[permission]}」`)
   }
 
-  const handleUnbind = async (targetId: string): Promise<void> => {
-    const next = bindings.filter((b) => b.targetId !== targetId)
-    await commitBindings(next, '已解除主机 SSH 授权')
-  }
-
-  const boundIds = new Set(bindings.map((b) => b.targetId))
-  const unboundCustomTargets = pool.targets.filter(
-    (t) => !boundIds.has(t.id) && !pool.cloudInstances.some((inst) => pool.findImportedTarget(inst)?.id === t.id)
+  const bindingByTargetId = new Map(bindings.map((b) => [b.targetId, b]))
+  const customTargets = pool.targets.filter(
+    (t) => !pool.cloudInstances.some((inst) => pool.findImportedTarget(inst)?.id === t.id)
   )
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-lg border border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
-        Bot 默认运行在本机且<strong className="text-foreground">没有任何服务器权限</strong>。仅在此处勾选关联众高云主机（或自定义 SSH 密钥主机）后，该 Bot 才会获得对应主机的 SSH 运维能力。
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs leading-5 text-muted-foreground">
+          默认不开启任何服务器权限。打开哪台机器的开关，{bot.name} 就能帮你运维哪台机器。
+        </p>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="h-7 shrink-0 px-2 text-xs"
+          disabled={pool.loading}
+          onClick={() => void pool.refresh()}
+        >
+          <RefreshCw className={pool.loading ? 'size-3 animate-spin' : 'size-3'} />
+          刷新
+        </Button>
       </div>
 
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <h4 className="text-xs font-semibold text-foreground">
-            已授权主机（{bindings.length}）
-          </h4>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            disabled={pool.loading}
-            onClick={() => void pool.refresh()}
-          >
-            <RefreshCw className={pool.loading ? 'size-3.5 animate-spin' : 'size-3.5'} />
-            刷新列表
-          </Button>
-        </div>
+      {pool.cloudError ? <p className="text-xs text-muted-foreground">{pool.cloudError}</p> : null}
 
-        {bindings.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-border px-3 py-4 text-center text-xs text-muted-foreground">
-            尚未绑定任何主机，可在下方一键勾选众高云服务器。
+      {pendingUpgradeInst ? (
+        <div className="space-y-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
+          <div className="font-medium text-foreground">
+            为「{pendingUpgradeInst.instanceName || pendingUpgradeInst.publicIp}」开启安全 SSH 密钥
+          </div>
+          <p className="text-muted-foreground">
+            该服务器当前为密码登录。开启密钥模式约需 1 分钟，不影响线上业务运行，完成后即可授权给 Bot。
           </p>
-        ) : (
-          <div className="space-y-2">
-            {bindings.map((binding) => {
-              const target = pool.targets.find((t) => t.id === binding.targetId)
-              const title = target?.label || target?.host || binding.targetId
-              const subtitle = target
-                ? `${target.username || 'root'}@${target.host}:${target.port || 22}`
-                : '主机配置未找到'
-              return (
-                <div
-                  key={binding.targetId}
-                  className="space-y-2.5 rounded-lg border border-border bg-card p-3"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-                        <KeyRound className="size-3.5 shrink-0 text-muted-foreground" />
-                        <span className="truncate">{title}</span>
-                      </div>
-                      <div className="truncate text-xs text-muted-foreground">{subtitle}</div>
-                    </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      disabled={saving}
-                      aria-label="解除授权"
-                      onClick={() => void handleUnbind(binding.targetId)}
-                    >
-                      <Trash2 className="size-3.5 text-destructive" />
-                    </Button>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {PERMISSION_MODES.map((mode) => (
-                      <Button
-                        key={mode}
-                        type="button"
-                        size="sm"
-                        variant={binding.permission === mode ? 'default' : 'outline'}
-                        disabled={saving}
-                        className="h-7 px-2.5 text-xs"
-                        onClick={() => void handlePermissionChange(binding.targetId, mode)}
-                      >
-                        {BOT_SSH_PERMISSION_LABELS[mode]}
-                      </Button>
-                    ))}
-                  </div>
-                  <p className="text-[11px] leading-4 text-muted-foreground">
-                    {permissionHint(binding.permission)}
-                  </p>
-                </div>
-              )
-            })}
+          <div className="flex gap-2">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => void completeEnableCloudInstance(pendingUpgradeInst)}
+            >
+              确认开启并授权
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setPendingUpgradeInst(null)}
+            >
+              取消
+            </Button>
           </div>
-        )}
-      </section>
-
-      <section className="space-y-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-          <Cloud className="size-3.5 text-muted-foreground" />
-          <span>一键关联众高云主机</span>
         </div>
-        {pool.cloudError ? (
-          <p className="text-xs text-muted-foreground">{pool.cloudError}</p>
-        ) : pool.cloudInstances.length === 0 && !pool.loading ? (
-          <p className="text-xs text-muted-foreground">当前众高账号下暂无可关联的 Linux 云主机。</p>
-        ) : (
-          <div className="space-y-1.5">
-            {pool.cloudInstances.map((inst) => {
-              const imported = pool.findImportedTarget(inst)
-              const isBound = Boolean(imported && boundIds.has(imported.id))
-              const busy = pool.importingId === inst.id || saving
-              return (
-                <div
-                  key={inst.id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-medium text-foreground">
-                      {inst.instanceName || `众高云 #${inst.id}`}
-                    </div>
-                    <div className="truncate text-[11px] text-muted-foreground">
-                      {inst.publicIp || inst.privateIp} · {inst.regionName || '众高云'} ·{' '}
-                      {inst.loginAuth === 'key' ? 'SSH 密钥' : '自动升级为密钥'}
-                    </div>
-                  </div>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant={isBound ? 'secondary' : 'outline'}
-                    disabled={isBound || busy}
-                    className="h-7 shrink-0 px-2.5 text-xs"
-                    onClick={() => void handleBindCloudInstance(inst)}
-                  >
-                    {busy ? (
-                      <Loader2 className="size-3 animate-spin" />
-                    ) : isBound ? (
-                      <>
-                        <Check className="size-3" />
-                        已绑定
-                      </>
-                    ) : (
-                      '一键绑定'
-                    )}
-                  </Button>
-                </div>
-              )
-            })}
-          </div>
-        )}
-      </section>
-
-      {unboundCustomTargets.length > 0 ? (
-        <section className="space-y-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-            <Server className="size-3.5 text-muted-foreground" />
-            <span>本机已保存的其他 SSH 密钥主机</span>
-          </div>
-          <div className="space-y-1.5">
-            {unboundCustomTargets.map((target) => (
-              <div
-                key={target.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2"
-              >
-                <div className="min-w-0">
-                  <div className="truncate text-xs font-medium text-foreground">
-                    {target.label || target.host}
-                  </div>
-                  <div className="truncate text-[11px] text-muted-foreground">
-                    {target.username || 'root'}@{target.host}:{target.port || 22}
-                  </div>
-                </div>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  disabled={saving}
-                  className="h-7 shrink-0 px-2.5 text-xs"
-                  onClick={() => void bindTargetId(target.id, target.label || target.host)}
-                >
-                  绑定
-                </Button>
-              </div>
-            ))}
-          </div>
-        </section>
       ) : null}
+
+      {!pool.loading && pool.cloudInstances.length === 0 && customTargets.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-border px-3 py-5 text-center text-xs text-muted-foreground">
+          暂无可用的众高云 Linux 服务器，请确认已登录众高账号。
+        </p>
+      ) : (
+        <div className="space-y-2">
+          {pool.cloudInstances.map((inst) => {
+            const imported = pool.findImportedTarget(inst)
+            const binding = imported ? bindingByTargetId.get(imported.id) : undefined
+            return (
+              <BotServerSwitchCard
+                key={inst.id}
+                icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
+                title={inst.instanceName || `众高云 #${inst.id}`}
+                subtitle={`${inst.publicIp || inst.privateIp} · ${inst.regionName || '众高云'}`}
+                binding={binding}
+                busy={pool.importingId === inst.id || saving}
+                importing={pool.importingId === inst.id}
+                onToggle={(checked) => handleToggleCloudInstance(inst, checked)}
+                onPermissionChange={(mode) =>
+                  binding ? void handlePermissionChange(binding.targetId, mode) : undefined
+                }
+              />
+            )
+          })}
+          {customTargets.map((target) => {
+            const binding = bindingByTargetId.get(target.id)
+            const label = target.label || target.host
+            return (
+              <BotServerSwitchCard
+                key={target.id}
+                icon={<Server className="size-3.5 shrink-0 text-muted-foreground" />}
+                title={label}
+                subtitle={`${target.username || 'root'}@${target.host}:${target.port || 22}`}
+                binding={binding}
+                busy={saving}
+                importing={false}
+                onToggle={(checked) =>
+                  checked ? void enableTarget(target.id, label) : void disableTarget(target.id, label)
+                }
+                onPermissionChange={(mode) =>
+                  binding ? void handlePermissionChange(binding.targetId, mode) : undefined
+                }
+              />
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
