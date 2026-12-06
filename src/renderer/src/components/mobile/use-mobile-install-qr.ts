@@ -18,9 +18,9 @@ export function useMobileInstallQr(
 ): string | null {
   const [installQrUrl, setInstallQrUrl] = useState<string | null>(null)
 
-  // Generate only during the flow and hide stale platform images while their replacement renders.
+  // Generate on both setup flow and connected view so users can scan to download the app anytime.
   useEffect(() => {
-    if (stage !== 'flow') {
+    if (stage !== 'flow' && stage !== 'paired') {
       return
     }
     setInstallQrUrl(null)

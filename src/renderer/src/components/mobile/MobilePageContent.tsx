@@ -117,6 +117,12 @@ export function MobilePageContent({
           ) : stage === 'paired' ? (
             <HeroPaired
               devices={devices}
+              platform={platform}
+              onPlatformChange={setPlatform}
+              installQrUrl={installQrUrl}
+              installCopy={getInstallCopy(platform, t)}
+              onOpenInstallUrl={openInstallUrl}
+              onCopyInstallUrl={copyInstallUrl}
               onPairAnother={pairAnotherDevice}
               onRevoke={(id) => revokeDevice(id)}
               revokingDeviceIds={revokingDeviceIds}
