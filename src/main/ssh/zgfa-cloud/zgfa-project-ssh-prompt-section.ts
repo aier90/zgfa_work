@@ -76,7 +76,7 @@ export async function buildProjectZgfaCloudPromptForDirectory(
     `当前项目已关联众高云服务器 **${target.label || target.host}**（\`${userHost}:${port}\`），云端目录为 \`${binding.remotePath}\`，Git 远端名 \`${CLOUD_REMOTE_NAME}\`，默认同步分支 \`${binding.branch}\`。`,
     `- 同步模式：${modeNote}`,
     `- 拉取云端最新代码：\`git pull ${CLOUD_REMOTE_NAME} ${binding.branch}\``,
-    `- 推送代码到云端：先检查云端工作区是否干净（\`${sshCmd} "git -C ${qRemote} status --porcelain"\`）；若云端干净则直接执行 \`git push ${CLOUD_REMOTE_NAME} ${binding.branch}\`（云端已启用 \`receive.denyCurrentBranch=updateInstead\`，推送后云端工作目录自动更新）；若云端存在未提交修改，必须先告知用户并征得同意再处理，严禁静默覆盖。`,
+    `- 推送代码到云端：先检查云端工作区是否干净（\`${sshCmd} "git -c safe.directory=${qRemote} -C ${qRemote} status --porcelain"\`）；若云端干净则直接执行 \`git push ${CLOUD_REMOTE_NAME} ${binding.branch}\`（云端已启用 \`receive.denyCurrentBranch=updateInstead\`，推送后云端工作目录自动更新）；若云端存在未提交修改，必须先告知用户并征得同意再处理，严禁静默覆盖。`,
     `- 云端只读排查/查看日志：\`${sshCmd} "<command>"\`（严禁读取或泄露私钥内容，严禁覆盖云端 \`.env\` 环境配置文件）。`
   ].join('\n')
 }

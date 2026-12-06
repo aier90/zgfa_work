@@ -132,17 +132,18 @@ export async function probeProjectCloudGit(
   }
 
   const q = shellQuotePosix(safeRemote)
+  const g = `git -c safe.directory=${q} -C ${q}`
   const probeScript = [
     'if command -v git >/dev/null 2>&1; then echo "GIT_OK=1"; else echo "GIT_OK=0"; fi',
     `if [ -d ${q} ]; then echo "DIR_OK=1"; else echo "DIR_OK=0"; fi`,
     `if [ -d ${q} ]; then`,
-    `  CNT=$(find ${q} -maxdepth 1 -mindepth 1 ! -name .git 2>/dev/null | head -n 1 | wc -l)`,
+    `  CNT=$(find ${q} -maxdepth 1 -mindepth 1 ! -name .git ! -name .user.ini 2>/dev/null | head -n 1 | wc -l)`,
     '  echo "HAS_FILES=$CNT"',
-    `  if git -C ${q} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
+    `  if ${g} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
     '    echo "IS_GIT=1"',
-    `    echo "BRANCH=$(git -C ${q} symbolic-ref --short HEAD 2>/dev/null || true)"`,
-    `    echo "HEAD=$(git -C ${q} rev-parse --short HEAD 2>/dev/null || true)"`,
-    `    echo "DIRTY=$(git -C ${q} status --porcelain 2>/dev/null | wc -l)"`,
+    `    echo "BRANCH=$(${g} symbolic-ref --short HEAD 2>/dev/null || true)"`,
+    `    echo "HEAD=$(${g} rev-parse --short HEAD 2>/dev/null || true)"`,
+    `    echo "DIRTY=$(${g} status --porcelain 2>/dev/null | wc -l)"`,
     '  else echo "IS_GIT=0"; fi',
     'else echo "HAS_FILES=0"; echo "IS_GIT=0"; fi'
   ].join('\n')

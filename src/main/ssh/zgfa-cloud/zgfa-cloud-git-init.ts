@@ -24,10 +24,11 @@ import {
 } from './zgfa-cloud-git-probe'
 
 const DEFAULT_GITIGNORE = [
-  '# 众高AI工作台自动生成的默认忽略规则（保护环境密钥与运行产物）',
+  '# 众高AI工作台自动生成的默认忽略规则（保护环境密钥、宝塔配置与运行产物）',
   '.env',
   '.env.*',
   '!.env.example',
+  '.user.ini',
   'node_modules/',
   'vendor/',
   'dist/',
@@ -39,6 +40,11 @@ const DEFAULT_GITIGNORE = [
   'Thumbs.db',
   ''
 ].join('\n')
+
+function remoteSafeDirectoryLine(qPath: string): string {
+  // BaoTa /web folders are often owned by www:www while SSH logs in as root; register safe.directory once.
+  return `git config --global --get-all safe.directory 2>/dev/null | grep -Fxq -- ${qPath} || git config --global --add safe.directory ${qPath}`
+}
 
 async function initLocalGitWithBranch(
   localPath: string,
@@ -97,24 +103,42 @@ async function initLocalToRemote(
     branch = bRes.stdout.trim()
   }
   const qPath = shellQuotePosix(safeRemote)
+  const qBranch = shellQuotePosix(branch)
   const qRef = shellQuotePosix(`refs/heads/${branch}`)
+  const g = `git -c safe.directory=${qPath} -C ${qPath}`
   const prepScript = [
     'set -e',
     `mkdir -p ${qPath}`,
-    `if ! git -C ${qPath} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
-    `  git -C ${qPath} init`,
-    `  git -C ${qPath} symbolic-ref HEAD ${qRef}`,
+    remoteSafeDirectoryLine(qPath),
+    `if ! ${g} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
+    `  ${g} init`,
+    `  ${g} symbolic-ref HEAD ${qRef}`,
     'fi',
-    `git -C ${qPath} config receive.denyCurrentBranch updateInstead`,
-    `git -C ${qPath} config user.name >/dev/null 2>&1 || git -C ${qPath} config user.name "众高AI工作台"`,
-    `git -C ${qPath} config user.email >/dev/null 2>&1 || git -C ${qPath} config user.email "workbench@zgfa.com"`
+    `${g} config receive.denyCurrentBranch updateInstead`,
+    `${g} config user.name >/dev/null 2>&1 || ${g} config user.name "众高AI工作台"`,
+    `${g} config user.email >/dev/null 2>&1 || ${g} config user.email "workbench@zgfa.com"`,
+    // If remote already has untracked/dirty files, snapshot them safely onto a backup branch so atomic push never fails.
+    `if [ -n "$(${g} status --porcelain 2>/dev/null)" ]; then`,
+    `  [ -f ${qPath}/.gitignore ] || printf '%s' ${shellQuotePosix(DEFAULT_GITIGNORE)} > ${qPath}/.gitignore`,
+    `  ${g} checkout -B zgfa-remote-backup`,
+    `  ${g} add -A`,
+    `  ${g} commit --allow-empty -m "backup: snapshot before local-to-remote init via 众高AI工作台"`,
+    '  echo "HAD_REMOTE_SNAPSHOT=1"',
+    'else',
+    '  echo "HAD_REMOTE_SNAPSHOT=0"',
+    'fi'
   ].join('\n')
-  const prepRes = await runRemoteSshCommand(target, prepScript)
+  const prepRes = await runRemoteSshCommand(target, prepScript, { timeoutMs: 90_000 })
   if (prepRes.code !== 0) {
     return { ok: false, code: 'remote_init_failed', message: `云端 Git 初始化失败：${prepRes.stderr.trim()}` }
   }
+  const hadRemoteSnapshot = prepRes.stdout.includes('HAD_REMOTE_SNAPSHOT=1')
   await ensureLocalCloudRemote(args.localPath, buildSshGitRemoteUrl(target, safeRemote), target)
-  const pushRes = await runLocalGit(args.localPath, ['push', '-u', CLOUD_REMOTE_NAME, branch], {
+
+  const pushArgs = hadRemoteSnapshot
+    ? ['push', '-f', '-u', CLOUD_REMOTE_NAME, `${branch}:refs/heads/zgfa-incoming`]
+    : ['push', '-u', CLOUD_REMOTE_NAME, branch]
+  const pushRes = await runLocalGit(args.localPath, pushArgs, {
     target,
     timeoutMs: 120_000
   })
@@ -124,6 +148,18 @@ async function initLocalToRemote(
       code: 'push_failed',
       message: `首次推送到云端失败：${pushRes.stderr.trim() || pushRes.stdout.trim()}`
     }
+  }
+  if (hadRemoteSnapshot) {
+    const switchScript = [
+      'set -e',
+      `${g} checkout -f -B ${qBranch} refs/heads/zgfa-incoming`,
+      `${g} branch -D zgfa-incoming >/dev/null 2>&1 || true`
+    ].join('\n')
+    const swRes = await runRemoteSshCommand(target, switchScript)
+    if (swRes.code !== 0) {
+      return { ok: false, code: 'remote_checkout_failed', message: `更新云端工作目录失败：${swRes.stderr.trim()}` }
+    }
+    await runLocalGit(args.localPath, ['branch', `--set-upstream-to=${CLOUD_REMOTE_NAME}/${branch}`, branch])
   }
   return { ok: true, branch }
 }
@@ -136,21 +172,26 @@ async function initRemoteToLocal(
 ): Promise<{ ok: true; branch: string } | { ok: false; code: string; message: string }> {
   let branch = initialBranch
   const qPath = shellQuotePosix(safeRemote)
+  const qBranch = shellQuotePosix(branch)
   const qRef = shellQuotePosix(`refs/heads/${branch}`)
+  const g = `git -c safe.directory=${qPath} -C ${qPath}`
   const remotePrep = [
     'set -e',
     `mkdir -p ${qPath}`,
-    `if ! git -C ${qPath} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
-    `  git -C ${qPath} init`,
-    `  git -C ${qPath} symbolic-ref HEAD ${qRef}`,
-    `  [ -f ${qPath}/.gitignore ] || printf '%s' ${shellQuotePosix(DEFAULT_GITIGNORE)} > ${qPath}/.gitignore`,
-    `  git -C ${qPath} config user.name "众高AI工作台"`,
-    `  git -C ${qPath} config user.email "workbench@zgfa.com"`,
-    `  git -C ${qPath} add -A`,
-    `  git -C ${qPath} commit --allow-empty -m "chore: initialize cloud git repo via 众高AI工作台"`,
+    remoteSafeDirectoryLine(qPath),
+    `if ! ${g} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
+    `  ${g} init`,
+    `  ${g} symbolic-ref HEAD ${qRef}`,
     'fi',
-    `git -C ${qPath} config receive.denyCurrentBranch updateInstead`,
-    `git -C ${qPath} symbolic-ref --short HEAD`
+    `${g} config user.name >/dev/null 2>&1 || ${g} config user.name "众高AI工作台"`,
+    `${g} config user.email >/dev/null 2>&1 || ${g} config user.email "workbench@zgfa.com"`,
+    `if ! ${g} rev-parse --verify HEAD >/dev/null 2>&1; then`,
+    `  [ -f ${qPath}/.gitignore ] || printf '%s' ${shellQuotePosix(DEFAULT_GITIGNORE)} > ${qPath}/.gitignore`,
+    `  ${g} add -A`,
+    `  ${g} commit --allow-empty -m "chore: initialize cloud git repo via 众高AI工作台"`,
+    'fi',
+    `${g} config receive.denyCurrentBranch updateInstead`,
+    `${g} symbolic-ref --short HEAD 2>/dev/null || echo ${qBranch}`
   ].join('\n')
   const prepRes = await runRemoteSshCommand(target, remotePrep, { timeoutMs: 90_000 })
   if (prepRes.code !== 0) {

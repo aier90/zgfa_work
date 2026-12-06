@@ -1705,10 +1705,10 @@
     "protocolBlockScreen": {
       "backToHosts": "返回主机列表",
       "getVersion": "获取 众高AI工作台 {{version}}",
-      "mobileTooOldAppStore": "此主机需要更新版本的 众高AI工作台 Mobile。请从 App Store 更新 众高AI工作台 Mobile，然后重新连接此主机",
+      "mobileTooOldAppStore": "此主机需要更新版本的众高AI工作台手机版。请前往 m.zgfa.com/download/android 下载最新版后重新连接",
       "mobileTooOldGooglePlay": "此主机需要更新版本的 众高AI工作台 Mobile。请从 Google Play 更新 众高AI工作台 Mobile，然后重新连接此主机",
       "mobileTooOldGitHubReleases": "此主机需要更新版本的 众高AI工作台 Mobile。请从 GitHub Releases 更新 众高AI工作台 Mobile，然后重新连接此主机",
-      "openAppStore": "打开 App Store",
+      "openAppStore": "下载最新版",
       "openGooglePlay": "打开 Google Play",
       "openGitHubReleases": "打开 GitHub Releases",
       "refreshRecoveryNote": "如果仍显示此消息，请移除此主机并重新配对",
@@ -1717,7 +1717,7 @@
       "refreshWorkspaceTitle": "刷新移动端工作区",
       "updateMobileTitle": "更新 众高AI工作台 Mobile",
       "updateRecoveryNote": "已经更新？请返回“主机”并刷新连接。如果仍显示此消息，请移除此主机并重新配对",
-      "workspaceNeedsUpdateAppStore": "此主机的移动端工作区需要更新版本的 众高AI工作台 Mobile。请从 App Store 更新 众高AI工作台 Mobile，然后重新连接此主机",
+      "workspaceNeedsUpdateAppStore": "此主机的移动端工作区需要更新版本的众高AI工作台手机版。请前往 m.zgfa.com/download/android 下载最新版后重新连接",
       "workspaceNeedsUpdateGooglePlay": "此主机的移动端工作区需要更新版本的 众高AI工作台 Mobile。请从 Google Play 更新 众高AI工作台 Mobile，然后重新连接此主机",
       "workspaceNeedsUpdateGitHubReleases": "此主机的移动端工作区需要更新版本的 众高AI工作台 Mobile。请从 GitHub Releases 更新 众高AI工作台 Mobile，然后重新连接此主机"
     },

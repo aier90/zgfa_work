@@ -20,7 +20,7 @@ function isProtectedPath(relPosix: string): boolean {
     return true
   }
   const base = parts.at(-1) ?? ''
-  return base === '.env' || (base.startsWith('.env.') && base !== '.env.example')
+  return base === '.env' || base === '.user.ini' || (base.startsWith('.env.') && base !== '.env.example')
 }
 
 function buildTarHeader(name: string, size: number, mtimeSec: number): Buffer {

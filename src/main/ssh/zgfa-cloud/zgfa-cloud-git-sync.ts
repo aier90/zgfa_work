@@ -49,7 +49,8 @@ export async function pushProjectToCloud(args: ProjectCloudPushArgs): Promise<Pr
   }
 
   const qPath = shellQuotePosix(binding.remotePath)
-  const dirtyCheck = await runRemoteSshCommand(target, `git -C ${qPath} status --porcelain`)
+  const g = `git -c safe.directory=${qPath} -C ${qPath}`
+  const dirtyCheck = await runRemoteSshCommand(target, `${g} status --porcelain`)
   if (dirtyCheck.code !== 0) {
     return { ok: false, code: 'ssh_error', message: `检测云端 Git 状态失败：${dirtyCheck.stderr.trim()}` }
   }
@@ -63,14 +64,14 @@ export async function pushProjectToCloud(args: ProjectCloudPushArgs): Promise<Pr
         remoteDirtyFiles: dirtyFiles.slice(0, 20)
       }
     }
-    const backupScript = `git -C ${qPath} stash push -u -m "zgfa-backup-$(date +%Y%m%d-%H%M%S)"`
+    const backupScript = `${g} stash push -u -m "zgfa-backup-$(date +%Y%m%d-%H%M%S)"`
     const backupRes = await runRemoteSshCommand(target, backupScript)
     if (backupRes.code !== 0) {
       return { ok: false, code: 'remote_backup_failed', message: `备份云端改动失败：${backupRes.stderr.trim()}` }
     }
   }
 
-  await runRemoteSshCommand(target, `git -C ${qPath} config receive.denyCurrentBranch updateInstead`)
+  await runRemoteSshCommand(target, `${g} config receive.denyCurrentBranch updateInstead`)
   await ensureLocalCloudRemote(binding.localPath, buildSshGitRemoteUrl(target, binding.remotePath), target)
   const pushRes = await runLocalGit(binding.localPath, ['push', CLOUD_REMOTE_NAME, binding.branch], {
     target,
@@ -110,17 +111,18 @@ export async function pullProjectFromCloud(args: ProjectCloudPullArgs): Promise<
   }
 
   const qPath = shellQuotePosix(binding.remotePath)
-  const dirtyCheck = await runRemoteSshCommand(target, `git -C ${qPath} status --porcelain`)
+  const g = `git -c safe.directory=${qPath} -C ${qPath}`
+  const dirtyCheck = await runRemoteSshCommand(target, `${g} status --porcelain`)
   if (dirtyCheck.code !== 0) {
     return { ok: false, code: 'ssh_error', message: `检测云端状态失败：${dirtyCheck.stderr.trim()}` }
   }
   const dirtyFiles = dirtyCheck.stdout.split('\n').map((l) => l.trim()).filter(Boolean)
   if (dirtyFiles.length > 0 && args.commitRemoteChanges) {
     const commitRemote = [
-      `git -C ${qPath} config user.name >/dev/null 2>&1 || git -C ${qPath} config user.name "众高AI工作台"`,
-      `git -C ${qPath} config user.email >/dev/null 2>&1 || git -C ${qPath} config user.email "workbench@zgfa.com"`,
-      `git -C ${qPath} add -A`,
-      `git -C ${qPath} commit -m "chore: sync remote changes via 众高AI工作台"`
+      `${g} config user.name >/dev/null 2>&1 || ${g} config user.name "众高AI工作台"`,
+      `${g} config user.email >/dev/null 2>&1 || ${g} config user.email "workbench@zgfa.com"`,
+      `${g} add -A`,
+      `${g} commit -m "chore: sync remote changes via 众高AI工作台"`
     ].join('\n')
     const cRes = await runRemoteSshCommand(target, commitRemote)
     if (cRes.code !== 0) {
