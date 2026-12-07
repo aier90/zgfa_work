@@ -7,6 +7,12 @@ import type {
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
 import { ensureZgfaCloudTargetKeyReady } from './zgfa-cloud-key-autofetch'
 import {
+  buildRemoteProjectScanScript,
+  collectLocalProjectFingerprint,
+  matchRemoteProjectCandidates,
+  parseRemoteProjectScanOutput
+} from './zgfa-cloud-project-matcher'
+import {
   assertSafeRemotePath,
   buildGitSshCommand,
   runLocalGit,
@@ -71,36 +77,39 @@ export async function readLocalGitHead(localPath: string): Promise<string | null
 
 export async function listRemoteProjectDirs(
   targetId: string,
-  preferredBase?: string
+  preferredBase?: string,
+  localPath?: string,
+  projectName?: string
 ): Promise<ProjectCloudDirListResult> {
   const target = resolveCloudSshTarget(targetId)
   if (!target) {
     return { ok: false, message: '未找到对应的众高云主机配置' }
   }
-  const trimmedBase = preferredBase?.trim() ?? ''
-  const script = trimmedBase
-    ? [
-        `BASE=${shellQuotePosix(trimmedBase)}`,
-        'echo "BASE=$BASE"',
-        'if [ -d "$BASE" ]; then find "$BASE" -maxdepth 1 -mindepth 1 -type d ! -name ".*" 2>/dev/null | sort | head -n 60; fi'
-      ].join('\n')
-    : [
-        'if [ -d /www/wwwroot ]; then BASE=/www/wwwroot; else BASE="$HOME"; fi',
-        'echo "BASE=$BASE"',
-        'if [ -d "$BASE" ]; then find "$BASE" -maxdepth 1 -mindepth 1 -type d ! -name ".*" 2>/dev/null | sort | head -n 60; fi'
-      ].join('\n')
-  const res = await runRemoteSshCommand(target, script, { timeoutMs: 20_000 })
+  const scanScript = buildRemoteProjectScanScript(preferredBase)
+  const [res, localFingerprint] = await Promise.all([
+    runRemoteSshCommand(target, scanScript, { timeoutMs: 25_000 }),
+    localPath?.trim()
+      ? collectLocalProjectFingerprint(localPath.trim(), projectName)
+      : Promise.resolve(null)
+  ])
   if (res.code !== 0) {
     return {
       ok: false,
       message: `读取云端目录失败：${res.stderr.trim() || '请检查主机连接状态'}`
     }
   }
-  const lines = res.stdout.split('\n').map((l) => l.trim()).filter(Boolean)
-  const baseLine = lines.find((l) => l.startsWith('BASE='))
-  const basePath = baseLine ? baseLine.slice(5).trim() || '/www/wwwroot' : '/www/wwwroot'
-  const dirs = lines.filter((l) => !l.startsWith('BASE=') && l.startsWith('/'))
-  return { ok: true, basePath, dirs }
+  const { basePath, candidates } = parseRemoteProjectScanOutput(res.stdout)
+  const dirs = candidates.map((c) => c.path)
+  const matches = localFingerprint
+    ? matchRemoteProjectCandidates(localFingerprint, candidates)
+    : []
+  return {
+    ok: true,
+    basePath,
+    dirs,
+    localHasFiles: localFingerprint ? !localFingerprint.isEmpty : undefined,
+    matches
+  }
 }
 
 export async function probeProjectCloudGit(
@@ -136,6 +145,8 @@ export async function probeProjectCloudGit(
   const q = shellQuotePosix(safeRemote)
   const g = `git -c safe.directory=${q} -C ${q}`
   const probeScript = [
+    'PATH="$PATH:/usr/local/bin:/usr/bin:/bin"',
+    'export PATH',
     'if command -v git >/dev/null 2>&1; then echo "GIT_OK=1"; else echo "GIT_OK=0"; fi',
     `if [ -d ${q} ]; then echo "DIR_OK=1"; else echo "DIR_OK=0"; fi`,
     `if [ -d ${q} ]; then`,

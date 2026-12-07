@@ -100,6 +100,8 @@ export const sshApi = {
   listProjectCloudDirs: (args: {
     targetId: string
     basePath?: string
+    localPath?: string
+    projectName?: string
   }): Promise<ProjectCloudDirListResult> => ipcRenderer.invoke('ssh:listProjectCloudDirs', args),
 
   probeProjectCloudGit: (args: {

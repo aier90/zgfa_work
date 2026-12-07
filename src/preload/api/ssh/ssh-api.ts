@@ -60,6 +60,8 @@ export type SshApi = {
   listProjectCloudDirs: (args: {
     targetId: string
     basePath?: string
+    localPath?: string
+    projectName?: string
   }) => Promise<ProjectCloudDirListResult>
   probeProjectCloudGit: (args: {
     localPath: string

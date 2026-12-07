@@ -42,11 +42,25 @@ export type ProjectCloudGitProbeResult =
       message: string
     }
 
+export type ProjectCloudMatchConfidence = 'high' | 'medium'
+
+export type ProjectCloudDirMatch = {
+  path: string
+  confidence: ProjectCloudMatchConfidence
+  score: number
+  reasons: string[]
+  domains?: string[]
+  packageName?: string | null
+  htmlTitle?: string | null
+}
+
 export type ProjectCloudDirListResult =
   | {
       ok: true
       basePath: string
       dirs: string[]
+      localHasFiles?: boolean
+      matches?: ProjectCloudDirMatch[]
     }
   | {
       ok: false

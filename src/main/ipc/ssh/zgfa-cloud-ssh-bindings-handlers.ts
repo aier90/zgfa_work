@@ -87,11 +87,20 @@ export function registerZgfaCloudSshBindingHandlers(handle: RegisterSshRequest):
     return removed
   })
 
-  handle('ssh:listProjectCloudDirs', (args: { targetId?: unknown; basePath?: unknown }) =>
-    listRemoteProjectDirs(
-      String(args?.targetId ?? ''),
-      typeof args?.basePath === 'string' ? args.basePath : undefined
-    )
+  handle(
+    'ssh:listProjectCloudDirs',
+    (args: {
+      targetId?: unknown
+      basePath?: unknown
+      localPath?: unknown
+      projectName?: unknown
+    }) =>
+      listRemoteProjectDirs(
+        String(args?.targetId ?? ''),
+        typeof args?.basePath === 'string' ? args.basePath : undefined,
+        typeof args?.localPath === 'string' ? args.localPath : undefined,
+        typeof args?.projectName === 'string' ? args.projectName : undefined
+      )
   )
 
   handle(
