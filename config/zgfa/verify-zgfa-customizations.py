@@ -257,6 +257,28 @@ def main() -> int:
         ['完全信任（完全信任Bot）'],
         'Bot SSH full-trust label must preserve exact approved copy',
     )
+    for rel_path in [
+        'src/main/github/client/fetch/orca-star.ts',
+        'src/renderer/src/components/star-nag/StarNagToastHost.tsx',
+        'src/renderer/src/components/star-nag/StarNagCard.tsx',
+        'src/renderer/src/components/onboarding/landing/Landing.tsx',
+        'src/renderer/src/components/settings/general/GeneralSupportSection.tsx',
+        'src/renderer/src/components/sidebar/sidebar-feedback/SidebarFeedbackDialog.tsx',
+        'src/renderer/src/components/terminal-pane/errors/TerminalErrorToast.tsx',
+        'src/renderer/src/components/github-project/view/ProjectViewStates.tsx',
+        'src/renderer/src/components/stats/ShareUsageButton.tsx',
+        'src/renderer/src/components/stats/share-card-utils.tsx',
+    ]:
+        forbid(
+            rel_path,
+            ['stablyai/orca'],
+            'user-facing GitHub Star / Issues / Share links must target aier90/zgfa_work',
+        )
+        require(
+            rel_path,
+            ['aier90/zgfa_work'],
+            'user-facing GitHub Star / Issues / Share links must target aier90/zgfa_work',
+        )
     icon_path = ROOT / 'mobile/assets/icon.png'
     if icon_path.is_file():
         hdr = icon_path.read_bytes()[:26]

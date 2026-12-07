@@ -95,6 +95,16 @@ jobs:
             /src/main/updater/releases/updater-release-readiness.ts
             /src/main/updater/releases/updater-changelog.ts
             /src/main/updater/nudges/nudge-campaign.ts
+            /src/main/github/client/fetch/orca-star.ts
+            /src/renderer/src/components/star-nag/StarNagToastHost.tsx
+            /src/renderer/src/components/star-nag/StarNagCard.tsx
+            /src/renderer/src/components/onboarding/landing/Landing.tsx
+            /src/renderer/src/components/settings/general/GeneralSupportSection.tsx
+            /src/renderer/src/components/sidebar/sidebar-feedback/SidebarFeedbackDialog.tsx
+            /src/renderer/src/components/terminal-pane/errors/TerminalErrorToast.tsx
+            /src/renderer/src/components/github-project/view/ProjectViewStates.tsx
+            /src/renderer/src/components/stats/ShareUsageButton.tsx
+            /src/renderer/src/components/stats/share-card-utils.tsx
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
