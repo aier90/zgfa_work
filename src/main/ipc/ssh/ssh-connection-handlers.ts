@@ -18,7 +18,10 @@ import {
   isSshCredentialDeclined
 } from '../../ssh/authentication/ssh-credential-decline'
 import { isAuthError } from '../../ssh/connection/reconnect/ssh-reconnect-error-classification'
-import { ensureZgfaCloudTargetKeyReady } from '../../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
+import {
+  ensureZgfaCloudTargetKeyReady,
+  refreshZgfaCloudTargetKey
+} from '../../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
 
 export function registerSshConnectionHandlers(handle: RegisterSshRequest): void {
   setSshTargetRegistryHandlers({
@@ -82,8 +85,8 @@ export function registerSshConnectionHandlers(handle: RegisterSshRequest): void 
         if (!isAuthError(err)) {
           throw err
         }
-        const refreshed = await ensureZgfaCloudTargetKeyReady(target, { forceRefresh: true })
-        if (!refreshed.identityFile) {
+        const refreshed = await refreshZgfaCloudTargetKey(target)
+        if (!refreshed) {
           throw err
         }
         target = refreshed

@@ -51,7 +51,10 @@ import {
   resumeRuntimeEnvironmentStatus
 } from './ssh-host-user-disconnect'
 import { isAuthError } from '../../ssh/connection/reconnect/ssh-reconnect-error-classification'
-import { ensureZgfaCloudTargetKeyReady } from '../../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
+import {
+  ensureZgfaCloudTargetKeyReady,
+  refreshZgfaCloudTargetKey
+} from '../../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
 
 /**
  * `automatic`: no user asked for this connect, so a cancelled sign-in or a Disconnect stays.
@@ -207,14 +210,8 @@ async function doConnect(
       return await decideHostServer(target)
     } catch (error) {
       if (isAuthError(error) && isCurrentConnectAttempt(targetId, authority)) {
-        const refreshed = await ensureZgfaCloudTargetKeyReady(target, { forceRefresh: true })
-        if (
-          refreshed.identityFile &&
-          (refreshed.identityFile !== target.identityFile ||
-            refreshed.port !== target.port ||
-            refreshed.username !== target.username ||
-            refreshed.identityFile.replace(/\\/g, '/').includes('/zgfa/ecs-'))
-        ) {
+        const refreshed = await refreshZgfaCloudTargetKey(target)
+        if (refreshed) {
           target = refreshed
           await abandonDecisionTransport(targetId, owner, authority)
           return await decideHostServer(target)

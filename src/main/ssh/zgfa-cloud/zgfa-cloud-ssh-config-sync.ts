@@ -128,16 +128,16 @@ function spliceManagedBlock(existingText: string, renderedBlock: string): string
   if (!withoutBlock.trim()) {
     return `${renderedBlock}\n`
   }
-  // Place after any top-level Include directives so user Host * wildcards never shadow ZGFA ECS keys.
+  // Insert right before the first Host/Match block so top-level global directives stay global
+  // while our Host <ip> entries still take precedence over any later Host * wildcards.
   const lines = withoutBlock.split('\n')
   let insertAt = 0
   while (insertAt < lines.length) {
     const trimmed = lines[insertAt].trim()
-    if (!trimmed || trimmed.startsWith('#') || /^include\s+/i.test(trimmed)) {
-      insertAt += 1
-    } else {
+    if (/^(?:host|match)\s+/i.test(trimmed)) {
       break
     }
+    insertAt += 1
   }
   const head = lines.slice(0, insertAt).join('\n').trimEnd()
   const tail = lines.slice(insertAt).join('\n').trimStart()

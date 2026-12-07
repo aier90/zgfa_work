@@ -8,7 +8,10 @@ import { mainProcessState as state } from './main-process-state'
 import { redeclarePairedDesktopAccounts } from '../ipc/runtime-environments/connections/runtime-environment-request-connections'
 import { broadcastOrcaProfileAuthStatusChanged } from '../ipc/profiles/orca-profile-auth-status-broadcast'
 import { scheduleTeamPolicyRefresh } from '../orca-profiles/cloud-auth/team-policy-refresh'
-import { autoSyncZgfaCloudManagedHosts } from '../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
+import {
+  autoSyncZgfaCloudManagedHosts,
+  resetZgfaCloudKeyAutofetchCache
+} from '../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
 
 export function createDesktopOrcaAccountService(
   openBrowser: (url: string) => Promise<void>
@@ -30,6 +33,7 @@ export function createDesktopOrcaAccountService(
       },
       onSignedIn: () => {
         mainProcessConnectorCloud()?.signedIn()
+        resetZgfaCloudKeyAutofetchCache()
         void autoSyncZgfaCloudManagedHosts()
       },
       // Only sign-out fences paired phones; reasonless quit/relaunch must not look like logout.
@@ -40,6 +44,7 @@ export function createDesktopOrcaAccountService(
         refreshSharedBotHosts()
       },
       onAfterSignOut: () => {
+        resetZgfaCloudKeyAutofetchCache()
         mainProcessConnectorCloud()?.signOutFinished()
         refreshSharedBotHosts()
         redeclarePairedDesktopAccounts()

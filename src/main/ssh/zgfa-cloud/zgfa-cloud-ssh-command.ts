@@ -1,6 +1,9 @@
 import { execFile, spawn } from 'node:child_process'
 import type { SshTarget } from '../../../shared/remote-runtime/ssh/ssh-types'
-import { ensureZgfaCloudTargetKeyReady } from './zgfa-cloud-key-autofetch'
+import {
+  ensureZgfaCloudTargetKeyReady,
+  refreshZgfaCloudTargetKey
+} from './zgfa-cloud-key-autofetch'
 
 export type CommandExecResult = {
   code: number
@@ -87,17 +90,15 @@ function isSshKeyOrAuthFailure(stderr: string): boolean {
   )
 }
 
-export async function runLocalGit(
+function execLocalGitOnce(
   cwd: string,
   args: readonly string[],
-  options?: { target?: SshTarget; timeoutMs?: number }
+  target: SshTarget | undefined,
+  timeoutMs: number
 ): Promise<CommandExecResult> {
-  const readyTarget = options?.target
-    ? await ensureZgfaCloudTargetKeyReady(options.target)
-    : undefined
   const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: '0' }
-  if (readyTarget) {
-    env.GIT_SSH_COMMAND = buildGitSshCommand(readyTarget)
+  if (target) {
+    env.GIT_SSH_COMMAND = buildGitSshCommand(target)
   }
   return new Promise((resolve) => {
     execFile(
@@ -106,7 +107,7 @@ export async function runLocalGit(
       {
         cwd,
         env,
-        timeout: options?.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+        timeout: timeoutMs,
         maxBuffer: MAX_OUTPUT_BUFFER,
         windowsHide: true
       },
@@ -121,6 +122,26 @@ export async function runLocalGit(
       }
     )
   })
+}
+
+export async function runLocalGit(
+  cwd: string,
+  args: readonly string[],
+  options?: { target?: SshTarget; timeoutMs?: number }
+): Promise<CommandExecResult> {
+  const timeoutMs = options?.timeoutMs ?? DEFAULT_TIMEOUT_MS
+  const readyTarget = options?.target
+    ? await ensureZgfaCloudTargetKeyReady(options.target)
+    : undefined
+  const first = await execLocalGitOnce(cwd, args, readyTarget, timeoutMs)
+  if (!readyTarget || first.code === 0 || !isSshKeyOrAuthFailure(first.stderr)) {
+    return first
+  }
+  const refreshed = await refreshZgfaCloudTargetKey(readyTarget)
+  if (!refreshed) {
+    return first
+  }
+  return execLocalGitOnce(cwd, args, refreshed, timeoutMs)
 }
 
 function execSshOnce(
@@ -163,8 +184,8 @@ export async function runRemoteSshCommand(
   if (first.code === 0 || !isSshKeyOrAuthFailure(first.stderr)) {
     return first
   }
-  const refreshed = await ensureZgfaCloudTargetKeyReady(readyTarget, { forceRefresh: true })
-  if (!refreshed.identityFile) {
+  const refreshed = await refreshZgfaCloudTargetKey(readyTarget)
+  if (!refreshed) {
     return first
   }
   return execSshOnce(refreshed, remoteCommand, timeoutMs)
@@ -226,8 +247,8 @@ export async function streamTarOverSsh(
   if (first.code === 0 || !isSshKeyOrAuthFailure(first.stderr)) {
     return first
   }
-  const refreshed = await ensureZgfaCloudTargetKeyReady(readyTarget, { forceRefresh: true })
-  if (!refreshed.identityFile) {
+  const refreshed = await refreshZgfaCloudTargetKey(readyTarget)
+  if (!refreshed) {
     return first
   }
   return streamTarOnce(refreshed, remoteCommand, tarBytes, timeoutMs)

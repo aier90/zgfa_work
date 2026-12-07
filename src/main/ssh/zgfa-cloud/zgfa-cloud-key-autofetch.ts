@@ -99,10 +99,15 @@ async function ensureConfigEntryOnce(target: SshTarget): Promise<void> {
   ensuredConfigKeys.add(signature)
 }
 
+export function resetZgfaCloudKeyAutofetchCache(): void {
+  cachedInstances = null
+  ensuredConfigKeys.clear()
+}
+
 async function runEnsureZgfaCloudTargetKeyReady(
   target: SshTarget,
   forceRefresh: boolean
-): Promise<SshTarget> {
+): Promise<{ target: SshTarget; fetched: boolean }> {
   const parsedInstanceId = parseZgfaManagedInstanceId(target.identityFile)
   const keyReadable = await hasReadableKeyFile(target.identityFile)
 
@@ -110,7 +115,7 @@ async function runEnsureZgfaCloudTargetKeyReady(
     if (parsedInstanceId !== null) {
       await ensureConfigEntryOnce(target)
     }
-    return target
+    return { target, fetched: false }
   }
 
   let instanceId = parsedInstanceId
@@ -125,21 +130,21 @@ async function runEnsureZgfaCloudTargetKeyReady(
         inst.publicIp === target.host
     )
     if (!matched) {
-      return target
+      return { target, fetched: false }
     }
     instanceId = matched.id
   }
 
   const res = await fetchZgfaCloudEcsKey(getProfileUserDataPath(), instanceId)
   if (!res.ok) {
-    return target
+    return { target, fetched: false }
   }
 
   let identityFile: string
   try {
     identityFile = writeManagedKeyFile(res.data.id, res.data.privateKey)
   } catch {
-    return target
+    return { target, fetched: false }
   }
 
   await upsertZgfaSshConfigHost({
@@ -157,16 +162,18 @@ async function runEnsureZgfaCloudTargetKeyReady(
     identityFile,
     identitiesOnly: true
   })
-  return (
-    updated ?? {
-      ...target,
-      host: res.data.host,
-      port: res.data.port,
-      username: res.data.username,
-      identityFile,
-      identitiesOnly: true
-    }
-  )
+  return {
+    target:
+      updated ?? {
+        ...target,
+        host: res.data.host,
+        port: res.data.port,
+        username: res.data.username,
+        identityFile,
+        identitiesOnly: true
+      },
+    fetched: true
+  }
 }
 
 /** Ensures a ZGFA Cloud SSH target has its private key on disk and in ~/.ssh/config before dialing. */
@@ -181,6 +188,7 @@ export function ensureZgfaCloudTargetKeyReady(
     return existing
   }
   const promise = runEnsureZgfaCloudTargetKeyReady(target, forceRefresh)
+    .then((result) => result.target)
     .catch(() => target)
     .finally(() => {
       if (inFlightEnsureByTarget.get(key) === promise) {
@@ -189,6 +197,16 @@ export function ensureZgfaCloudTargetKeyReady(
     })
   inFlightEnsureByTarget.set(key, promise)
   return promise
+}
+
+/** Refreshes a ZGFA Cloud managed key after an auth failure; returns null for non-ZGFA hosts or fetch errors. */
+export async function refreshZgfaCloudTargetKey(target: SshTarget): Promise<SshTarget | null> {
+  try {
+    const result = await runEnsureZgfaCloudTargetKeyReady(target, true)
+    return result.fetched ? result.target : null
+  } catch {
+    return null
+  }
 }
 
 async function runAutoSyncZgfaCloudManagedHosts(): Promise<void> {
@@ -217,7 +235,18 @@ async function runAutoSyncZgfaCloudManagedHosts(): Promise<void> {
         return false
       }
       const normKey = t.identityFile?.replace(/\\/g, '/').toLowerCase() ?? ''
-      return normKey.endsWith(keySuffix) || t.host === inst.publicIp
+      if (normKey.endsWith(keySuffix)) {
+        return true
+      }
+      if (t.host !== inst.publicIp) {
+        return false
+      }
+      return (
+        !normKey ||
+        normKey.includes('/.ssh/zgfa/ecs-') ||
+        (t.port === inst.loginPort && t.username === inst.loginUser) ||
+        (Boolean(inst.instanceName) && t.label === inst.instanceName)
+      )
     })
 
     if (existing) {
