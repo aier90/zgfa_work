@@ -145,7 +145,7 @@ export function buildRemoteProjectScanScript(preferredBase?: string): string {
     '  d="${d%/}"',
     '  [ -d "$d" ] || continue',
     '  case "$d" in',
-    '    /opt/containerd|/opt/cni|/opt/rh|/opt/google|/opt/microsoft|/opt/bt|/www/server|/www/backup|/www/wwwlogs|/var/www/cgi-bin|/srv/salt) continue ;;',
+    '    /opt/containerd|/opt/cni|/opt/rh|/opt/google|/opt/microsoft|/opt/bt|/www/server|/www/server/*|/www/backup|/www/backup/*|/www/wwwlogs|/www/wwwlogs/*|/var/www/cgi-bin|/srv/salt) continue ;;',
     '    */snap|*/.local|*/.cache) continue ;;',
     '  esac',
     '  echo "$d"',

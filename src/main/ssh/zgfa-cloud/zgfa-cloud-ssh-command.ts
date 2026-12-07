@@ -150,26 +150,56 @@ function execSshOnce(
   timeoutMs: number
 ): Promise<CommandExecResult> {
   const destination = target.username ? `${target.username}@${target.host}` : target.host
-  const args = [...buildBaseSshArgs(target), destination, remoteCommand]
+  const args = [...buildBaseSshArgs(target), destination, 'sh -s']
   return new Promise((resolve) => {
-    execFile(
-      'ssh',
-      args,
-      {
-        timeout: timeoutMs,
-        maxBuffer: MAX_OUTPUT_BUFFER,
-        windowsHide: true
-      },
-      (error, stdout, stderr) => {
-        const code =
-          error && typeof (error as NodeJS.ErrnoException & { code?: number | string }).code === 'number'
-            ? Number((error as NodeJS.ErrnoException & { code?: number }).code)
-            : error
-              ? 1
-              : 0
-        resolve({ code, stdout: String(stdout ?? ''), stderr: String(stderr ?? '') })
+    const child = spawn('ssh', args, { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })
+    const stdoutChunks: Buffer[] = []
+    const stderrChunks: Buffer[] = []
+    let stdoutBytes = 0
+    let stderrBytes = 0
+    let finished = false
+    const timer = setTimeout(() => {
+      if (!finished) {
+        finished = true
+        child.kill()
+        resolve({ code: 124, stdout: '', stderr: 'SSH 命令执行超时' })
       }
-    )
+    }, timeoutMs)
+
+    child.stdout.on('data', (chunk: Buffer) => {
+      if (stdoutBytes < MAX_OUTPUT_BUFFER) {
+        stdoutChunks.push(chunk)
+        stdoutBytes += chunk.length
+      }
+    })
+    child.stderr.on('data', (chunk: Buffer) => {
+      if (stderrBytes < MAX_OUTPUT_BUFFER) {
+        stderrChunks.push(chunk)
+        stderrBytes += chunk.length
+      }
+    })
+    child.on('error', (error) => {
+      if (!finished) {
+        finished = true
+        clearTimeout(timer)
+        resolve({ code: 1, stdout: '', stderr: error.message })
+      }
+    })
+    child.on('close', (code) => {
+      if (!finished) {
+        finished = true
+        clearTimeout(timer)
+        resolve({
+          code: typeof code === 'number' ? code : 1,
+          stdout: Buffer.concat(stdoutChunks).toString('utf8'),
+          stderr: Buffer.concat(stderrChunks).toString('utf8')
+        })
+      }
+    })
+    child.stdin.on('error', () => {
+      // Ignore EPIPE when remote closes early.
+    })
+    child.stdin.end(`${remoteCommand.replace(/\r\n/g, '\n')}\n`)
   })
 }
 
