@@ -141,7 +141,7 @@ function spliceManagedBlock(existingText: string, renderedBlock: string): string
   }
   const head = lines.slice(0, insertAt).join('\n').trimEnd()
   const tail = lines.slice(insertAt).join('\n').trimStart()
-  return [head, renderedBlock, tail].filter(Boolean).join('\n\n') + '\n'
+  return `${[head, renderedBlock, tail].filter(Boolean).join('\n\n')}\n`
 }
 
 function enqueueConfigMutation(mutate: (entries: Map<string, ZgfaSshConfigEntry>) => void): Promise<void> {

@@ -79,17 +79,15 @@ export function registerSshConnectionHandlers(handle: RegisterSshRequest): void 
       try {
         conn = await manager.connect(target, { probe: true })
       } catch (err) {
-        if (isAuthError(err)) {
-          const refreshed = await ensureZgfaCloudTargetKeyReady(target, { forceRefresh: true })
-          if (refreshed.identityFile) {
-            target = refreshed
-            conn = await manager.connect(target, { probe: true })
-          } else {
-            throw err
-          }
-        } else {
+        if (!isAuthError(err)) {
           throw err
         }
+        const refreshed = await ensureZgfaCloudTargetKeyReady(target, { forceRefresh: true })
+        if (!refreshed.identityFile) {
+          throw err
+        }
+        target = refreshed
+        conn = await manager.connect(target, { probe: true })
       }
       const state = conn.getState()
       await manager.disconnect(args.targetId)

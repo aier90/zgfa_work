@@ -229,9 +229,9 @@ async function runAutoSyncZgfaCloudManagedHosts(): Promise<void> {
         existing.username === inst.loginUser
       if (keyOk) {
         await ensureConfigEntryOnce(existing)
-      } else {
-        await importZgfaCloudHost(inst.id, ops)
+        continue
       }
+      await importZgfaCloudHost(inst.id, ops)
       continue
     }
 
@@ -249,9 +249,9 @@ async function runAutoSyncZgfaCloudManagedHosts(): Promise<void> {
         source: 'manual'
       })
       await ensureConfigEntryOnce(added.target)
-    } else {
-      await importZgfaCloudHost(inst.id, ops)
+      continue
     }
+    await importZgfaCloudHost(inst.id, ops)
   }
 }
 
