@@ -6,6 +6,7 @@ import {
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 import type { BotTurnContext } from '../../bots/bot-turn-context-types'
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
+import { ensureZgfaCloudTargetKeyReady } from './zgfa-cloud-key-autofetch'
 import {
   getBotZgfaCloudSshBindings,
   getCachedBotZgfaCloudSshBindings
@@ -80,6 +81,17 @@ export function buildBotZgfaCloudSshMarkdown(botId: string): string {
 
 export async function buildBotZgfaCloudSshMarkdownAsync(botId: string): Promise<string> {
   const bindings = await getBotZgfaCloudSshBindings(botId).catch(() => [])
+  const store = getSshTargetRegistryStore()
+  if (store && bindings.length > 0) {
+    await Promise.all(
+      bindings.map(async (binding) => {
+        const target = store.getTarget(binding.targetId)
+        if (target) {
+          await ensureZgfaCloudTargetKeyReady(target).catch(() => undefined)
+        }
+      })
+    )
+  }
   return formatBotSshSection(bindings)
 }
 

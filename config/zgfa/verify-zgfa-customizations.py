@@ -244,8 +244,22 @@ def main() -> int:
     )
     require(
         'src/main/ssh/application/ssh-application.ts',
-        ['registerZgfaCloudSshBindingHandlers', 'startAllProjectLiveSyncWatchers'],
-        'ZGFA Cloud SSH binding handlers and live sync watchers must stay registered',
+        [
+            'registerZgfaCloudSshBindingHandlers',
+            'startAllProjectLiveSyncWatchers',
+            'autoSyncZgfaCloudManagedHosts',
+        ],
+        'ZGFA Cloud SSH binding handlers, key auto-sync, and live sync watchers must stay registered',
+    )
+    require(
+        'src/main/ssh/zgfa-cloud/zgfa-cloud-ecs-importer.ts',
+        ['upsertZgfaSshConfigHost', 'hardenWindowsKeyPermissionsFallback'],
+        'ZGFA Cloud ECS importer must sync ~/.ssh/config and harden Windows key permissions',
+    )
+    require(
+        'src/main/ipc/ssh/ssh-connect-flow.ts',
+        ['ensureZgfaCloudTargetKeyReady'],
+        'SSH connect flow must auto-fetch missing or rotated ZGFA Cloud ECS keys',
     )
     require(
         'src/renderer/src/components/settings/repository/RepositoryPane.tsx',

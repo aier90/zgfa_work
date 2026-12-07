@@ -1,4 +1,5 @@
-import { homedir } from 'node:os'
+import { execFileSync } from 'node:child_process'
+import { homedir, userInfo } from 'node:os'
 import { join } from 'node:path'
 import { writeSecureFile } from '../../../shared/secure-storage/secure-file'
 import type {
@@ -19,43 +20,107 @@ import {
   listZgfaCloudEcsInstances,
   type ZgfaCloudEcsKeyPayload
 } from './zgfa-cloud-ecs-client'
+import { upsertZgfaSshConfigHost } from './zgfa-cloud-ssh-config-sync'
 
-type SshTargetOps = {
+export type ZgfaSshTargetOps = {
   addTarget: (input: SshTargetCreateInput) => SshTargetAddResult
   updateTarget: (id: string, updates: SshTargetUpdateInput) => SshTarget | null
 }
 
-function zgfaManagedKeyPath(instanceId: number): string {
+export function zgfaManagedKeyPath(instanceId: number): string {
   return join(homedir(), '.ssh', 'zgfa', `ecs-${instanceId}.pem`)
 }
 
-function writeManagedKeyFile(instanceId: number, privateKey: string): string {
+function hardenWindowsKeyPermissionsFallback(keyPath: string): void {
+  if (process.platform !== 'win32') {
+    return
+  }
+  const username =
+    process.env.USERNAME ||
+    (() => {
+      try {
+        return userInfo().username
+      } catch {
+        return ''
+      }
+    })()
+  const grantArgs = [
+    '/inheritance:r',
+    '/grant:r',
+    '*S-1-5-18:(F)',
+    '*S-1-5-32-544:(F)',
+    ...(username ? [`${username}:(F)`] : [])
+  ]
+  try {
+    execFileSync('icacls', [keyPath, ...grantArgs], {
+      windowsHide: true,
+      stdio: 'ignore',
+      timeout: 5_000
+    })
+  } catch (error) {
+    console.warn('[zgfa-cloud-ssh] icacls key permission hardening failed:', error)
+  }
+}
+
+export function writeManagedKeyFile(instanceId: number, privateKey: string): string {
   const keyPath = zgfaManagedKeyPath(instanceId)
   // OpenSSH requires a trailing newline and owner-only permissions on private key files.
   const normalized = `${privateKey.replace(/\r\n/g, '\n').trimEnd()}\n`
-  writeSecureFile(keyPath, normalized, { durable: true })
+  const restricted = writeSecureFile(keyPath, normalized, { durable: true })
+  if (!restricted && process.platform === 'win32') {
+    hardenWindowsKeyPermissionsFallback(keyPath)
+  }
   return keyPath
 }
 
-function commitZgfaCloudTarget(
+function findMatchingExistingTarget(
+  targets: readonly SshTarget[],
+  payload: ZgfaCloudEcsKeyPayload,
+  identityFile: string
+): SshTarget | undefined {
+  const normKey = identityFile.replace(/\\/g, '/').toLowerCase()
+  const keySuffix = `/ecs-${payload.id}.pem`
+  return targets.find((target) => {
+    if (target.source === 'ssh-config') {
+      return false
+    }
+    const existingKey = target.identityFile?.replace(/\\/g, '/').toLowerCase() ?? ''
+    if (existingKey && (existingKey === normKey || existingKey.endsWith(keySuffix))) {
+      return true
+    }
+    if (target.host !== payload.host) {
+      return false
+    }
+    if (target.port === payload.port && target.username === payload.username) {
+      return true
+    }
+    // Upgrade legacy password-mode target (e.g. root@ip:22) for the same ZGFA ECS in place.
+    return (
+      !existingKey ||
+      existingKey.includes('/.ssh/zgfa/ecs-') ||
+      (Boolean(payload.instanceName) && target.label === payload.instanceName)
+    )
+  })
+}
+
+async function commitZgfaCloudTarget(
   payload: ZgfaCloudEcsKeyPayload,
   upgradedToKey: boolean,
-  ops: SshTargetOps
-): ZgfaCloudEcsImportResult {
+  ops: ZgfaSshTargetOps
+): Promise<ZgfaCloudEcsImportResult> {
   const store = getSshTargetRegistryStore()
   if (!store) {
     return { ok: false, code: 'registry_unavailable', message: 'SSH 主机存储尚未就绪' }
   }
   const identityFile = writeManagedKeyFile(payload.id, payload.privateKey)
+  await upsertZgfaSshConfigHost({
+    host: payload.host,
+    username: payload.username,
+    port: payload.port,
+    identityFile
+  })
   const label = payload.instanceName || `众高云 ${payload.host}`
-  const existing = store.listTargets().find(
-    (target) =>
-      target.source !== 'ssh-config' &&
-      (target.identityFile === identityFile ||
-        (target.host === payload.host &&
-          target.port === payload.port &&
-          target.username === payload.username))
-  )
+  const existing = findMatchingExistingTarget(store.listTargets(), payload, identityFile)
 
   if (existing) {
     const updated = ops.updateTarget(existing.id, {
@@ -114,7 +179,7 @@ export async function listZgfaCloudHosts(): Promise<ZgfaCloudEcsListResult> {
 
 export async function importZgfaCloudHost(
   instanceId: number,
-  ops: SshTargetOps
+  ops: ZgfaSshTargetOps
 ): Promise<ZgfaCloudEcsImportResult> {
   if (!Number.isInteger(instanceId) || instanceId <= 0) {
     return { ok: false, code: 'invalid_instance_id', message: '服务器实例参数无效' }
@@ -124,7 +189,7 @@ export async function importZgfaCloudHost(
     return res
   }
   try {
-    return commitZgfaCloudTarget(res.data, false, ops)
+    return await commitZgfaCloudTarget(res.data, false, ops)
   } catch (error) {
     return {
       ok: false,
@@ -136,7 +201,7 @@ export async function importZgfaCloudHost(
 
 export async function upgradeAndImportZgfaCloudHost(
   instanceId: number,
-  ops: SshTargetOps
+  ops: ZgfaSshTargetOps
 ): Promise<ZgfaCloudEcsImportResult> {
   if (!Number.isInteger(instanceId) || instanceId <= 0) {
     return { ok: false, code: 'invalid_instance_id', message: '服务器实例参数无效' }
@@ -146,7 +211,7 @@ export async function upgradeAndImportZgfaCloudHost(
     return res
   }
   try {
-    return commitZgfaCloudTarget(res.data, true, ops)
+    return await commitZgfaCloudTarget(res.data, true, ops)
   } catch (error) {
     return {
       ok: false,

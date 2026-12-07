@@ -50,6 +50,8 @@ import {
   liftSshHostUserDisconnect,
   resumeRuntimeEnvironmentStatus
 } from './ssh-host-user-disconnect'
+import { isAuthError } from '../../ssh/connection/reconnect/ssh-reconnect-error-classification'
+import { ensureZgfaCloudTargetKeyReady } from '../../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
 
 /**
  * `automatic`: no user asked for this connect, so a cancelled sign-in or a Disconnect stays.
@@ -179,10 +181,11 @@ async function doConnect(
   automatic = false,
   quiet?: QuietConnect
 ): Promise<SshConnectionState> {
-  const target = getSshTargetRegistryStore()!.getTarget(targetId)
+  let target = getSshTargetRegistryStore()!.getTarget(targetId)
   if (!target) {
     throw new Error(`SSH target "${targetId}" not found`)
   }
+  target = await ensureZgfaCloudTargetKeyReady(target)
   // Read after the lifecycle wait: a Stop or Forget this connect queued behind wrote the hold.
   if (automatic && (await isManagedServerRemovalHeld(target))) {
     throw createSshUserDisconnectedError(target.label)
@@ -199,8 +202,29 @@ async function doConnect(
 
   // Attribute decision-created transports so cancellation closes only those not adopted by a newer owner.
   const owner = Symbol(targetId)
+  const decideWithAutoKeyHeal = async (): Promise<HostServerOnConnectResult> => {
+    try {
+      return await decideHostServer(target)
+    } catch (error) {
+      if (isAuthError(error) && isCurrentConnectAttempt(targetId, authority)) {
+        const refreshed = await ensureZgfaCloudTargetKeyReady(target, { forceRefresh: true })
+        if (
+          refreshed.identityFile &&
+          (refreshed.identityFile !== target.identityFile ||
+            refreshed.port !== target.port ||
+            refreshed.username !== target.username ||
+            refreshed.identityFile.replace(/\\/g, '/').includes('/zgfa/ecs-'))
+        ) {
+          target = refreshed
+          await abandonDecisionTransport(targetId, owner, authority)
+          return await decideHostServer(target)
+        }
+      }
+      throw error
+    }
+  }
   // Deploy/conversion require teardown first; rotated authority still lets concurrent connects join.
-  const server = await runAttributedToSshOwner(owner, () => decideHostServer(target)).catch(
+  const server = await runAttributedToSshOwner(owner, decideWithAutoKeyHeal).catch(
     async (error: unknown): Promise<HostServerOnConnectResult> => {
       if (!isCurrentConnectAttempt(targetId, authority)) {
         await abandonDecisionTransport(targetId, owner, authority)

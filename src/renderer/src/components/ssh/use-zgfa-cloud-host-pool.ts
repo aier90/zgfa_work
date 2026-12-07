@@ -66,7 +66,13 @@ export function useZgfaCloudHostPool(): ZgfaCloudHostPoolState {
   const ensureImportedTarget = useCallback(
     async (instance: ZgfaCloudEcsInstance): Promise<SshTarget | null> => {
       const existing = findImportedTarget(instance)
-      if (existing) {
+      const keySuffix = `ecs-${instance.id}.pem`
+      const hasMatchingManagedKey =
+        Boolean(existing?.identityFile?.replace(/\\/g, '/').endsWith(keySuffix)) &&
+        existing?.host === instance.publicIp &&
+        existing?.username === instance.loginUser &&
+        (existing?.port || 22) === (instance.loginPort || 22)
+      if (existing && (!instance.hasManagedKey || hasMatchingManagedKey)) {
         return existing
       }
       setImportingId(instance.id)

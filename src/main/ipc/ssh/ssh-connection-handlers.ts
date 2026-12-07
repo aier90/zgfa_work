@@ -17,6 +17,8 @@ import {
   clearSshCredentialDeclined,
   isSshCredentialDeclined
 } from '../../ssh/authentication/ssh-credential-decline'
+import { isAuthError } from '../../ssh/connection/reconnect/ssh-reconnect-error-classification'
+import { ensureZgfaCloudTargetKeyReady } from '../../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
 
 export function registerSshConnectionHandlers(handle: RegisterSshRequest): void {
   setSshTargetRegistryHandlers({
@@ -49,10 +51,11 @@ export function registerSshConnectionHandlers(handle: RegisterSshRequest): void 
   })
 
   handle('ssh:testConnection', async (args: { targetId: string }) => {
-    const target = getSshTargetRegistryStore()!.getTarget(args.targetId)
-    if (!target) {
+    const initialTarget = getSshTargetRegistryStore()!.getTarget(args.targetId)
+    if (!initialTarget) {
       throw new Error(`SSH target "${args.targetId}" not found`)
     }
+    let target = await ensureZgfaCloudTargetKeyReady(initialTarget)
     clearSshCredentialDeclined(args.targetId)
 
     // Probe disconnect would tear down an active connect; join its attempt instead.
@@ -71,9 +74,25 @@ export function registerSshConnectionHandlers(handle: RegisterSshRequest): void 
       // Do not open probe transports after the shutdown drain.
       assertSshConnectsNotFenced()
       // Probing a user-disconnected host must leave it disconnected.
-      const conn = await connectionManager!.connect(target, { probe: true })
+      const manager = connectionManager!
+      let conn: Awaited<ReturnType<typeof manager.connect>>
+      try {
+        conn = await manager.connect(target, { probe: true })
+      } catch (err) {
+        if (isAuthError(err)) {
+          const refreshed = await ensureZgfaCloudTargetKeyReady(target, { forceRefresh: true })
+          if (refreshed.identityFile) {
+            target = refreshed
+            conn = await manager.connect(target, { probe: true })
+          } else {
+            throw err
+          }
+        } else {
+          throw err
+        }
+      }
       const state = conn.getState()
-      await connectionManager!.disconnect(args.targetId)
+      await manager.disconnect(args.targetId)
       return state
     })
     try {

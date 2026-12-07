@@ -47,6 +47,7 @@ import {
 import { botsRootFolder } from '../../bots/bot-home'
 import { refreshBotAgentsMdById } from '../../ssh/zgfa-cloud/zgfa-bot-ssh-prompt-section'
 import { stopProjectLiveSyncWatcher } from '../../ssh/zgfa-cloud/zgfa-cloud-live-sync-watcher'
+import { removeZgfaSshConfigHost } from '../../ssh/zgfa-cloud/zgfa-cloud-ssh-config-sync'
 import { removeAllZgfaBindingsForTarget } from '../../ssh/zgfa-cloud/zgfa-cloud-ssh-bindings-store'
 
 // Add/import can re-adopt orphaned workspaces; report them so the renderer refreshes repo ownership.
@@ -203,8 +204,12 @@ function assertRemovalNotRefusedNow(id: string): void {
 
 async function removeSshTarget(id: string): Promise<void> {
   assertRemovalNotRefusedNow(id)
+  const targetBeforeRemoval = getSshTargetRegistryStore()!.getTarget(id)
   // Rechecked for every host: a deploy queued ahead can claim one that is direct right now.
   await removeRegisteredSshTarget(id, () => assertNotManagedServerHost(id))
+  if (targetBeforeRemoval?.host) {
+    await removeZgfaSshConfigHost(targetBeforeRemoval.host)
+  }
   const removed = await removeAllZgfaBindingsForTarget(id)
   for (const repoId of removed.removedRepoIds) {
     stopProjectLiveSyncWatcher(repoId)

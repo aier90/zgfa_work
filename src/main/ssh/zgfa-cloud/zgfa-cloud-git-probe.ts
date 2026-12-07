@@ -5,6 +5,7 @@ import type {
   ProjectCloudGitProbeResult
 } from '../../../shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types'
 import { getSshTargetRegistryStore } from '../targets/ssh-target-registry'
+import { ensureZgfaCloudTargetKeyReady } from './zgfa-cloud-key-autofetch'
 import {
   assertSafeRemotePath,
   buildGitSshCommand,
@@ -53,8 +54,9 @@ export async function ensureLocalCloudRemote(
     await runLocalGit(localPath, ['remote', 'add', CLOUD_REMOTE_NAME, url])
   }
   if (target) {
+    const readyTarget = await ensureZgfaCloudTargetKeyReady(target)
     // Pin repo-local core.sshCommand so any AI agent or terminal can run `git push/pull zgfa-cloud` passwordlessly.
-    await runLocalGit(localPath, ['config', 'core.sshCommand', buildGitSshCommand(target)])
+    await runLocalGit(localPath, ['config', 'core.sshCommand', buildGitSshCommand(readyTarget)])
   }
 }
 

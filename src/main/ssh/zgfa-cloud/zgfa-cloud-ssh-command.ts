@@ -1,5 +1,6 @@
 import { execFile, spawn } from 'node:child_process'
 import type { SshTarget } from '../../../shared/remote-runtime/ssh/ssh-types'
+import { ensureZgfaCloudTargetKeyReady } from './zgfa-cloud-key-autofetch'
 
 export type CommandExecResult = {
   code: number
@@ -80,14 +81,23 @@ export function buildSshGitRemoteUrl(target: SshTarget, remotePath: string): str
   return `ssh://${userPart}${hostPart}:${port}${safePath}`
 }
 
-export function runLocalGit(
+function isSshKeyOrAuthFailure(stderr: string): boolean {
+  return /permission denied|publickey|load key|bad permissions|no such file|could not open/i.test(
+    stderr
+  )
+}
+
+export async function runLocalGit(
   cwd: string,
   args: readonly string[],
   options?: { target?: SshTarget; timeoutMs?: number }
 ): Promise<CommandExecResult> {
+  const readyTarget = options?.target
+    ? await ensureZgfaCloudTargetKeyReady(options.target)
+    : undefined
   const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: '0' }
-  if (options?.target) {
-    env.GIT_SSH_COMMAND = buildGitSshCommand(options.target)
+  if (readyTarget) {
+    env.GIT_SSH_COMMAND = buildGitSshCommand(readyTarget)
   }
   return new Promise((resolve) => {
     execFile(
@@ -113,10 +123,10 @@ export function runLocalGit(
   })
 }
 
-export function runRemoteSshCommand(
+function execSshOnce(
   target: SshTarget,
   remoteCommand: string,
-  options?: { timeoutMs?: number }
+  timeoutMs: number
 ): Promise<CommandExecResult> {
   const destination = target.username ? `${target.username}@${target.host}` : target.host
   const args = [...buildBaseSshArgs(target), destination, remoteCommand]
@@ -125,7 +135,7 @@ export function runRemoteSshCommand(
       'ssh',
       args,
       {
-        timeout: options?.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+        timeout: timeoutMs,
         maxBuffer: MAX_OUTPUT_BUFFER,
         windowsHide: true
       },
@@ -142,11 +152,29 @@ export function runRemoteSshCommand(
   })
 }
 
-export function streamTarOverSsh(
+export async function runRemoteSshCommand(
+  target: SshTarget,
+  remoteCommand: string,
+  options?: { timeoutMs?: number }
+): Promise<CommandExecResult> {
+  const timeoutMs = options?.timeoutMs ?? DEFAULT_TIMEOUT_MS
+  const readyTarget = await ensureZgfaCloudTargetKeyReady(target)
+  const first = await execSshOnce(readyTarget, remoteCommand, timeoutMs)
+  if (first.code === 0 || !isSshKeyOrAuthFailure(first.stderr)) {
+    return first
+  }
+  const refreshed = await ensureZgfaCloudTargetKeyReady(readyTarget, { forceRefresh: true })
+  if (!refreshed.identityFile) {
+    return first
+  }
+  return execSshOnce(refreshed, remoteCommand, timeoutMs)
+}
+
+function streamTarOnce(
   target: SshTarget,
   remoteCommand: string,
   tarBytes: Buffer,
-  timeoutMs = 60_000
+  timeoutMs: number
 ): Promise<CommandExecResult> {
   const destination = target.username ? `${target.username}@${target.host}` : target.host
   const args = [...buildBaseSshArgs(target), destination, remoteCommand]
@@ -185,4 +213,22 @@ export function streamTarOverSsh(
     })
     child.stdin.end(tarBytes)
   })
+}
+
+export async function streamTarOverSsh(
+  target: SshTarget,
+  remoteCommand: string,
+  tarBytes: Buffer,
+  timeoutMs = 60_000
+): Promise<CommandExecResult> {
+  const readyTarget = await ensureZgfaCloudTargetKeyReady(target)
+  const first = await streamTarOnce(readyTarget, remoteCommand, tarBytes, timeoutMs)
+  if (first.code === 0 || !isSshKeyOrAuthFailure(first.stderr)) {
+    return first
+  }
+  const refreshed = await ensureZgfaCloudTargetKeyReady(readyTarget, { forceRefresh: true })
+  if (!refreshed.identityFile) {
+    return first
+  }
+  return streamTarOnce(refreshed, remoteCommand, tarBytes, timeoutMs)
 }

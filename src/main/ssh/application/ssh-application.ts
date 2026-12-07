@@ -32,6 +32,7 @@ import { broadcastPortForwards } from '../../ipc/ssh/ssh-renderer-broadcast'
 import { registerSshTargetCrudHandlers } from '../../ipc/ssh/ssh-target-crud-handlers'
 import { registerZgfaCloudSshBindingHandlers } from '../../ipc/ssh/zgfa-cloud-ssh-bindings-handlers'
 import { startAllProjectLiveSyncWatchers } from '../zgfa-cloud/zgfa-cloud-live-sync-watcher'
+import { autoSyncZgfaCloudManagedHosts } from '../zgfa-cloud/zgfa-cloud-key-autofetch'
 import { preloadZgfaCloudSshBindings } from '../zgfa-cloud/zgfa-cloud-ssh-bindings-store'
 import { registerSshConnectionHandlers } from '../../ipc/ssh/ssh-connection-handlers'
 import { registerSshPortForwardHandlers } from '../../ipc/ssh/ssh-port-forward-handlers'
@@ -125,6 +126,7 @@ export async function startSshApplication({
   beforeReady?.()
 
   await ready
+  void autoSyncZgfaCloudManagedHosts()
   void startAllProjectLiveSyncWatchers()
   void retainUnretainedOrcadMigrationSources(getAppEnvironment().getPath('userData'), store)
   installOrcadMigrationScrollbackRetention(getAppEnvironment().getPath('userData'), store)

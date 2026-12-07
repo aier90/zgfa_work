@@ -81,6 +81,8 @@ jobs:
             /src/shared/remote-runtime/ssh/zgfa-cloud-ssh-bindings-types.ts
             /src/main/bots/bot-home.ts
             /src/main/ssh/application/ssh-application.ts
+            /src/main/ssh/zgfa-cloud/zgfa-cloud-ecs-importer.ts
+            /src/main/ipc/ssh/ssh-connect-flow.ts
             /src/renderer/src/components/settings/repository/RepositoryPane.tsx
             /src/renderer/src/components/settings/ssh/SshPane.tsx
             /src/renderer/src/components/new-workspace/run-target/RunTargetSubmenus.tsx
