@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertCircle, Cloud, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
 import { moveFocusToRendererBeforeWebviewDetach } from '@/components/browser-pane/host-guest/webview-registry'
 import {
@@ -262,23 +261,18 @@ export default function ZgfaCloudPage(): React.JSX.Element {
       />
 
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-background">
-        <div
-          ref={containerRef}
-          className={cn(
-            'flex h-full min-h-0 w-full flex-1',
-            (phase !== 'ready' || loadFailedMessage) && 'hidden'
-          )}
-        />
+        {/* Keep container mounted and laid out so Chromium never freezes the guest webview at 0x0. */}
+        <div ref={containerRef} className="flex h-full min-h-0 w-full flex-1" />
 
         {phase === 'preparing' ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-background text-muted-foreground">
             <Loader2 className="size-6 animate-spin text-primary" />
             <p className="text-sm">正在使用众高工作台账号自动登录众高云…</p>
           </div>
         ) : null}
 
         {phase === 'signed-out' ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-background px-6 text-center">
             <Cloud className="size-8 text-muted-foreground/60" />
             <p className="text-sm font-medium text-foreground">请先登录众高账号</p>
             <p className="max-w-sm text-xs text-muted-foreground">
@@ -288,7 +282,7 @@ export default function ZgfaCloudPage(): React.JSX.Element {
         ) : null}
 
         {phase === 'error' || loadFailedMessage ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-background px-6 text-center">
             <AlertCircle className="size-8 text-destructive/80" />
             <p className="text-sm font-medium text-foreground">
               {loadFailedMessage || errorMessage || '众高云控制台暂时无法加载'}

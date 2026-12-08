@@ -8,7 +8,6 @@ import {
   type ZgfaCloudConsoleActionEvent,
   type ZgfaCloudConsoleSessionResult
 } from '../../../shared/zgfa/zgfa-cloud-console-types'
-import { getMainHttpClient } from '../../network/http-client'
 import { readCloudSession } from '../../orca-profiles/cloud-session/profile-cloud-session-owner'
 import { ensureActiveOrcaProfile } from '../../orca-profiles/profile-index-store'
 import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
@@ -141,8 +140,10 @@ async function runPrepareSession(
   }
 
   try {
-    const response = await getMainHttpClient().fetch(resolveSsoBootstrapUrl(), {
+    // Use the partition's own Electron session.fetch so Chromium natively stores Set-Cookie: PHPSESSID(.zgfa.com).
+    const response = await ses.fetch(resolveSsoBootstrapUrl(), {
       method: 'POST',
+      credentials: 'include',
       headers: {
         accept: 'application/json',
         authorization: `Bearer ${token}`
@@ -150,29 +151,43 @@ async function runPrepareSession(
       redirect: 'error',
       signal: AbortSignal.timeout(SSO_TIMEOUT_MS)
     })
-    const sessId = extractPhpSessId(response.headers)
     const payload = (await response.json().catch(() => null)) as {
       ok?: boolean
       error?: string
     } | null
-    if (!response.ok || !payload?.ok || !sessId) {
+    if (!response.ok || !payload?.ok) {
       return {
         ok: false,
         code: payload?.error || `http_${response.status}`,
         message: '众高云自动登录校验失败，请点击重试或重新登录众高账号'
       }
     }
-    await ses.cookies.set({
-      url: ZGFA_CLOUD_CONSOLE_ORIGIN,
-      domain: '.zgfa.com',
-      name: 'PHPSESSID',
-      value: sessId,
-      path: '/',
-      secure: true,
-      httpOnly: true,
-      sameSite: 'lax',
-      expirationDate: Math.floor(Date.now() / 1000) + COOKIE_LIFETIME_SECONDS
-    })
+    let stored = await ses.cookies.get({ domain: 'zgfa.com', name: 'PHPSESSID' }).catch(() => [])
+    if (stored.length === 0) {
+      const sessId = extractPhpSessId(response.headers)
+      if (sessId) {
+        await ses.cookies.set({
+          url: ZGFA_CLOUD_CONSOLE_ORIGIN,
+          domain: '.zgfa.com',
+          name: 'PHPSESSID',
+          value: sessId,
+          path: '/',
+          secure: true,
+          httpOnly: true,
+          sameSite: 'lax',
+          expirationDate: Math.floor(Date.now() / 1000) + COOKIE_LIFETIME_SECONDS
+        })
+        stored = await ses.cookies.get({ domain: 'zgfa.com', name: 'PHPSESSID' }).catch(() => [])
+      }
+    }
+    if (stored.length === 0) {
+      return {
+        ok: false,
+        code: 'missing_session_cookie',
+        message: '众高云会话写入失败，请点击重试或重新登录众高账号'
+      }
+    }
+    await ses.cookies.flushStore().catch(() => undefined)
     cachedSso = { profileKey: cloudProfileId, token, verifiedAt: Date.now() }
     return {
       ok: true,
