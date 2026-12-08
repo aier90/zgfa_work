@@ -524,7 +524,8 @@
       "errors": {
         "accountChanged": "{{host}}’s ZGFA sign-in changed. Start again.",
         "notRouted": "{{service}}’s page has to open in ZGFA’s browser for {{host}}. Reconnect {{host}}, then start again.",
-        "signedOut": "Sign {{host}} in to ZGFA Cloud to connect {{service}}."
+        "signedOut": "Sign {{host}} in to ZGFA Cloud to connect {{service}}.",
+        "updateMobile": "Update ZGFA Mobile to connect {{service}} from this phone."
       }
     },
     "import": {
@@ -824,7 +825,11 @@
     "notice": {
       "accountNotMoved": "Couldn't move this chat to {{to}}: {{reason}}",
       "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
-      "modelFallback": "Claude switched models: {{from}} → {{to}}."
+      "antigravityNativeAccountChanged": "The native Antigravity account changed. Select the account again in Accounts before launching agy.",
+      "codexModelRerouted": "Codex switched models: {{from}} → {{to}}.",
+      "modelFallback": "Claude switched models: {{from}} → {{to}}.",
+      "permissionNextMessage": "{{mode}} applies from your next message. Stop this reply to apply it now.",
+      "permissionOwnNextMessage": "{{agent}} settings apply from your next message. Stop this reply to apply them now."
     },
     "offlineQueue": {
       "closed": "Not sent before ZGFA closed"
@@ -1067,6 +1072,9 @@
       "lost_other": "{{count}} files weren't uploaded: the phone let go of them. Pick them again.",
       "uploaded_one": "Uploaded {{count}} file to {{folder}}",
       "uploaded_other": "Uploaded {{count}} files to {{folder}}"
+    },
+    "fileMediaPreview": {
+      "updateRequired": "Update ZGFA Mobile to play media in this workspace"
     },
     "pdfPreview": {
       "updateRequired": "Update ZGFA Mobile to open PDFs"
@@ -1321,6 +1329,7 @@
       "hostRestarted": "ZGFA restarted before this message was sent.",
       "hostStopped": "{{agent}} never finished starting, so ZGFA stopped it.",
       "launchPreparationFailed": "ZGFA couldn't prepare {{agent}} to start on the computer running this chat.",
+      "permissionCheckUnavailable": "{{agent}} couldn't check tool permissions. Some actions did not run. You can continue in this chat.",
       "pluginInputRequired": "{{agent}} stopped because the \"{{plugin}}\" plugin is waiting for input in a terminal pane. Disable the plugin for chat sessions, or run the task in a {{agent}} terminal.",
       "providerResponseFailed": "{{agent}} couldn't finish this response. Open Details for more information.",
       "providerResponseFailedQuoted": "{{agent}} couldn't finish this response: {{detail}}.",
@@ -1580,6 +1589,11 @@
       "hours_other": "{{count}}h",
       "minutes_one": "{{count}}m",
       "minutes_other": "{{count}}m"
+    },
+    "desktopWslHostNotice": {
+      "notConnected": "Projects on {{host}} aren’t available: {{computer}} isn’t connected to it. Open ZGFA on {{computer}} to connect it.",
+      "stopped": "Projects on {{host}} aren’t available: the distro is stopped. Open ZGFA on {{computer}} to start it.",
+      "updateNeeded": "Projects on {{host}} aren’t available: its ZGFA server needs an update. Open ZGFA on {{computer}} to update it."
     },
     "hostWorkspaceListStates": {
       "checkHost": "Check that your computer is awake and ZGFA is running",

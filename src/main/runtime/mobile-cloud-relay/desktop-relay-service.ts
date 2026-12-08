@@ -25,6 +25,7 @@ import { createZgfaAutoPairResponder } from './pairing/zgfa-relay-auto-pair'
 import { deriveRelayHostId } from './director/relay-http-client'
 import { RelayDemandLedger } from './demand/relay-demand-ledger'
 import { createRelayRegionPreferenceReader } from './region-selection/relay-region-preference-reader'
+import { createRelayNetworkRoutes } from './relay-network-routes'
 
 type DesktopRelayServiceOptions = {
   authConfig: OrcaCloudAuthConfig
@@ -83,7 +84,8 @@ export class DesktopRelayService {
           measureRegionDecision: regionPreference.measureRegionDecision,
           onAssignedCellActive: regionPreference.noteAssignedCell,
           onStatus: options.onStatus,
-          onAutoPairRequest: createZgfaAutoPairResponder(options.runtimeRpc)
+          onAutoPairRequest: createZgfaAutoPairResponder(options.runtimeRpc),
+          ...createRelayNetworkRoutes()
         })
         void this.flushRevokeOutbox(broker)
         return broker
@@ -238,14 +240,10 @@ export class DesktopRelayService {
 
   stop(): void {
     this.stopped = true
-    if (this.demandExpiryTimer) {
-      clearTimeout(this.demandExpiryTimer)
-      this.demandExpiryTimer = null
-    }
-    if (this.livenessTimer) {
-      clearInterval(this.livenessTimer)
-      this.livenessTimer = null
-    }
+    clearTimeout(this.demandExpiryTimer ?? undefined)
+    this.demandExpiryTimer = null
+    clearInterval(this.livenessTimer ?? undefined)
+    this.livenessTimer = null
     this.coordinator.stop()
   }
 

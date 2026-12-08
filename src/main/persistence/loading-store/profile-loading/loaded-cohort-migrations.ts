@@ -15,6 +15,7 @@ import { savedChatUiWithTerminalDefaultView } from '../../applying-settings/term
 
 import type { StoreRuntimeState } from '../store-runtime-state'
 import {
+  EXISTING_PROFILE_ON_COHORT_KEYS,
   isTelemetryOnlyProfile,
   NEW_PROFILE_COHORT_SEEDS,
   NEW_PROFILE_WORKTREE_CARD_NOTICES,
@@ -50,12 +51,7 @@ export class LoadedCohortMigrationOperations {
       }
     }
     // Not defaults: a writer that spreads defaults into saved settings would turn existing profiles off.
-    for (const key of [
-      'floatingWorkspaceInSettings',
-      'worktreeCardStyleInSettings',
-      'nativeChatMarkNewMessages',
-      'nativeChatComposerDetails'
-    ] as const) {
+    for (const key of EXISTING_PROFILE_ON_COHORT_KEYS) {
       if (typeof state.settings?.[key] !== 'boolean') {
         this.runtime.loadNeedsSave = true
         state = {
@@ -174,17 +170,26 @@ export class LoadedCohortMigrationOperations {
     }
   }
 
-  /** App rail starts on by default in ZGFA; existing profiles without an explicit choice also enable it. */
-  keepAppRailOffForExistingProfiles(state: PersistedState, savedProfile: unknown): PersistedState {
+  /** App rail and Activity Center start on by default in ZGFA; existing profiles without an explicit choice also enable them. */
+  keepAppRailAndActivityCenterOffForExistingProfiles(
+    state: PersistedState,
+    savedProfile: unknown
+  ): PersistedState {
     if (!isRecord(savedProfile) || isTelemetryOnlyProfile(savedProfile)) {
       return state
     }
     const saved = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
-    if (typeof saved?.experimentalAppRail === 'boolean') {
+    const patch = {
+      ...(typeof saved?.experimentalAppRail !== 'boolean' ? { experimentalAppRail: true } : {}),
+      ...(typeof saved?.experimentalActivityCenter !== 'boolean'
+        ? { experimentalActivityCenter: true }
+        : {})
+    }
+    if (Object.keys(patch).length === 0) {
       return state
     }
     this.runtime.loadNeedsSave = true
-    return { ...state, settings: { ...state.settings, experimentalAppRail: true } }
+    return { ...state, settings: { ...state.settings, ...patch } }
   }
 
   /** The sidebar Mobile item starts hidden for new profiles; profiles saved before without a choice keep it shown. */
