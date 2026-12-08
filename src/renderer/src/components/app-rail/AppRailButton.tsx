@@ -15,6 +15,7 @@ const APP_RAIL_ITEM_IDS = [
   'skills',
   'plugins',
   'mobile',
+  'zgfa-cloud',
   'customize',
   'more',
   'workspaceBoard',

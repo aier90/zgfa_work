@@ -20,7 +20,8 @@ const DESTINATION_VISIBLE: Record<
   automations: shouldShowAutomationsButton,
   skills: shouldShowSkillsButton,
   plugins: shouldShowPluginsRailPage,
-  mobile: shouldShowMobileButton
+  mobile: shouldShowMobileButton,
+  'zgfa-cloud': (settings) => settings?.showZgfaCloudButton !== false
 }
 
 // The settings Settings' "Show … button" switches write, so Customize persists through the same path.
@@ -31,12 +32,14 @@ const DESTINATION_SETTING: Record<
   | 'showSkillsButton'
   | 'showPluginsButton'
   | 'showMobileButton'
+  | 'showZgfaCloudButton'
 > = {
   tasks: 'showTasksButton',
   automations: 'showAutomationsButton',
   skills: 'showSkillsButton',
   plugins: 'showPluginsButton',
-  mobile: 'showMobileButton'
+  mobile: 'showMobileButton',
+  'zgfa-cloud': 'showZgfaCloudButton'
 }
 
 /** Show or hide a rail page. Like Settings' switch, hiding the current page leaves it open; only the button goes. */
@@ -49,7 +52,8 @@ const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> 
   automations: (state) => state.openAutomationsPage(),
   skills: (state) => state.openSkillsPage(),
   plugins: (state) => state.openPluginsPage(),
-  mobile: (state) => state.openMobilePage()
+  mobile: (state) => state.openMobilePage(),
+  'zgfa-cloud': (state) => state.openZgfaCloudPage()
 }
 
 function isRailDestinationId(value: string): value is AppRailDestinationId {

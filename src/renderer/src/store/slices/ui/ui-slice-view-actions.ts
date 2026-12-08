@@ -139,6 +139,16 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforeMobile
       })),
+    openZgfaCloudPage: () =>
+      set((state) => ({
+        activeView: 'zgfa-cloud',
+        previousViewBeforeZgfaCloud:
+          state.activeView === 'zgfa-cloud' ? state.previousViewBeforeZgfaCloud : state.activeView
+      })),
+    closeZgfaCloudPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforeZgfaCloud
+      })),
     openPluginsPage: () =>
       set((state) => ({
         activeView: 'plugins',

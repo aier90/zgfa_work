@@ -12,6 +12,10 @@ import {
   autoSyncZgfaCloudManagedHosts,
   resetZgfaCloudKeyAutofetchCache
 } from '../ssh/zgfa-cloud/zgfa-cloud-key-autofetch'
+import {
+  clearZgfaCloudConsoleSession,
+  prepareZgfaCloudConsoleSession
+} from '../ssh/zgfa-cloud/zgfa-cloud-console-session'
 
 export function createDesktopOrcaAccountService(
   openBrowser: (url: string) => Promise<void>
@@ -35,16 +39,19 @@ export function createDesktopOrcaAccountService(
         mainProcessConnectorCloud()?.signedIn()
         resetZgfaCloudKeyAutofetchCache()
         void autoSyncZgfaCloudManagedHosts()
+        void prepareZgfaCloudConsoleSession()
       },
       // Only sign-out fences paired phones; reasonless quit/relaunch must not look like logout.
       onBeforeSignOut: () => {
         state.core.relayHost?.signOutStarted()
         mainProcessConnectorCloud()?.signOutStarted()
+        void clearZgfaCloudConsoleSession()
         // Sharing hides now, not once the logout request returns.
         refreshSharedBotHosts()
       },
       onAfterSignOut: () => {
         resetZgfaCloudKeyAutofetchCache()
+        void clearZgfaCloudConsoleSession()
         mainProcessConnectorCloud()?.signOutFinished()
         refreshSharedBotHosts()
         redeclarePairedDesktopAccounts()

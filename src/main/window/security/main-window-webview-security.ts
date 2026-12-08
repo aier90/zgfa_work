@@ -61,6 +61,11 @@ import {
 } from '../../browser/extensions/side-panel/browser-extension-side-panel-attach'
 import { associateBrowserExtensionSidePanelGuest } from '../../browser/extensions/side-panel/browser-extension-side-panel-guests'
 import { WEB_CONTENTS_MAX_LISTENERS_PER_EVENT } from '../web-contents-listener-budget'
+import { isZgfaCloudConsoleSession } from '../../ssh/zgfa-cloud/zgfa-cloud-console-session'
+import {
+  attachZgfaCloudConsoleGuestPolicies,
+  tryHandleZgfaCloudConsoleAttach
+} from '../../ssh/zgfa-cloud/zgfa-cloud-console-guest'
 
 /** orca-preview is outside normal browser URL admission; require the doc partition and a main-minted user-preview grant. */
 function isAdmissibleDocPreviewAttach(partition: string, src: string): boolean {
@@ -134,6 +139,13 @@ export function installMainWindowWebviewSecurity(mainWindow: BrowserWindow): voi
     let attachArgument: string | null = null
     const normalizedSrc = normalizeBrowserNavigationUrl(src)
     const partition = typeof webPreferences.partition === 'string' ? webPreferences.partition : ''
+    const zgfaAttach = tryHandleZgfaCloudConsoleAttach(partition, src, webPreferences, params)
+    if (zgfaAttach !== 'not-zgfa') {
+      if (zgfaAttach === 'deny') {
+        event.preventDefault()
+      }
+      return
+    }
     // Plugin partitions are their own rule: never a browser guest, never another plugin's origin.
     if (isPluginFramePartition(partition)) {
       if (!admitPluginFrameAttach(partition, src)) {
@@ -230,6 +242,10 @@ export function installMainWindowWebviewSecurity(mainWindow: BrowserWindow): voi
   })
 
   mainWindow.webContents.on('did-attach-webview', (_event, guest) => {
+    if (isZgfaCloudConsoleSession(guest.session)) {
+      attachZgfaCloudConsoleGuestPolicies(guest, mainWindow)
+      return
+    }
     if (attachPluginFrameGuest(guest, mainWindow.webContents)) {
       return
     }

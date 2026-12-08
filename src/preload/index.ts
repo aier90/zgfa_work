@@ -97,6 +97,7 @@ import { grokAccountsApi } from './api/agent-accounts/grok-accounts-bridge'
 import { cursorAccountsApi } from './api/agent-accounts/cursor-accounts-bridge'
 import { copilotAccountsApi } from './api/agent-accounts/copilot-accounts-bridge'
 import { sshApi } from './api/ssh/ssh-bridge'
+import { zgfaCloudConsoleApi } from './api/ssh/zgfa-cloud-console-bridge'
 import { plainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import { legacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
 import { automationsApi } from './api/automations/automations-bridge'
@@ -216,6 +217,7 @@ const api = {
   cursorAccounts: cursorAccountsApi,
   copilotAccounts: copilotAccountsApi,
   ssh: sshApi,
+  zgfaCloudConsole: zgfaCloudConsoleApi,
   plainSsh: plainSshTerminalApi,
   legacyRelayBridge: legacyRelayBridgeApi,
   automations: automationsApi,

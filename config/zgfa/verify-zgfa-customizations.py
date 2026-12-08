@@ -246,10 +246,26 @@ def main() -> int:
         'src/main/ssh/application/ssh-application.ts',
         [
             'registerZgfaCloudSshBindingHandlers',
+            'registerZgfaCloudConsoleHandlers',
             'startAllProjectLiveSyncWatchers',
             'autoSyncZgfaCloudManagedHosts',
         ],
-        'ZGFA Cloud SSH binding handlers, key auto-sync, and live sync watchers must stay registered',
+        'ZGFA Cloud SSH binding handlers, cloud console handlers, key auto-sync, and live sync watchers must stay registered',
+    )
+    require(
+        'src/renderer/src/components/app-rail/app-rail-layout.ts',
+        ["'zgfa-cloud'"],
+        'App Rail must keep 众高云 (zgfa-cloud) destination below mobile',
+    )
+    require(
+        'src/main/window/security/main-window-webview-security.ts',
+        ['tryHandleZgfaCloudConsoleAttach', 'attachZgfaCloudConsoleGuestPolicies'],
+        'Webview security must allowlist the isolated ZGFA Cloud console partition',
+    )
+    require(
+        'src/main/startup/desktop-orca-account-service.ts',
+        ['prepareZgfaCloudConsoleSession', 'clearZgfaCloudConsoleSession'],
+        'ZGFA Cloud console session must sync with desktop sign-in and clear on sign-out',
     )
     require(
         'src/main/ssh/zgfa-cloud/zgfa-cloud-ecs-importer.ts',

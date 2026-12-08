@@ -33217,7 +33217,8 @@
     "activityNew": "New activity",
     "autoHide": "Auto-hide rail",
     "keepOpen": "Keep rail open",
-    "hide": "Hide rail"
+    "hide": "Hide rail",
+    "zgfaCloud": "ZGFA Cloud"
   },
   "chats": {
     "delete": {

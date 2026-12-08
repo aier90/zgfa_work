@@ -31,6 +31,7 @@ import { restoreManagedHostPortForwards } from '../../ipc/ssh/ssh-managed-port-f
 import { broadcastPortForwards } from '../../ipc/ssh/ssh-renderer-broadcast'
 import { registerSshTargetCrudHandlers } from '../../ipc/ssh/ssh-target-crud-handlers'
 import { registerZgfaCloudSshBindingHandlers } from '../../ipc/ssh/zgfa-cloud-ssh-bindings-handlers'
+import { registerZgfaCloudConsoleHandlers } from '../../ipc/ssh/zgfa-cloud-console-handlers'
 import { startAllProjectLiveSyncWatchers } from '../zgfa-cloud/zgfa-cloud-live-sync-watcher'
 import { autoSyncZgfaCloudManagedHosts } from '../zgfa-cloud/zgfa-cloud-key-autofetch'
 import { preloadZgfaCloudSshBindings } from '../zgfa-cloud/zgfa-cloud-ssh-bindings-store'
@@ -121,6 +122,7 @@ export async function startSshApplication({
 
   registerSshTargetCrudHandlers(handle)
   registerZgfaCloudSshBindingHandlers(handle)
+  registerZgfaCloudConsoleHandlers(handle)
   registerSshConnectionHandlers(handle)
   registerSshPortForwardHandlers(handle)
   beforeReady?.()

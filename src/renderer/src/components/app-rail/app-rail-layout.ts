@@ -31,7 +31,8 @@ export const APP_RAIL_DESTINATION_IDS = [
   'automations',
   'skills',
   'plugins',
-  'mobile'
+  'mobile',
+  'zgfa-cloud'
 ] as const
 export type AppRailDestinationId = (typeof APP_RAIL_DESTINATION_IDS)[number]
 

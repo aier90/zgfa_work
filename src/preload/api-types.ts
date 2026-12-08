@@ -72,6 +72,7 @@ import type { SharedBotHostsApi } from './api/shared-bot-hosts-api'
 import type { AvatarGenerationApi } from '../shared/avatar-generation/avatar-generation-contract'
 import type { SpeechApi } from './api/speech/speech-api'
 import type { SshApi } from './api/ssh/ssh-api'
+import type { ZgfaCloudConsoleApi } from '../shared/zgfa/zgfa-cloud-console-types'
 import type { PlainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import type { LegacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
 import type {
@@ -200,6 +201,8 @@ export type PreloadApi = {
   cursorAccounts: CursorAccountsApi
   copilotAccounts: CopilotAccountsApi
   ssh: SshApi
+  /** Desktop only: embedded ZGFA Cloud console session & workbench bridge. */
+  zgfaCloudConsole?: ZgfaCloudConsoleApi
   /** Desktop only: an unmanaged ssh login to a host whose move is blocked. */
   plainSsh?: PlainSshTerminalApi
   /** COMPAT(legacy-relay-bridge): desktop-only, revisit 2027-01-15. */
