@@ -14,7 +14,10 @@ import {
   runRemoteSshCommand,
   shellQuotePosix
 } from './zgfa-cloud-ssh-command'
-import { ensureRemoteGitInstalled } from './zgfa-cloud-remote-git-installer'
+import {
+  buildRemoteDirWritableLines,
+  ensureRemoteGitInstalled
+} from './zgfa-cloud-remote-git-installer'
 import { saveProjectZgfaCloudBinding } from './zgfa-cloud-ssh-bindings-store'
 import {
   CLOUD_REMOTE_NAME,
@@ -45,10 +48,6 @@ const DEFAULT_GITIGNORE = [
 function remoteSafeDirectoryLine(qPath: string): string {
   // BaoTa /web folders are often owned by www:www while SSH logs in as root; register safe.directory once.
   return `git config --global --get-all safe.directory 2>/dev/null | grep -Fxq -- ${qPath} || git config --global --add safe.directory ${qPath}`
-}
-
-function remoteMkdirLine(qPath: string): string {
-  return `mkdir -p ${qPath} 2>/dev/null || { sudo -n mkdir -p ${qPath} && sudo -n chown "$(id -un):$(id -gn)" ${qPath}; }`
 }
 
 async function initLocalGitWithBranch(
@@ -115,7 +114,7 @@ async function initLocalToRemote(
     'set -e',
     'PATH="$PATH:/usr/local/bin:/usr/bin:/bin"',
     'export PATH',
-    remoteMkdirLine(qPath),
+    ...buildRemoteDirWritableLines(qPath),
     remoteSafeDirectoryLine(qPath),
     `if ! ${g} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
     `  ${g} init`,
@@ -186,7 +185,7 @@ async function initRemoteToLocal(
     'set -e',
     'PATH="$PATH:/usr/local/bin:/usr/bin:/bin"',
     'export PATH',
-    remoteMkdirLine(qPath),
+    ...buildRemoteDirWritableLines(qPath),
     remoteSafeDirectoryLine(qPath),
     `if ! ${g} rev-parse --is-inside-work-tree >/dev/null 2>&1; then`,
     `  ${g} init`,

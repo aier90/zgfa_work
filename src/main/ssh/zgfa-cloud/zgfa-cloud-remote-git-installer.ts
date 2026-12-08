@@ -1,6 +1,36 @@
 import type { SshTarget } from '../../../shared/remote-runtime/ssh/ssh-types'
 import { runRemoteSshCommand } from './zgfa-cloud-ssh-command'
 
+export function buildRemoteDirWritableLines(qPath: string): string[] {
+  // When SSH logs in as ecsuser on a server whose existing project dir (e.g. /opt/station or /www/wwwroot/*)
+  // was deployed by root/www, grant ecsuser write access via sudo before git init/push.
+  return [
+    `mkdir -p ${qPath} 2>/dev/null || { sudo -n mkdir -p ${qPath} && sudo -n chown "$(id -un):$(id -gn)" ${qPath}; }`,
+    'if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then',
+    '  NEED_PERM=0',
+    `  if [ ! -w ${qPath} ] || { [ -d ${qPath}/.git ] && [ ! -w ${qPath}/.git ]; }; then`,
+    '    NEED_PERM=1',
+    `  elif [ -n "$(find ${qPath} -maxdepth 3 \\( -name node_modules -o -name vendor -o -name .venv -o -name venv \\) -prune -o ! -name .user.ini ! -writable -print 2>/dev/null | head -n 1)" ]; then`,
+    '    NEED_PERM=1',
+    '  fi',
+    '  if [ "$NEED_PERM" = "1" ]; then',
+    '    ME="$(id -un)"; MG="$(id -gn)"',
+    `    OWN="$(stat -c '%U' ${qPath} 2>/dev/null || ls -ld ${qPath} | awk '{print $3}')"`,
+    `    GRP="$(stat -c '%G' ${qPath} 2>/dev/null || ls -ld ${qPath} | awk '{print $4}')"`,
+    '    if [ "$OWN" = "root" ] || [ "$OWN" = "$ME" ]; then',
+    `      sudo -n chown -R "$ME:$MG" ${qPath} 2>/dev/null || true`,
+    '    elif command -v setfacl >/dev/null 2>&1; then',
+    `      sudo -n setfacl -R -m "u:$ME:rwX" -m "d:u:$ME:rwX" ${qPath} 2>/dev/null || true`,
+    '    else',
+    `      sudo -n chown -R "$ME:$GRP" ${qPath} 2>/dev/null || true`,
+    `      sudo -n chmod -R g+rwX ${qPath} 2>/dev/null || true`,
+    '    fi',
+    '  fi',
+    'fi',
+    `if [ ! -w ${qPath} ]; then echo "云端目录无写入权限（${qPath}），请检查目录属主或 sudo 权限" >&2; exit 43; fi`
+  ]
+}
+
 export async function ensureRemoteGitInstalled(
   target: SshTarget
 ): Promise<{ ok: true; installedNow: boolean } | { ok: false; code: string; message: string }> {
