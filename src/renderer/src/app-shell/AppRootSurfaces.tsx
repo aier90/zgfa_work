@@ -243,18 +243,13 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
             <WorkspaceCleanupDialog />
           </ModalBoundary>
         ) : null}
-      </Suspense>
-      <Suspense fallback={null}>
         {mountedLazyModalIds.has('quick-open') ? (
           <ModalBoundary boundaryId="modal.quick-open" resetKey={activeModal === 'quick-open'}>
             <QuickOpen />
           </ModalBoundary>
         ) : null}
         {mountedLazyModalIds.has('worktree-palette') ? (
-          <ModalBoundary
-            boundaryId="modal.worktree-palette"
-            resetKey={activeModal === 'worktree-palette'}
-          >
+          <ModalBoundary boundaryId="modal.worktree-palette" resetKey={activeModal === 'worktree-palette'}>
             <WorktreeJumpPalette />
           </ModalBoundary>
         ) : null}

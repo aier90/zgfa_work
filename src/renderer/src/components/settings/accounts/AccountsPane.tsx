@@ -83,9 +83,7 @@ export function AccountsPane({
   const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
   const fetchSettings = useAppStore((s) => s.fetchSettings)
   const runtimeEnvironments = useAppStore((s) => s.runtimeEnvironments)
-  const recordedOpenCodeSettingEditsRef = useRef<Set<'cookie' | 'workspaceId' | 'apiKey'>>(
-    new Set()
-  )
+  const recordedOpenCodeSettingEditsRef = useRef(new Set<'cookie' | 'workspaceId' | 'apiKey'>())
   const localAccountRuntime = getSelectedAccountRuntime(
     nativeAccounts ? { ...settings, localAccountRuntime: 'host' } : settings,
     wslSupportedPlatform,
@@ -102,9 +100,7 @@ export function AccountsPane({
   // Late select/remove results belong to their original owner, not the newly shown host.
   const accountOwnerKey = getProviderAccountsOwnerKey(accountOwner)
   const currentAccountOwnerKeyRef = useRef(accountOwnerKey)
-  useEffect(() => {
-    currentAccountOwnerKeyRef.current = accountOwnerKey
-  }, [accountOwnerKey])
+  useEffect(() => { currentAccountOwnerKeyRef.current = accountOwnerKey }, [accountOwnerKey])
   const isCurrentAccountOwner = (): boolean => currentAccountOwnerKeyRef.current === accountOwnerKey
   // Keep real names separate so scope labels cannot interpolate prose fallbacks.
   const remoteServerName = isRemoteAccountScope
@@ -338,7 +334,6 @@ export function AccountsPane({
     node: React.JSX.Element
   ): React.JSX.Element | null => (readsOwnerLocalAccounts && matches(entries) ? node : null)
   const automaticSwitchLabel = t('accounts.automaticSwitch.title', 'Switch accounts automatically')
-  const devinKey = `devin:${accountOwnerKey}`
   const visibleSections = [
     automaticSwitching && matchesSettingsSearch(searchQuery, { title: automaticSwitchLabel }) ? (
       <AutomaticAccountSwitchingSetting
@@ -377,7 +372,7 @@ export function AccountsPane({
     ) : null,
     matches(getAccountsOpencodeSearchEntries()) ? renderOpenCodeAccountsSection(model, t) : null,
     managedDataShown ? (
-      <ManagedDataAccountsSection key={devinKey} provider="devin" target={accountOwner} />
+      <ManagedDataAccountsSection key={`devin:${accountOwnerKey}`} provider="devin" target={accountOwner} />
     ) : null,
     ...renderAccountsUsageSections({
       searchQuery,

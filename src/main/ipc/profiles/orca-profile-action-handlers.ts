@@ -43,6 +43,7 @@ import { cancelOrcaCloudSignIn } from '../../orca-profiles/cloud-auth/profile-cl
 import { isSignInRequiredByManagedPolicy } from '../../orca-profiles/managed-policy/managed-policy-state'
 import { profileIdFromArgs } from './orca-profile-id-arg'
 import { transferProjectArgsFromUnknown } from './orca-profile-project-transfer-args'
+import { registerZgfaAuthActionHandlers } from './zgfa-auth-action-handlers'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 
 export type RegisterOrcaProfileHandlersOptions = {
@@ -285,48 +286,5 @@ export function registerOrcaProfileActionHandlers(
     }
   )
 
-  ipc.handle('orcaProfiles:zgfaLoginPassword', async (_event, rawArgs: unknown) => {
-    const record = typeof rawArgs === 'object' && rawArgs !== null ? (rawArgs as Record<string, unknown>) : {}
-    return orcaAccount.zgfaLoginPassword({
-      phone: typeof record.phone === 'string' ? record.phone : '',
-      password: typeof record.password === 'string' ? record.password : ''
-    })
-  })
-
-  ipc.handle('orcaProfiles:zgfaSendSms', async (_event, rawArgs: unknown) => {
-    const record = typeof rawArgs === 'object' && rawArgs !== null ? (rawArgs as Record<string, unknown>) : {}
-    const purpose = record.purpose === 'bind' ? 'bind' : 'login'
-    return orcaAccount.zgfaSendSms({
-      phone: typeof record.phone === 'string' ? record.phone : '',
-      purpose
-    })
-  })
-
-  ipc.handle('orcaProfiles:zgfaLoginSms', async (_event, rawArgs: unknown) => {
-    const record = typeof rawArgs === 'object' && rawArgs !== null ? (rawArgs as Record<string, unknown>) : {}
-    return orcaAccount.zgfaLoginSms({
-      phone: typeof record.phone === 'string' ? record.phone : '',
-      smsCode: typeof record.smsCode === 'string' ? record.smsCode : '',
-      inviteCode: typeof record.inviteCode === 'string' ? record.inviteCode : undefined
-    })
-  })
-
-  ipc.handle('orcaProfiles:zgfaCreateWechatQr', async () => orcaAccount.zgfaCreateWechatQr())
-
-  ipc.handle('orcaProfiles:zgfaPollWechatStatus', async (_event, rawArgs: unknown) => {
-    const record = typeof rawArgs === 'object' && rawArgs !== null ? (rawArgs as Record<string, unknown>) : {}
-    return orcaAccount.zgfaPollWechatStatus({
-      state: typeof record.state === 'string' ? record.state : ''
-    })
-  })
-
-  ipc.handle('orcaProfiles:zgfaBindWechatPhone', async (_event, rawArgs: unknown) => {
-    const record = typeof rawArgs === 'object' && rawArgs !== null ? (rawArgs as Record<string, unknown>) : {}
-    return orcaAccount.zgfaBindWechatPhone({
-      bindToken: typeof record.bindToken === 'string' ? record.bindToken : '',
-      phone: typeof record.phone === 'string' ? record.phone : '',
-      smsCode: typeof record.smsCode === 'string' ? record.smsCode : '',
-      inviteCode: typeof record.inviteCode === 'string' ? record.inviteCode : undefined
-    })
-  })
+  registerZgfaAuthActionHandlers(ipc, orcaAccount)
 }
