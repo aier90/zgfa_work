@@ -84,6 +84,7 @@ jobs:
             /src/main/ssh/zgfa-cloud/zgfa-cloud-ecs-importer.ts
             /src/main/ipc/ssh/ssh-connect-flow.ts
             /src/renderer/src/components/app-rail/app-rail-layout.ts
+            /src/renderer/src/components/app-rail/app-rail-navigation.ts
             /src/main/window/security/main-window-webview-security.ts
             /src/main/startup/desktop-orca-account-service.ts
             /src/renderer/src/components/settings/repository/RepositoryPane.tsx

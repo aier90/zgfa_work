@@ -258,6 +258,11 @@ def main() -> int:
         'App Rail must keep 众高云 (zgfa-cloud) destination below mobile',
     )
     require(
+        'src/renderer/src/components/app-rail/app-rail-navigation.ts',
+        ["'zgfa-cloud': 'closeZgfaCloudPage'"],
+        'App Rail navigation must close zgfa-cloud when returning to Workspaces or Activity',
+    )
+    require(
         'src/main/window/security/main-window-webview-security.ts',
         ['tryHandleZgfaCloudConsoleAttach', 'attachZgfaCloudConsoleGuestPolicies'],
         'Webview security must allowlist the isolated ZGFA Cloud console partition',
