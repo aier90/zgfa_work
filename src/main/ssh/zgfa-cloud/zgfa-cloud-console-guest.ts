@@ -1,4 +1,4 @@
-import { app, BrowserWindow, shell, type WebContents, type WebPreferences } from 'electron'
+import { BrowserWindow, shell, type WebContents, type WebPreferences } from 'electron'
 import {
   ZGFA_CLOUD_CONSOLE_PARTITION,
   ZGFA_CLOUD_CONSOLE_UA_TOKEN
@@ -25,6 +25,7 @@ export function tryHandleZgfaCloudConsoleAttach(
     return 'deny'
   }
   delete params.preload
+  delete webPreferences.preload
   delete (webPreferences as Record<string, unknown>).preloadURL
   webPreferences.nodeIntegration = false
   webPreferences.contextIsolation = true
@@ -60,7 +61,7 @@ function handleWorkbenchBridgeUrl(rawUrl: string, guest: WebContents): boolean {
     return true
   }
   if (action === 'reauth') {
-    void prepareZgfaCloudConsoleSession(app.getPath('userData'), true).then((res) => {
+    void prepareZgfaCloudConsoleSession(undefined, true).then((res) => {
       if (res.ok && !guest.isDestroyed()) {
         guest.reload()
       } else {

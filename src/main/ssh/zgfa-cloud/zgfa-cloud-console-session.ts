@@ -103,15 +103,39 @@ function resolveSsoBootstrapUrl(): string {
   return `${origin}/auth/sso_bootstrap.php`
 }
 
+async function hasConsoleSessionCookie(ses: Session): Promise<boolean> {
+  const cookies = await ses.cookies
+    .get({ url: ZGFA_CLOUD_CONSOLE_ORIGIN, name: 'PHPSESSID' })
+    .catch(() => [])
+  return cookies.some((cookie) => Boolean(cookie.value))
+}
+
+async function storeConsoleSessionCookie(ses: Session, sessId: string): Promise<boolean> {
+  await ses.cookies.set({
+    url: ZGFA_CLOUD_CONSOLE_ORIGIN,
+    domain: '.zgfa.com',
+    name: 'PHPSESSID',
+    value: sessId,
+    path: '/',
+    secure: true,
+    httpOnly: true,
+    sameSite: 'lax',
+    expirationDate: Math.floor(Date.now() / 1000) + COOKIE_LIFETIME_SECONDS
+  })
+  return hasConsoleSessionCookie(ses)
+}
+
 async function runPrepareSession(
   userDataPath: string,
   forceRefresh: boolean
 ): Promise<ZgfaCloudConsoleSessionResult> {
   const active = ensureActiveOrcaProfile(userDataPath)
-  const cloudSession = readCloudSession(active.profile.id, userDataPath)
+  const storedSession = readCloudSession(active.profile.id, userDataPath)
   const cloudProfileId = active.profile.cloud?.cloudProfileId ?? ''
-  const token = cloudSession?.accessToken?.trim() ?? ''
-  if (!cloudProfileId.startsWith('zgfa:') || !token) {
+  const profileKey = cloudProfileId || active.profile.id
+  const token =
+    storedSession.status === 'found' ? (storedSession.session.accessToken?.trim() ?? '') : ''
+  if (!token || (cloudProfileId && !cloudProfileId.startsWith('zgfa:'))) {
     await clearZgfaCloudConsoleSession()
     return { ok: false, code: 'not_signed_in', message: '请先登录众高账号后再访问众高云控制台' }
   }
@@ -120,37 +144,39 @@ async function runPrepareSession(
   if (
     !forceRefresh &&
     cachedSso &&
-    cachedSso.profileKey === cloudProfileId &&
+    cachedSso.profileKey === profileKey &&
     cachedSso.token === token &&
-    Date.now() - cachedSso.verifiedAt < SESSION_FRESH_TTL_MS
+    Date.now() - cachedSso.verifiedAt < SESSION_FRESH_TTL_MS &&
+    (await hasConsoleSessionCookie(ses))
   ) {
-    const existing = await ses.cookies.get({ domain: 'zgfa.com', name: 'PHPSESSID' }).catch(() => [])
-    if (existing.length > 0) {
-      return {
-        ok: true,
-        url: ZGFA_CLOUD_CONSOLE_HOME_URL,
-        partition: ZGFA_CLOUD_CONSOLE_PARTITION,
-        userAgentSuffix: ZGFA_CLOUD_CONSOLE_UA_TOKEN
-      }
+    return {
+      ok: true,
+      url: ZGFA_CLOUD_CONSOLE_HOME_URL,
+      partition: ZGFA_CLOUD_CONSOLE_PARTITION,
+      userAgentSuffix: ZGFA_CLOUD_CONSOLE_UA_TOKEN
     }
   }
 
-  if (cachedSso && cachedSso.profileKey !== cloudProfileId) {
+  if (cachedSso && cachedSso.profileKey !== profileKey) {
     await ses.clearStorageData().catch(() => undefined)
   }
 
+  const ssoUrl = resolveSsoBootstrapUrl()
+  const requestInit: RequestInit = {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      authorization: `Bearer ${token}`,
+      'content-type': 'application/x-www-form-urlencoded'
+    },
+    body: `token=${encodeURIComponent(token)}`,
+    redirect: 'error',
+    signal: AbortSignal.timeout(SSO_TIMEOUT_MS)
+  }
+
   try {
-    // Use the partition's own Electron session.fetch so Chromium natively stores Set-Cookie: PHPSESSID(.zgfa.com).
-    const response = await ses.fetch(resolveSsoBootstrapUrl(), {
-      method: 'POST',
-      credentials: 'include',
-      headers: {
-        accept: 'application/json',
-        authorization: `Bearer ${token}`
-      },
-      redirect: 'error',
-      signal: AbortSignal.timeout(SSO_TIMEOUT_MS)
-    })
+    // Primary path: partition session.fetch lets Chromium store Set-Cookie: PHPSESSID(.zgfa.com) natively.
+    const response = await ses.fetch(ssoUrl, { ...requestInit, credentials: 'include' })
     const payload = (await response.json().catch(() => null)) as {
       ok?: boolean
       error?: string
@@ -162,25 +188,23 @@ async function runPrepareSession(
         message: '众高云自动登录校验失败，请点击重试或重新登录众高账号'
       }
     }
-    let stored = await ses.cookies.get({ domain: 'zgfa.com', name: 'PHPSESSID' }).catch(() => [])
-    if (stored.length === 0) {
-      const sessId = extractPhpSessId(response.headers)
-      if (sessId) {
-        await ses.cookies.set({
-          url: ZGFA_CLOUD_CONSOLE_ORIGIN,
-          domain: '.zgfa.com',
-          name: 'PHPSESSID',
-          value: sessId,
-          path: '/',
-          secure: true,
-          httpOnly: true,
-          sameSite: 'lax',
-          expirationDate: Math.floor(Date.now() / 1000) + COOKIE_LIFETIME_SECONDS
-        })
-        stored = await ses.cookies.get({ domain: 'zgfa.com', name: 'PHPSESSID' }).catch(() => [])
+    let cookieReady = await hasConsoleSessionCookie(ses)
+    if (!cookieReady) {
+      const fromHeader = extractPhpSessId(response.headers)
+      if (fromHeader) {
+        cookieReady = await storeConsoleSessionCookie(ses, fromHeader)
       }
     }
-    if (stored.length === 0) {
+    if (!cookieReady) {
+      // Fallback: Node fetch preserves raw Set-Cookie headers when Electron net.fetch omits them.
+      const nodeRes = await globalThis.fetch(ssoUrl, requestInit)
+      const nodeSessId = extractPhpSessId(nodeRes.headers)
+      await nodeRes.body?.cancel().catch(() => undefined)
+      if (nodeRes.ok && nodeSessId) {
+        cookieReady = await storeConsoleSessionCookie(ses, nodeSessId)
+      }
+    }
+    if (!cookieReady) {
       return {
         ok: false,
         code: 'missing_session_cookie',
@@ -188,7 +212,7 @@ async function runPrepareSession(
       }
     }
     await ses.cookies.flushStore().catch(() => undefined)
-    cachedSso = { profileKey: cloudProfileId, token, verifiedAt: Date.now() }
+    cachedSso = { profileKey, token, verifiedAt: Date.now() }
     return {
       ok: true,
       url: ZGFA_CLOUD_CONSOLE_HOME_URL,
