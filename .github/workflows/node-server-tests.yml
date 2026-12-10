@@ -160,9 +160,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Release templates skip macos-15. GitHub is not assigning that arm64 runner, and a
-        # cancelled lane fails the whole called workflow before Windows can package.
-        os: ${{ fromJSON(inputs.build_template && '["ubuntu-22.04","ubuntu-24.04-arm","macos-15-intel","windows-2022","windows-11-arm"]' || needs.changes.outputs.runners || '["ubuntu-22.04","ubuntu-24.04-arm","macos-15","macos-15-intel","windows-2022","windows-11-arm"]') }}
+        # Release templates skip both Mac runners. A queued Mac lane holds the Windows package.
+        os: ${{ fromJSON(inputs.build_template && '["ubuntu-22.04","ubuntu-24.04-arm","windows-2022","windows-11-arm"]' || needs.changes.outputs.runners || '["ubuntu-22.04","ubuntu-24.04-arm","macos-15","macos-15-intel","windows-2022","windows-11-arm"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
@@ -920,9 +919,9 @@ jobs:
                   if (lanes.length > count) throw new Error(`Unexpected qualification lanes: ${name}`)
                   const waived = []
                   for (const lane of lanes) {
-                    // GitHub often never assigns a macos-15 arm64 runner. The slot is
-                    // restored from the last shipped prebuild below; a real test failure still stops the release.
-                    const runnerNotAcquired = (lane.conclusion === 'cancelled' || lane.conclusion === 'skipped') && lane.name.endsWith('persistence (macos-15)')
+                    // Mac lanes are optional on release templates. Their slots are restored below.
+                    const runnerNotAcquired = (lane.conclusion === 'cancelled' || lane.conclusion === 'skipped') &&
+                      (lane.name.endsWith('persistence (macos-15)') || lane.name.endsWith('persistence (macos-15-intel)'))
                     if (runnerNotAcquired) {
                       waived.push(lane.id)
                       continue
@@ -932,8 +931,11 @@ jobs:
                     }
                   }
                   const pending = lanes.filter(lane => !waived.includes(lane.id) && lane.status !== 'completed')
-                  const hasArm64Lane = lanes.some(lane => lane.name.endsWith('persistence (macos-15)'))
-                  const seen = lanes.length + (name === 'persistence' && !hasArm64Lane ? 1 : 0)
+                  const optionalMac = name === 'persistence' ? 2 : 0
+                  const presentMac = name === 'persistence'
+                    ? ['persistence (macos-15-intel)', 'persistence (macos-15)'].filter(suffix => lanes.some(lane => lane.name.endsWith(suffix))).length
+                    : 0
+                  const seen = lanes.length + (optionalMac - presentMac)
                   if (seen !== count || pending.length > 0) ready = false
                 }
                 if (ready) return
@@ -947,7 +949,7 @@ jobs:
         with:
           pattern: orcad-prebuild-*
           path: ${{ runner.temp }}/orcad-prebuild-lanes
-      - name: Reuse the shipped darwin-arm64 slot when macos-15 was not acquired
+      - name: Reuse the shipped Mac slots when those runners are not in this release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -955,9 +957,14 @@ jobs:
           FALLBACK_SHA: '2f9e125c1db7d995036fa27ca3124c6966103dd1'
         run: |
           set -euo pipefail
-          dest="$RUNNER_TEMP/orcad-prebuild-lanes/orcad-prebuild-macos-15"
-          if [ -d "$dest" ]; then
-            echo "This run already produced the macos-15 prebuild."
+          missing=0
+          for name in orcad-prebuild-macos-15 orcad-prebuild-macos-15-intel; do
+            if [ ! -d "$RUNNER_TEMP/orcad-prebuild-lanes/$name" ]; then
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 0 ]; then
+            echo "This run already produced both Mac prebuilds."
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$FALLBACK_SHA"
@@ -968,8 +975,14 @@ jobs:
             config/scripts/orcad-distribution \
             pnpm-lock.yaml \
             src/shared/node-runtime
-          gh run download "$FALLBACK_RUN" --repo "$GITHUB_REPOSITORY" --name orcad-prebuild-macos-15 --dir "$dest"
-          test -f "$dest/manifest.json"
+          for name in orcad-prebuild-macos-15 orcad-prebuild-macos-15-intel; do
+            dest="$RUNNER_TEMP/orcad-prebuild-lanes/$name"
+            if [ -d "$dest" ]; then
+              continue
+            fi
+            gh run download "$FALLBACK_RUN" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "$dest"
+            test -f "$dest/manifest.json"
+          done
       - name: Collect the Windows process-table addons
         uses: actions/download-artifact@v8
         with:

@@ -151,7 +151,8 @@ jobs:
           if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
             tag="${GITHUB_REF_NAME}"
             build_windows="true"
-            build_macos="true"
+            # Mac hosted runners are not being assigned, and a queued Mac job blocks publish.
+            build_macos="false"
             if [[ "$tag" == *-* ]]; then
               prerelease="true"
             else
