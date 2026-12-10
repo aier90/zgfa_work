@@ -311,6 +311,8 @@ export type AcpDialect = {
   sessionLostNotice?(notice: string): boolean
   /** A session loss on a resumed session proves the saved provider session cannot be resumed again. */
   replacesPoisonedSession?(error: Error): boolean
+  /** This loss proves that even when the child created the session, the next start must not resume it. */
+  poisonLostSessionWithoutResume?: true
   /** Some failed turns only make the conversation unusable if it was resumed. */
   sessionLossNeedsResume?(error: Error): boolean
   /** Rejects a config-option value the agent reported (e.g. an internal display enum); returns reason. */

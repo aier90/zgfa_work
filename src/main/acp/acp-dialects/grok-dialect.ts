@@ -12,6 +12,7 @@ import { grokThreadGoalReport } from './grok-goal-updates'
 import { grokBackgroundTaskStop } from './grok-background-task-stop'
 import {
   grokAuthErrorFrame,
+  grokLostSessionIsUnusable,
   grokCompletionMapping,
   grokPromptCompleteFailure,
   grokPromptErrorDetail,
@@ -295,9 +296,11 @@ export const GROK_ACP_DIALECT: AcpDialect = {
   modelEfforts: grokModelEfforts,
   builtinCommands: grokBuiltinCommands,
   hookBlock,
-  // Retire this grok.exe. The provider session id stays, so the next turn resumes on a new process.
+  // Retire this grok.exe and drop its provider session. The next send starts a new session.
   sessionLostNotice: isGrokAuthRecoveryExhausted,
   sessionLost: (error) => grokAuthErrorFrame(error) !== undefined,
+  replacesPoisonedSession: grokLostSessionIsUnusable,
+  poisonLostSessionWithoutResume: true,
   promptErrorDetail: grokPromptErrorDetail,
   promptFailure: (error) => {
     const failureFrame = grokAuthErrorFrame(error)

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { AcpAgentError } from '../transport/acp-errors'
 import type { GrokAuthReadResult } from '../../rate-limits/providers/grok/grok-auth'
 import { AcpTimelineTranslator } from '../timeline/acp-timeline-translator'
 import { GROK_ACP_DIALECT } from './grok-dialect'
@@ -42,6 +43,20 @@ describe('grok auth recovery failure', () => {
     expect(isGrokAuthRecoveryExhausted('MCP tool returned 401')).toBe(false)
     expect(
       isGrokAuthRecoveryExhausted('Auth recovery succeeded. MCP server returned (401)')
+    ).toBe(false)
+  })
+
+  it('drops the saved session after an inference 401 so the next send cannot resume it', () => {
+    const lost = new AcpAgentError(-32603, EXHAUSTED)
+    expect(GROK_ACP_DIALECT.replacesPoisonedSession?.(lost)).toBe(true)
+    expect(GROK_ACP_DIALECT.poisonLostSessionWithoutResume).toBe(true)
+    expect(
+      GROK_ACP_DIALECT.replacesPoisonedSession?.(new Error('MCP tool returned 401'))
+    ).toBe(false)
+    expect(
+      GROK_ACP_DIALECT.replacesPoisonedSession?.(
+        new Error('Auth recovery succeeded. MCP server returned (401)')
+      )
     ).toBe(false)
   })
 })

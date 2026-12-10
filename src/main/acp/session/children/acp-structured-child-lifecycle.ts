@@ -317,8 +317,12 @@ export class AcpStructuredChildren {
       session.journalClosed = error.message || error.name
       return
     }
-    if (session.resumed && session.spec.dialect.replacesPoisonedSession?.(error)) {
-      const providerSessionId = session.lane.translator.providerSessionId
+    const replacesSavedSession = session.spec.dialect.replacesPoisonedSession?.(error) === true
+    const poisonThisLoss =
+      replacesSavedSession &&
+      (session.resumed || session.spec.dialect.poisonLostSessionWithoutResume === true)
+    const providerSessionId = session.lane.translator.providerSessionId
+    if (poisonThisLoss && providerSessionId) {
       this.poisonedProviderSessions.set(providerSessionId, true)
       session.lane.apply([acpPoisonedSessionRow(providerSessionId)])
     }

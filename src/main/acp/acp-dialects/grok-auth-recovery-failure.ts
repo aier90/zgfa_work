@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
-import { acpErrorDataWords, type AcpAgentError } from '../transport/acp-errors'
+import { AcpAgentError, acpErrorDataWords } from '../transport/acp-errors'
 import type { AcpDialectNotification, AcpHookBlock, AcpTurnEnding } from './acp-dialect'
 
 /** Shown on the failure row. The CLI's English line stays under Details. */
 export const GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL =
-  'Grok 尝试恢复认证后，推理请求仍返回 401。请在这个 Bot 的运行环境中核对 Grok 登录状态或 API 密钥，再回到原会话继续。'
+  'Grok 尝试恢复认证后，推理请求仍返回 401。这条会话不能再续上，下一次发送会新开一个 Grok 会话。请核对这个 Bot 的登录或 API 密钥。'
 
 export type GrokPresentedFailure = {
   failureDetail: string
@@ -22,6 +22,14 @@ export function isGrokAuthRecoveryExhausted(message: string): boolean {
 }
 
 const promptErrorDataSchema = lazyZodSchema(() => z.looseObject({ message: z.string() }))
+
+/** The saved Grok session cannot be resumed after this loss. */
+export function grokLostSessionIsUnusable(error: Error): boolean {
+  if (error instanceof AcpAgentError && grokAuthErrorFrame(error) !== undefined) {
+    return true
+  }
+  return isGrokAuthRecoveryExhausted(error.message)
+}
 
 export function grokAuthErrorFrame(error: AcpAgentError): string | undefined {
   return [
