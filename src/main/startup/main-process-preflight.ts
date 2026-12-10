@@ -94,7 +94,10 @@ import {
   acquireDesktopProfileLockOrExplain,
   handleMainProcessPreflightFailure
 } from './main-process-preflight-failure'
-import { ensureWindowsAppDataPath } from './windows-startup/windows-app-data-path'
+import {
+  ensureIsolatedNonWindowsAppDataPath,
+  ensureWindowsAppDataPath
+} from './windows-startup/windows-app-data-path'
 import { warnIfLayoutOwnerFlagMoved } from '../layout-owner/desktop-layout-owner-flag'
 
 export type MainProcessPreflightOptions = {
@@ -114,8 +117,9 @@ export function runMainProcessPreflight(options: MainProcessPreflightOptions): b
 
 function initializeMainProcessPreflight(options: MainProcessPreflightOptions): boolean {
   const isDev = !app.isPackaged
-  // Resolve Windows appData before recovery/instance-lock steps can read userData.
+  // Resolve isolated profile paths before recovery/instance-lock steps can read userData.
   ensureWindowsAppDataPath(app)
+  ensureIsolatedNonWindowsAppDataPath(app)
   if (runProfileStateRecoveryPreflight()) {
     return false
   }

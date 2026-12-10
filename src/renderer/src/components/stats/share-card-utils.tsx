@@ -227,7 +227,7 @@ export function CardFooter(props: {
             marginLeft: 5
           }}
         >
-          {t('auto.components.stats.share.card.utils.19f4b4dc75', 'github.com/aier90/zgfa_work')}
+          {t('auto.components.stats.share.card.utils.19f4b4dc75', 'github.com/aier90/zgfade')}
         </span>
       </div>
     </div>

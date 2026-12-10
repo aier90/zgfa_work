@@ -6,7 +6,7 @@ import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
-const ORCA_GITHUB_URL = 'https://github.com/aier90/zgfa_work'
+const ORCA_GITHUB_URL = 'https://github.com/aier90/zgfade'
 
 type SupportState =
   | 'loading'

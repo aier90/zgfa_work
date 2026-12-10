@@ -52,15 +52,15 @@ def main() -> int:
         'Onboarding item must stay in HelpMenuItems',
     )
 
-    # 2. Auto-updater and release notes must always target aier90/zgfa_work, never stablyai/orca.
+    # 2. Auto-updater and release notes must always target aier90/zgfade, never stablyai/orca or legacy zgfa_work.
     require(
         'src/shared/updater/release-channel.ts',
         [
-            "MAIN_RELEASE_REPO = 'aier90/zgfa_work'",
-            "HOURLY_RELEASE_REPO = 'aier90/zgfa_work'",
-            "ADHOC_RELEASE_REPO = 'aier90/zgfa_work'",
+            "MAIN_RELEASE_REPO = 'aier90/zgfade'",
+            "HOURLY_RELEASE_REPO = 'aier90/zgfade'",
+            "ADHOC_RELEASE_REPO = 'aier90/zgfade'",
         ],
-        'updater channels must point to aier90/zgfa_work',
+        'updater channels must point to aier90/zgfade',
     )
     for rel_path in [
         'src/shared/updater/release-channel.ts',
@@ -71,8 +71,8 @@ def main() -> int:
     ]:
         forbid(
             rel_path,
-            ['stablyai/orca'],
-            'updater must never pull releases from upstream stablyai/orca',
+            ['stablyai/orca', 'aier90/zgfa_work'],
+            'updater must never pull releases from upstream stablyai/orca or legacy zgfa_work',
         )
 
     for rel_path in [
@@ -145,13 +145,112 @@ def main() -> int:
     require(
         'config/electron-builder.config.cjs',
         [
+            "const appId = 'com.zgfa.workbench'",
             "owner: 'aier90'",
-            "'zgfa_work'",
+            "repo: devChannelRepo ?? 'zgfade'",
             "productName: '众高AI工作台'",
+            "updaterCacheDirName: 'zgfade-updater'",
+            "executableName: 'zgfade'",
+            "to: 'cli/zgfade.exe'",
+            "to: 'bin/zgfade'",
             "artifactName: 'zgfa-macos-${arch}.${ext}'",
         ],
-        'electron-builder must preserve ZGFA branding, ASCII macOS zip/dmg names, and GitHub publish repo',
+        'electron-builder must preserve ZGFA branding, zgfade isolation, ASCII macOS names, and aier90/zgfade publish repo',
     )
+    forbid(
+        'config/electron-builder.config.cjs',
+        ["executableName: 'ZGFA'", "'zgfa_work'"],
+        'ZGFA Workbench must not share ZGFA.exe with ZGFA AI Browser or point to legacy zgfa_work',
+    )
+    require(
+        'config/nsis/orca-installer-hooks.nsh',
+        [
+            '$INSTDIR\\ZGFA.exe',
+            '$APPDATA\\zgfa\\wsl-distro-holders\\*.json',
+            '$INSTDIR\\resources\\cli',
+            '$LOCALAPPDATA\\zgfade\\daemon-host',
+        ],
+        'NSIS hooks must isolate zgfade daemon-host, preserve legacy ZGFA.exe shortcut upgrades, and clean zgfade CLI PATH',
+    )
+    forbid(
+        'config/nsis/orca-installer-hooks.nsh',
+        ['orca-terminal-daemon.exe', '$LOCALAPPDATA\\Orca\\daemon-host'],
+        'NSIS uninstall must never kill or delete Official Orca terminal daemon files',
+    )
+    require(
+        'src/main/daemon/executable-host/windows/daemon-host-relocation.ts',
+        ["LOCAL_HOST_ROOT_NAME = 'zgfade'"],
+        'Windows daemon host relocation must stay isolated under %LOCALAPPDATA%\\zgfade',
+    )
+    require(
+        'src/main/startup/windows-startup/windows-app-data-path.ts',
+        ["ZGFA_WINDOWS_PROFILE_DIRECTORY = 'zgfa'", "ZGFA_POSIX_PROFILE_DIRECTORY = 'zgfade'"],
+        'Windows must keep %APPDATA%\\zgfa for existing users; macOS/Linux must stay isolated under zgfade',
+    )
+    require(
+        'src/main/startup/main-process-preflight.ts',
+        ['ensureIsolatedNonWindowsAppDataPath(app)'],
+        'macOS/Linux preflight must isolate userData from Official Orca',
+    )
+    require(
+        'src/main/bots/bot-skill-copy-manifest.ts',
+        ["COPIES_MANIFEST_DIR = '.zgfa'"],
+        'Bot skill copy manifest must stay isolated in ~/.zgfa',
+    )
+    forbid(
+        'src/main/uninstall/orca-install-identity.ts',
+        ["'Orca.exe'"],
+        'Uninstall identity check must not misidentify Official Orca as another ZGFA Workbench install',
+    )
+    require(
+        'src/main/cli/installation/cli-install-constants.ts',
+        ["DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/zgfade'", "ZGFA_CLI_COMMAND_NAME = 'zgfade'"],
+        'Global CLI command must stay zgfade to coexist cleanly with Official Orca',
+    )
+    require(
+        'src/main/cli/packaged-assets/bundled-cli-launcher-path.ts',
+        ["join(resourcesPath, 'cli', 'zgfade.exe')", "join(resourcesPath, 'bin', 'zgfade')"],
+        'Public packaged CLI launchers must use isolated zgfade paths',
+    )
+    require(
+        'native/windows-cli-launcher/src/main.rs',
+        ['"zgfade.exe"', 'ORCA_USER_DATA_PATH'],
+        'Windows CLI launcher must resolve zgfade.exe and default to %APPDATA%\\zgfa',
+    )
+    require(
+        'resources/darwin/bin/orca',
+        ['CFBundleExecutable', 'ORCA_USER_DATA_PATH'],
+        'macOS CLI launcher must resolve CFBundleExecutable dynamically and pin zgfade userData',
+    )
+    for mac_iso_path in [
+        'src/main/daemon/executable-host/macos/macos-daemon-job-label.ts',
+        'src/shared/remote-runtime/serve-supervisor/serve-bundle-coordination.ts',
+        'src/main/computer/macos-permissions/macos-computer-use-permissions.ts',
+        'src/main/orca-profiles/managed-policy/managed-policy-paths.ts',
+        'config/scripts/native-build/macos/build-computer-macos.mjs',
+        'config/scripts/native-build/macos/build-menu-bar-macos.mjs',
+        'config/scripts/native-build/macos/build-notification-status-macos.mjs',
+    ]:
+        forbid(
+            mac_iso_path,
+            ['com.stablyai.orca'],
+            'macOS launchd labels, helpers, and managed policies must use com.zgfa.workbench.*',
+        )
+    for wf_path in [
+        '.github/workflows/zgfa-release.yml',
+        '.github/workflows/zgfa-mobile-android.yml',
+        '.github/workflows/zgfa-mobile-ios.yml',
+    ]:
+        forbid(
+            wf_path,
+            ['aier90/zgfa_work'],
+            'ZGFA workflows must match renamed repository aier90/zgfade',
+        )
+        require(
+            wf_path,
+            ["'aier90/zgfade'"],
+            'ZGFA workflows must gate on aier90/zgfade',
+        )
     require(
         '.github/workflows/zgfa-release.yml',
         ['./.github/workflows/qualified-orcad-template.yml', "ORCA_REQUIRE_ORCAD_TEMPLATE: '1'"],
@@ -179,8 +278,8 @@ def main() -> int:
     )
     require(
         'mobile/src/app-update/github-release-update-source.ts',
-        ['https://m.zgfa.com/download/android/version.json', 'aier90/zgfa_work'],
-        'Android update check must target ZGFA m.zgfa.com and aier90/zgfa_work',
+        ['https://m.zgfa.com/download/android/version.json', 'aier90/zgfade'],
+        'Android update check must target ZGFA m.zgfa.com and aier90/zgfade',
     )
     forbid(
         'mobile/src/settings/about-screen.tsx',
@@ -306,13 +405,13 @@ def main() -> int:
     ]:
         forbid(
             rel_path,
-            ['stablyai/orca'],
-            'user-facing GitHub Star / Issues / Share links must target aier90/zgfa_work',
+            ['stablyai/orca', 'aier90/zgfa_work'],
+            'user-facing GitHub Star / Issues / Share links must target aier90/zgfade',
         )
         require(
             rel_path,
-            ['aier90/zgfa_work'],
-            'user-facing GitHub Star / Issues / Share links must target aier90/zgfa_work',
+            ['aier90/zgfade'],
+            'user-facing GitHub Star / Issues / Share links must target aier90/zgfade',
         )
     icon_path = ROOT / 'mobile/assets/icon.png'
     if icon_path.is_file():

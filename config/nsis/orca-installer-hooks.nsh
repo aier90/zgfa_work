@@ -24,7 +24,7 @@
   WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}" "" "${NAME}"
   WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\DefaultIcon" "" "$appExe,0"
   WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\shell\open" "" "Open with ${PRODUCT_NAME}"
-  WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\shell\open\command" "" '"$appExe" "%1"'
+  WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\shell\open\command" "" '"$appExe" --user-data-dir="$APPDATA\zgfa" "%1"'
 !macroend
 
 ; keepShortcuts leaves the first install's .lnk untouched on update. If the shell resolved it while the
@@ -81,6 +81,11 @@
     StrCpy $R0 $R4 "" $R2
     ${if} $R0 == $R1
       !insertmacro ORCA_REWRITE_SHORTCUT $R5
+    ${elseIf} $R4 == "$INSTDIR\ZGFA.exe"
+      ; Upgrade from legacy ZGFA.exe builds: rewrite shortcuts in this install dir once ZGFA.exe is replaced.
+      ${ifNot} ${FileExists} "$INSTDIR\ZGFA.exe"
+        !insertmacro ORCA_REWRITE_SHORTCUT $R5
+      ${endIf}
     ${endIf}
   ${endIf}
   Pop $R5
@@ -102,6 +107,9 @@
   !insertmacro ORCA_REPAIR_MOVED_SHORTCUT "$newStartMenuLink"
   !insertmacro ORCA_REPAIR_MOVED_SHORTCUT "$newDesktopLink"
   !insertmacro ORCA_REPAIR_MOVED_SHORTCUT "$QUICKLAUNCH\User Pinned\TaskBar\${SHORTCUT_NAME}.lnk"
+  ; electron-builder registers zgfa:// without a profile argument. Keep it on this fork's
+  ; roaming folder even when the shortcut args were cleared. Do not write orca://: official Orca owns it.
+  WriteRegStr SHELL_CONTEXT "Software\Classes\zgfa\shell\open\command" "" '"$appExe" --user-data-dir="$APPDATA\zgfa" "%1"'
   ; Why: Explorer caches the association list until told otherwise.
   System::Call "shell32::SHChangeNotify(i,i,i,i) (0x08000000, 0x1000, 0, 0)"
 !macroend
@@ -124,9 +132,8 @@
     ${else}
       StrCpy $2 '/FI "USERNAME eq $1"'
     ${endIf}
+    ; Only terminate this fork's own executable; never kill Official Orca's terminal daemon or ZGFA Browser's ZGFA.exe.
     nsExec::Exec 'taskkill /F /IM "${APP_EXECUTABLE_FILENAME}" $2'
-    Pop $0
-    nsExec::Exec 'taskkill /F /IM "orca-terminal-daemon.exe" $2'
     Pop $0
     ; WSL hosts: the detached wsl.exe holders and each host's server keep their distros running. Orca
     ; ends only the holders its profile recorded, each checked by pid, start time and command line.
@@ -142,28 +149,19 @@
     ${endIf}
     StrCpy $1 ""
     StrCpy $2 ""
+    ; Check this fork's roaming profile (%APPDATA%\zgfa); never probe %APPDATA%\orca owned by official Orca.
+    ${if} ${FileExists} "$APPDATA\zgfa\wsl-distro-holders\*.json"
+      StrCpy $1 "1"
+    ${endIf}
+    ${if} ${FileExists} "$APPDATA\zgfa\orca-wsl-host-deployments.json"
+      StrCpy $2 "1"
+    ${endIf}
     ${if} ${FileExists} "$APPDATA\${APP_FILENAME}\wsl-distro-holders\*.json"
       StrCpy $1 "1"
     ${endIf}
     ${if} ${FileExists} "$APPDATA\${APP_FILENAME}\orca-wsl-host-deployments.json"
       StrCpy $2 "1"
     ${endIf}
-    !ifdef APP_PRODUCT_FILENAME
-      ${if} ${FileExists} "$APPDATA\${APP_PRODUCT_FILENAME}\wsl-distro-holders\*.json"
-        StrCpy $1 "1"
-      ${endIf}
-      ${if} ${FileExists} "$APPDATA\${APP_PRODUCT_FILENAME}\orca-wsl-host-deployments.json"
-        StrCpy $2 "1"
-      ${endIf}
-    !endif
-    !ifdef APP_PACKAGE_NAME
-      ${if} ${FileExists} "$APPDATA\${APP_PACKAGE_NAME}\wsl-distro-holders\*.json"
-        StrCpy $1 "1"
-      ${endIf}
-      ${if} ${FileExists} "$APPDATA\${APP_PACKAGE_NAME}\orca-wsl-host-deployments.json"
-        StrCpy $2 "1"
-      ${endIf}
-    !endif
     ${if} $installMode == "all"
       SetShellVarContext all
     ${endIf}
@@ -177,9 +175,9 @@
       nsExec::Exec '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --orca-uninstall-release-wsl-holders'
       Pop $0
     ${endIf}
-    ; Agent hook entries call the ~/.orca\agent-hooks scripts by bare path. Those scripts outlive the
-    ; app, but once that folder is removed every agent fails a hook per event, so the last Orca for
-    ; this user takes the entries out. Another install, or an unreadable registry, keeps them.
+    ; Agent hook entries call the ~/.zgfa\agent-hooks scripts by bare path. Those scripts outlive the
+    ; app, but once that folder is removed every agent fails a hook per event, so the last 众高AI工作台
+    ; for this user takes the entries out. Another install, or an unreadable registry, keeps them.
     ; Best effort: the exit code never blocks uninstall.
     ; Sync the flag with AGENT_HOOKS_UNINSTALL_FLAG in src/main/startup/uninstall/agent-hooks-uninstall-preflight.ts.
     !insertmacro ORCA_OTHER_INSTALL_STATE $1
@@ -187,7 +185,8 @@
       nsExec::Exec '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --orca-uninstall-remove-agent-hooks'
       Pop $0
     ${endIf}
-    ; The `orca` command's PATH entry (Settings → Command line) would otherwise outlive the app.
+    ; Drop both the public zgfade CLI dir and any legacy resources\bin PATH entry from earlier installs.
+    !insertmacro ORCA_REMOVE_USER_PATH_ENTRY "$INSTDIR\resources\cli"
     !insertmacro ORCA_REMOVE_USER_PATH_ENTRY "$INSTDIR\resources\bin"
     ; Remove relocated daemon-host mirrors only when no other install remains for this user.
     ; Under per-machine ($installMode == "all"), switch to current so $LOCALAPPDATA resolves to
@@ -198,8 +197,8 @@
       ${if} $installMode == "all"
         SetShellVarContext current
       ${endIf}
-      RMDir /r "$LOCALAPPDATA\Orca\daemon-host"
-      RMDir /r "$LOCALAPPDATA\Orca\daemon-host-profiles"
+      RMDir /r "$LOCALAPPDATA\zgfade\daemon-host"
+      RMDir /r "$LOCALAPPDATA\zgfade\daemon-host-profiles"
       ${if} $installMode == "all"
         SetShellVarContext all
       ${endIf}

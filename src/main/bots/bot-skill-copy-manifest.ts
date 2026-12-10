@@ -8,7 +8,7 @@ import { realFolderUnderRoot } from '../filesystem/real-folder-under-root'
 import type { RecordedSkillTreeStat } from './bot-skill-copy-stat-cache'
 import { compareCodeUnits, digestSkillTree, inspectPathState } from './bot-skill-copy-tree'
 
-const COPIES_MANIFEST_DIR = '.orca'
+const COPIES_MANIFEST_DIR = '.zgfa'
 const COPIES_MANIFEST_FILE = 'bot-skill-copies.json'
 const COPIES_MANIFEST_VERSION = 1
 const SHA256_HEX = /^[a-f0-9]{64}$/u

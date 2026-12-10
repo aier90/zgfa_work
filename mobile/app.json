@@ -2,7 +2,7 @@
   "expo": {
     "name": "众高AI工作台",
     "slug": "zgfa-mobile",
-    "version": "0.0.83",
+    "version": "0.0.84",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -91,7 +91,7 @@
         "android.permission.USE_FINGERPRINT"
       ],
       "package": "com.zgfa.workbench",
-      "versionCode": 45
+      "versionCode": 46
     },
     "plugins": [
       "expo-router",

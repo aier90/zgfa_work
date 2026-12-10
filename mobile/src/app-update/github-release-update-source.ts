@@ -3,7 +3,7 @@ import { compareAppVersions } from '../../../src/shared/app-lifecycle/identity/a
 import type { AppUpdateCheckResult, AppUpdateSource } from './app-update-source'
 import { isNewerReleaseVersion } from './app-update-source'
 
-const REPO_API = 'https://api.github.com/repos/aier90/zgfa_work'
+const REPO_API = 'https://api.github.com/repos/aier90/zgfade'
 const ZGFA_ANDROID_VERSION_URL = 'https://m.zgfa.com/download/android/version.json'
 const ZGFA_ANDROID_APK_URL = 'https://m.zgfa.com/downloads/zgfa-mobile-android.apk'
 // Use tag refs: newest-first release/Atom windows can fill with desktop releases and hide mobile updates; Android releases all carry prerelease flag.

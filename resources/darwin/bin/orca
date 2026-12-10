@@ -39,8 +39,24 @@ if [ -z "$APP_PATH" ]; then
 fi
 
 CONTENTS="$APP_PATH/Contents"
-ELECTRON="$CONTENTS/MacOS/Orca"
+APP_EXECUTABLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$CONTENTS/Info.plist" 2>/dev/null || true)"
+if [ -n "$APP_EXECUTABLE" ] && [ -x "$CONTENTS/MacOS/$APP_EXECUTABLE" ]; then
+	ELECTRON="$CONTENTS/MacOS/$APP_EXECUTABLE"
+elif [ -x "$CONTENTS/MacOS/众高AI工作台" ]; then
+	ELECTRON="$CONTENTS/MacOS/众高AI工作台"
+else
+	ELECTRON="$CONTENTS/MacOS/Orca"
+fi
 CLI="$CONTENTS/Resources/app.asar.unpacked/out/cli/index.js"
+
+if [ -z "${ORCA_USER_DATA_PATH:-}" ]; then
+	MAC_APP_SUPPORT="$HOME/Library/Application Support"
+	if [ -d "$MAC_APP_SUPPORT/zgfade" ] || [ ! -d "$MAC_APP_SUPPORT/众高AI工作台" ]; then
+		export ORCA_USER_DATA_PATH="$MAC_APP_SUPPORT/zgfade"
+	else
+		export ORCA_USER_DATA_PATH="$MAC_APP_SUPPORT/众高AI工作台"
+	fi
+fi
 
 export ORCA_NODE_OPTIONS="${NODE_OPTIONS-}"
 export ORCA_NODE_REPL_EXTERNAL_MODULE="${NODE_REPL_EXTERNAL_MODULE-}"

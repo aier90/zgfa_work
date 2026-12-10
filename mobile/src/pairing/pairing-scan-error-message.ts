@@ -21,7 +21,7 @@ function isOrcaInstallUrl(data: string): boolean {
         return path === '/join/YjeGMQBA'
       case 'https://github.com':
         return (
-          /^\/aier90\/zgfa_work\/releases\/download\/android-v[^/]+\/[^/]+\.apk$/.test(path) ||
+          /^\/aier90\/zgfade\/releases\/download\/android-v[^/]+\/[^/]+\.apk$/.test(path) ||
           /^\/stablyai\/orca\/releases\/download\/mobile-android-v[^/]+\/app-release\.apk$/.test(
             path
           )

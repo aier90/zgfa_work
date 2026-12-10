@@ -1,5 +1,6 @@
 @echo off
 setlocal
+if not defined ORCA_USER_DATA_PATH set "ORCA_USER_DATA_PATH=%APPDATA%\zgfa"
 set "SCRIPT_DIR=%~dp0"
 set "LAUNCHER=%SCRIPT_DIR%orca.exe"
 

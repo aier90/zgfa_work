@@ -51,12 +51,31 @@ fn main() {
         ))
     };
 
-    let electron_path = app_directory.join("Orca.exe");
-    if !electron_path.is_file() {
-        fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
-            resources_directory.display()
-        ));
+    let electron_path = ["zgfade.exe", "ZGFA.exe", "Orca.exe"]
+        .iter()
+        .map(|name| app_directory.join(name))
+        .find(|candidate| candidate.is_file())
+        .unwrap_or_else(|| {
+            fail(&format!(
+                "Unable to locate zgfade.exe next to \"{}\"",
+                resources_directory.display()
+            ))
+        });
+
+    if env::var_os("ORCA_USER_DATA_PATH").is_none() {
+        let exe_name = electron_path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or_default();
+        if exe_name.eq_ignore_ascii_case("zgfade.exe")
+            || exe_name.eq_ignore_ascii_case("ZGFA.exe")
+        {
+            if let Some(app_data) = env::var_os("APPDATA") {
+                if !app_data.is_empty() {
+                    env::set_var("ORCA_USER_DATA_PATH", PathBuf::from(app_data).join("zgfa"));
+                }
+            }
+        }
     }
 
     let cli_path: PathBuf = resources_directory
@@ -80,10 +99,17 @@ fn main() {
     env::set_var("ELECTRON_RUN_AS_NODE", "1");
     env::set_var("ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER", "1");
     let requested_command = env::var("ORCA_CLI_COMMAND").unwrap_or_default();
+    let launcher_is_zgfade = launcher
+        .file_stem()
+        .and_then(|stem| stem.to_str())
+        .map(|stem| stem.eq_ignore_ascii_case("zgfade"))
+        .unwrap_or(false);
     env::set_var(
         "ORCA_CLI_COMMAND",
         if requested_command == "orca-ide" {
             "orca-ide"
+        } else if requested_command == "zgfade" || launcher_is_zgfade {
+            "zgfade"
         } else {
             "orca"
         },

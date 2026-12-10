@@ -40,7 +40,7 @@ env:
 
 jobs:
   prepare:
-    if: github.repository == 'aier90/zgfa_work'
+    if: github.repository == 'aier90/zgfade'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -56,9 +56,28 @@ jobs:
           sparse-checkout: |
             /package.json
             /config/electron-builder.config.cjs
+            /config/nsis/orca-installer-hooks.nsh
             /config/zgfa/verify-zgfa-customizations.py
+            /native/windows-cli-launcher/src/main.rs
+            /resources/win32/bin/zgfade.cmd
+            /resources/darwin/bin/orca
+            /src/main/daemon/executable-host/windows/daemon-host-relocation.ts
+            /src/main/daemon/executable-host/macos/macos-daemon-job-label.ts
+            /src/shared/remote-runtime/serve-supervisor/serve-bundle-coordination.ts
+            /src/main/computer/macos-permissions/macos-computer-use-permissions.ts
+            /src/main/orca-profiles/managed-policy/managed-policy-paths.ts
+            /src/main/bots/bot-skill-copy-manifest.ts
+            /src/main/startup/windows-startup/windows-app-data-path.ts
+            /src/main/startup/main-process-preflight.ts
+            /src/main/uninstall/orca-install-identity.ts
+            /src/main/cli/installation/cli-install-constants.ts
+            /src/main/cli/packaged-assets/bundled-cli-launcher-path.ts
+            /config/scripts/native-build/macos/build-computer-macos.mjs
+            /config/scripts/native-build/macos/build-menu-bar-macos.mjs
+            /config/scripts/native-build/macos/build-notification-status-macos.mjs
             /.github/workflows/zgfa-release.yml
             /.github/workflows/zgfa-mobile-android.yml
+            /.github/workflows/zgfa-mobile-ios.yml
             /src/renderer/src/App.tsx
             /src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx
             /src/renderer/src/components/onboarding/landing/landing-layout.tsx

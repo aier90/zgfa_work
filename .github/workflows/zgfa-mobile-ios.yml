@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   ios-build:
-    if: github.repository == 'aier90/zgfa_work'
+    if: github.repository == 'aier90/zgfade'
     runs-on: macos-26
     timeout-minutes: 90
 
@@ -167,7 +167,7 @@ jobs:
   ios-distribute:
     name: Distribute to external TestFlight testers
     needs: ios-build
-    if: github.repository == 'aier90/zgfa_work' && inputs.testflight_groups != ''
+    if: github.repository == 'aier90/zgfade' && inputs.testflight_groups != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
 

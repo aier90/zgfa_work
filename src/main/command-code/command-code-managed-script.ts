@@ -35,7 +35,7 @@ export function buildCommandCodeManagedScript(
       '  set "ORCA_COMMAND_CODE_ENDPOINT_DIR=%%~fD\\agent-hooks"',
       '  call :scanEndpointDir',
       ')',
-      'set "ORCA_COMMAND_CODE_ENDPOINT_DIR=%APPDATA%\\orca\\agent-hooks"',
+      'set "ORCA_COMMAND_CODE_ENDPOINT_DIR=%APPDATA%\\zgfa\\agent-hooks"',
       'call :scanEndpointDir',
       'exit /b 0',
       ':scanEndpointDir',

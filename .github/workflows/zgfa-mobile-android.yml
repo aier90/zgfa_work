@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build-android-apk:
-    if: github.repository == 'aier90/zgfa_work'
+    if: github.repository == 'aier90/zgfade'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:

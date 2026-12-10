@@ -12,9 +12,9 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 }
 
 /** Route all update channels to ZGFA's GitHub repository so upstream Orca releases are never offered. */
-export const HOURLY_RELEASE_REPO = 'aier90/zgfa_work'
-export const ADHOC_RELEASE_REPO = 'aier90/zgfa_work'
-export const MAIN_RELEASE_REPO = 'aier90/zgfa_work'
+export const HOURLY_RELEASE_REPO = 'aier90/zgfade'
+export const ADHOC_RELEASE_REPO = 'aier90/zgfade'
+export const MAIN_RELEASE_REPO = 'aier90/zgfade'
 
 /** The dev channels, each published to its own repo rather than the main one. */
 const DEDICATED_REPO_CHANNELS = ['hourly', 'adhoc'] as const

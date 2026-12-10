@@ -28,8 +28,8 @@ const ORCA_BUNDLE_ID = 'com.zgfa.workbench'
 // Cask tokens from Casks/orca.rb and Casks/orca@rc.rb.
 const ORCA_CASKS = ['orca', 'orca@rc']
 const CASKROOMS = ['/opt/homebrew/Caskroom', '/usr/local/Caskroom']
-const LINUX_PACKAGE_NAME = 'orca-ide'
-const LINUX_PACKAGE_EXECUTABLE = '/opt/Orca/orca-ide'
+const LINUX_PACKAGE_NAME = 'zgfade'
+const LINUX_PACKAGE_EXECUTABLE = '/opt/zgfade/zgfade'
 
 function pathExists(path: string): Promise<boolean> {
   return access(path).then(
@@ -72,12 +72,14 @@ async function otherMacBuild(
 
 function windowsInstallDirs(env: NodeJS.ProcessEnv): string[] {
   return [
-    env.LOCALAPPDATA ? win32.join(env.LOCALAPPDATA, 'Programs', 'Orca') : null,
-    env.ProgramFiles ? win32.join(env.ProgramFiles, 'Orca') : null
+    env.LOCALAPPDATA ? win32.join(env.LOCALAPPDATA, 'Programs', 'zgfade') : null,
+    env.ProgramFiles ? win32.join(env.ProgramFiles, 'zgfade') : null,
+    env.LOCALAPPDATA ? win32.join(env.LOCALAPPDATA, 'Programs', 'ZGFA') : null,
+    env.ProgramFiles ? win32.join(env.ProgramFiles, 'ZGFA') : null
   ].filter((dir): dir is string => dir !== null)
 }
 
-// Mirrors config/nsis/orca-other-install-check.nsh: the other registration is the other install dir.
+// Mirrors config/nsis/orca-other-install-check.nsh: only detect another ZGFA Workbench install, never Official Orca.
 async function otherWindowsBuild(
   input: Required<OrcaInstallIdentityInput>,
   own: string | null
@@ -85,9 +87,10 @@ async function otherWindowsBuild(
   for (const dir of windowsInstallDirs(input.env)) {
     if (
       dir.toLowerCase() !== own?.toLowerCase() &&
-      (await input.exists(win32.join(dir, 'Orca.exe')))
+      ((await input.exists(win32.join(dir, 'zgfade.exe'))) ||
+        (await input.exists(win32.join(dir, 'ZGFA.exe'))))
     ) {
-      return `Orca in ${dir}`
+      return `众高AI工作台 in ${dir}`
     }
   }
   return null

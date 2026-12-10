@@ -14,10 +14,14 @@ import {
 } from '../appimage/appimage-extracted-root'
 import { resolveGenerationStableLauncherPath } from '../appimage/appimage-generation-stable-launcher'
 import {
-  getBundledLauncherPath,
+  getBundledPublicLauncherPath,
   LINUX_CLI_COMMAND_NAME
 } from '../packaged-assets/bundled-cli-launcher-path'
-import { DEFAULT_MAC_COMMAND_PATH, DEV_COMMAND_NAME } from './cli-install-constants'
+import {
+  DEFAULT_MAC_COMMAND_PATH,
+  DEV_COMMAND_NAME,
+  ZGFA_CLI_COMMAND_NAME
+} from './cli-install-constants'
 import { ensureDevLauncher } from '../launchers/cli-dev-launcher'
 import type { CliInstallerOptions, InstallSpec } from './cli-installer-contracts'
 import {
@@ -70,7 +74,7 @@ export abstract class CliInstallLocation {
       // Why: development builds must not claim the production shell command.
       return DEV_COMMAND_NAME
     }
-    return this.platform === 'linux' ? LINUX_CLI_COMMAND_NAME : 'orca'
+    return this.platform === 'linux' ? LINUX_CLI_COMMAND_NAME : ZGFA_CLI_COMMAND_NAME
   }
 
   constructor(options: CliInstallerOptions = {}) {
@@ -92,7 +96,7 @@ export abstract class CliInstallLocation {
     const candidateMacPath = options.defaultMacCommandPath ?? DEFAULT_MAC_COMMAND_PATH
     this.macCommandPath = existsSync(dirname(candidateMacPath))
       ? candidateMacPath
-      : join(this.homePath, '.local', 'bin', 'orca')
+      : join(this.homePath, '.local', 'bin', ZGFA_CLI_COMMAND_NAME)
     this.privilegedRunner = options.privilegedRunner ?? runMacPrivilegedCommand
     this.userPathReader = options.userPathReader ?? readWindowsUserPathRegistry
     this.userPathMutationReader =
@@ -238,7 +242,7 @@ export abstract class CliInstallLocation {
 
     if (this.platform === 'win32') {
       // Why: NSIS /D installs can live outside LOCALAPPDATA, so use the packaged resources dir as authoritative.
-      return getBundledLauncherPath(this.platform, this.resourcesPath)
+      return getBundledPublicLauncherPath(this.platform, this.resourcesPath)
     }
 
     return null
@@ -269,7 +273,7 @@ export abstract class CliInstallLocation {
       if (stableLauncher) {
         return stableLauncher
       }
-      const bundledPath = getBundledLauncherPath(this.platform, this.resourcesPath)
+      const bundledPath = getBundledPublicLauncherPath(this.platform, this.resourcesPath)
       return bundledPath && existsSync(bundledPath) ? bundledPath : null
     }
 

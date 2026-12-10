@@ -27,7 +27,7 @@ import { useSidebarFeedbackImages } from './use-sidebar-feedback-images'
 import { openHelpLink } from '../chrome/help-link-open'
 import { runWithFinally } from '@/lib/run-with-finally'
 
-const GITHUB_ISSUES_URL = 'https://github.com/aier90/zgfa_work/issues/'
+const GITHUB_ISSUES_URL = 'https://github.com/aier90/zgfade/issues/'
 const DISCORD_URL = 'https://discord.gg/fzjDKHxv8Q'
 const X_URL = 'https://x.com/orca_build'
 
