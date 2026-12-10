@@ -320,8 +320,6 @@ module.exports = {
   appId,
   productName: '众高AI工作台',
   protocols: [{ name: '众高AI工作台', schemes: ['zgfa'] }],
-  // Official Orca owns %LOCALAPPDATA%\orca-updater. A ZGFA update must not land there.
-  updaterCacheDirName: 'zgfade-updater',
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
   ...(devChannelBuildVersion
@@ -579,6 +577,15 @@ module.exports = {
         : join(context.appOutDir, 'resources')
     if (!existsSync(resourcesDir)) {
       throw new Error(`Missing packaged resources directory: ${resourcesDir}`)
+    }
+    // Official Orca owns %LOCALAPPDATA%\orca-updater; electron-builder 26 writes app-update.yml from package.json#name.
+    const appUpdateYmlPath = join(resourcesDir, 'app-update.yml')
+    if (existsSync(appUpdateYmlPath)) {
+      const rawUpdateYml = readFileSync(appUpdateYmlPath, 'utf8')
+      const nextUpdateYml = /^updaterCacheDirName:/m.test(rawUpdateYml)
+        ? rawUpdateYml.replace(/^updaterCacheDirName:.*$/m, 'updaterCacheDirName: zgfade-updater')
+        : `${rawUpdateYml.trimEnd()}\nupdaterCacheDirName: zgfade-updater\n`
+      writeFileSync(appUpdateYmlPath, nextUpdateYml, 'utf8')
     }
     // FpmTarget replaces this with deb/rpm while building those artifacts from the shared app tree.
     if (context.electronPlatformName === 'linux') {

@@ -149,7 +149,7 @@ def main() -> int:
             "owner: 'aier90'",
             "repo: devChannelRepo ?? 'zgfade'",
             "productName: '众高AI工作台'",
-            "updaterCacheDirName: 'zgfade-updater'",
+            "updaterCacheDirName: zgfade-updater",
             "executableName: 'zgfade'",
             "to: 'cli/zgfade.exe'",
             "to: 'bin/zgfade'",
