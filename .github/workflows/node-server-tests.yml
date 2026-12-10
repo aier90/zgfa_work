@@ -156,7 +156,8 @@ jobs:
     # Drafts re-trigger at readiness; inherited caller events must not depend on PR fields.
     if: >-
       ${{ !cancelled() && needs.changes.outputs.should_run != 'false' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}
+      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) &&
+      !(inputs.build_template && matrix.os == 'macos-15') }}
     strategy:
       fail-fast: false
       matrix:
@@ -920,7 +921,7 @@ jobs:
                   for (const lane of lanes) {
                     // GitHub often never assigns a macos-15 arm64 runner. The slot is
                     // restored from the last shipped prebuild below; a real test failure still stops the release.
-                    const runnerNotAcquired = lane.conclusion === 'cancelled' && lane.name.endsWith('persistence (macos-15)')
+                    const runnerNotAcquired = (lane.conclusion === 'cancelled' || lane.conclusion === 'skipped') && lane.name.endsWith('persistence (macos-15)')
                     if (runnerNotAcquired) {
                       waived.push(lane.id)
                       continue
@@ -930,7 +931,9 @@ jobs:
                     }
                   }
                   const pending = lanes.filter(lane => !waived.includes(lane.id) && lane.status !== 'completed')
-                  if (lanes.length !== count || pending.length > 0) ready = false
+                  const hasArm64Lane = lanes.some(lane => lane.name.endsWith('persistence (macos-15)'))
+                  const seen = lanes.length + (name === 'persistence' && !hasArm64Lane ? 1 : 0)
+                  if (seen !== count || pending.length > 0) ready = false
                 }
                 if (ready) return
               }
