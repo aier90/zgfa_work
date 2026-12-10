@@ -50,6 +50,11 @@ export type RelayToolPath =
   /** A command server in the host's list that Orca runs once, by its id. */
   | { scope: 'host'; process: string; credentialId?: undefined; normalizeArrayItems: boolean }
 
+export type ForwardedTool = Extract<RelayToolPath, { credentialId: string }> & {
+  owner: string
+  folder: string
+}
+
 export function relayToolPath(path: string): RelayToolPath | null {
   const match = PATH.exec(path)
   if (!match) {

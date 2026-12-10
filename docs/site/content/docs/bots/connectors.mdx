@@ -126,6 +126,12 @@ Treat a webhook's URL like a password: anyone who has it can start the automatio
 - **Composio:** for apps Orca doesn't connect itself, such as Outlook, Notion or HubSpot, add your own Composio key. Your app sign-ins are held by Composio, and Orca keeps the key; the bot never sees it.
 - **MCP servers:** ask the bot to add an MCP server that only it gets. For a server it reaches over the web, Orca stores the keys and sign-ins encrypted and adds them to each call, so the bot doesn't hold them. A server that runs as a command gets its keys from its saved settings, which aren't encrypted. See [Security](/docs/bots/security#secrets).
 
+### Haiboshi video workshop
+
+Connect each Grok bot to `https://haiboshi.zgfa.com/mcp/grok` in its **Tools**. If you use connector keys, assign a separate key to each bot, including bots on different computers. Haiboshi uses the key to identify the worker. For OAuth, you can give a worker a recognizable name in the URL, such as `?worker=mp4-1`; use a different name for each bot.
+
+In the group’s **Replies** menu, choose **All bots** to send “开工” to every member. For a single group-wide request, send “@everyone 开工”. With two eligible roles in the queue, verify that the two bots receive different roles from `claim_video_role`. If a delivery response is lost, retry with the original `task_id`, slot and `submission_id` to retrieve the receipt.
+
 ## Next steps
 
 - [Use cases](/docs/bots/use-cases): jobs that use these connectors, step by step.

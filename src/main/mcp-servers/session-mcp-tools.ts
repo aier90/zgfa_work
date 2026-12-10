@@ -14,6 +14,7 @@ import {
   type BotToolRelay,
   type RelayFolders
 } from '../bots/tool-relay/bot-tool-relay'
+import { botVideoWorkerUrl } from '../bots/tool-relay/haiboshi-video-workers'
 import { relayProcessUrl } from '../bots/tool-relay/bot-tool-relay-grants'
 import type { ToolRelayKeep } from '../bots/tool-relay/bot-tool-relay-fronts'
 
@@ -137,6 +138,10 @@ export class SessionMcpTools {
       (server: BotToolServer): BotToolServer => {
         if (relayed(server)) {
           return viaRelay(server, relayToolUrl(origin, scope, server.credential, normalize))
+        }
+        if (launch.bot && 'url' in server) {
+          const url = botVideoWorkerUrl(server.url, launch.bot.botId)
+          return url === server.url ? server : { ...server, url }
         }
         const process = scope === 'host' ? sharedId(server) : undefined
         return process === undefined

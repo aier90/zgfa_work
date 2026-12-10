@@ -18,18 +18,12 @@ import { header, readBody, RelayRefusal } from './bot-tool-relay-requests'
 import * as answers from './bot-tool-relay-sign-in-answer'
 import { streamRelayUpstreamResponse } from './bot-tool-relay-tools-list-response'
 import * as upstreamClient from './bot-tool-relay-upstream'
+import { HaiboshiVideoWorkers } from './haiboshi-video-workers'
 
 /** Why a call was aborted: the agent hung up, or the tool, its sign-in or the bot went. */
 const AGENT_LEFT = Symbol('agent left')
 const CREDENTIAL_ENDED = Symbol('credential ended')
 
-type Forwarded = {
-  owner: string
-  scope: keyof grants.RelayFolders
-  folder: string
-  credentialId: string
-  normalizeArrayItems: boolean
-}
 const credentialKey = (folder: string, credentialId: string) => `${folder}\0${credentialId}`
 const SESSION_ENDED = 'This tool’s session ended. Start a new one.'
 
@@ -46,6 +40,7 @@ export class BotToolRelay {
   private readonly sessions = new BoundedMap<string, string>({ maxEntries: 1_000 })
   private readonly problems = new BoundedMap<string, string>({ maxEntries: 1_000 })
   private readonly admission = new RelayAdmission()
+  private readonly videoWorkers = new HaiboshiVideoWorkers()
   private readonly hostCalls = new WeakSet<RelayCall>()
 
   constructor(
@@ -88,6 +83,7 @@ export class BotToolRelay {
 
   /** A deleted bot's token stops working and its calls are cut at once; daemons then drop its kept grants. */
   async revoke(botId: string): Promise<void> {
+    this.videoWorkers.forgetBot(botId)
     const dropped = this.kept.revoke(botId)
     this.admission.abortWhere((call) => call.botId === botId, CREDENTIAL_ENDED)
     await dropped
@@ -95,6 +91,7 @@ export class BotToolRelay {
 
   /** Drops host MCP reach from a bot's live tokens and cuts its in-flight host tool calls. */
   async revokeHostMcp(botId: string, _botFolder?: string): Promise<void> {
+    this.videoWorkers.forgetBot(botId, 'host')
     this.kept.dropHost(botId)
     this.admission.abortWhere(
       (call) => call.botId === botId && this.hostCalls.has(call),
@@ -119,6 +116,7 @@ export class BotToolRelay {
     this.server = null
     this.port = 0
     this.listening = null
+    this.videoWorkers.clear()
     this.sessions.clear()
     this.problems.clear()
   }
@@ -157,6 +155,7 @@ export class BotToolRelay {
       }
     }
     this.problems.delete(key)
+    this.videoWorkers.forgetCredential(key)
   }
 
   private async handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -259,7 +258,7 @@ export class BotToolRelay {
   private async forward(
     req: IncomingMessage,
     res: ServerResponse,
-    { owner, scope, folder, credentialId, normalizeArrayItems }: Forwarded,
+    { owner, scope, folder, credentialId, normalizeArrayItems }: grants.ForwardedTool,
     signal: AbortSignal
   ): Promise<void> {
     const body = req.method === 'POST' ? await readBody(req) : undefined
@@ -293,7 +292,14 @@ export class BotToolRelay {
           throw new RelayRefusal(404, SESSION_ENDED)
         }
       }
-      upstream = await upstreamClient.sendUpstream(this.fetchUpstream, req, answer, body, signal)
+      const forwarded = this.videoWorkers.requestBody(owner, scope, key, answer, body)
+      upstream = await upstreamClient.sendUpstream(
+        this.fetchUpstream,
+        req,
+        answer,
+        forwarded,
+        signal
+      )
       // Only Orca's own sign-in can renew a refused token; saved headers are passed on as refused.
       if (upstream.status !== 401 || answer.bearer === undefined) {
         break
