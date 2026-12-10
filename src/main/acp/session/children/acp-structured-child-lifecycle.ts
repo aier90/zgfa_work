@@ -72,6 +72,10 @@ export class AcpStructuredChildren {
   isPoisonedSession = (providerSessionId: string): boolean =>
     this.poisonedProviderSessions.has(providerSessionId)
 
+  markPoisonedSession = (providerSessionId: string): void => {
+    this.poisonedProviderSessions.set(providerSessionId, true)
+  }
+
   clearPoisonedSession = (providerSessionId: string): void => {
     this.poisonedProviderSessions.delete(providerSessionId)
   }

@@ -51,7 +51,11 @@ export async function acquireAcpStructuredSession(input: {
   onExit: (session: childState.AcpStructuredChild | null) => void
   /** Protocol loss may precede process exit; null means startup has not produced a session. */
   onConnectionLost: (session: childState.AcpStructuredChild | null, error: Error) => void
-  poisoned?: { has: (id: string) => boolean; clear: (id: string) => void }
+  poisoned?: {
+    has: (id: string) => boolean
+    add?: (id: string) => void
+    clear: (id: string) => void
+  }
   onSettled: AcpStructuredTurnsDeps['settle']
   forceClose: (sessionId: string, reason: string) => void
   /** Like `forceClose`, and its running turn ends interrupted at once. */

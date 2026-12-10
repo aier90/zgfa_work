@@ -13,12 +13,15 @@ import type { StructuredAgentSessionProviderOpenResult } from '../../../native-c
 import {
   ACP_REOPEN_FAILED,
   AcpConversationBackendChanged,
+  acpPoisonedSessionRow,
   acpReplacementDropsUnlistedModel,
   acpReplacement,
   acpVerifyReplacementSession,
   reopenAcpSession,
   type acpReopenTakeover
 } from './acp-session-reopen-failure'
+import { AgentSessionStartFailure } from '../../../native-chat/agent-session-wire/startup/structured-agent-session-start-failure'
+import { AcpAuthRequiredError, isAcpAuthenticateFailure } from '../../transport/acp-errors'
 import { acpStartWarningRows } from './acp-start-warning-rows'
 import { catchUpAcpHistory } from '../../history/acp-history-catch-up'
 import type { AcpLoadHistoryFrame } from '../../history/acp-history-replay'
@@ -65,7 +68,11 @@ type AcpHandshakeInput = {
   }
   onSettled: AcpStructuredTurnsDeps['settle']
   onSessionLost: AcpStructuredTurnsDeps['sessionLost']
-  poisoned?: { has: (id: string) => boolean; clear: (id: string) => void }
+  poisoned?: {
+    has: (id: string) => boolean
+    add?: (id: string) => void
+    clear: (id: string) => void
+  }
   onCancelTimeout?: AcpStructuredTurnsDeps['onCancelTimeout']
 }
 
@@ -188,6 +195,21 @@ export async function initializeAcpStructuredSession(
       warn: (fields) => deps.logger?.warn(ACP_REOPEN_FAILED, { ...fields, sessionId }),
       reopenIn,
       catchUpOnRestoreFailure: Boolean(backend)
+    }).catch((error: unknown) => {
+      // A stuck bot dies while resuming, before a ready session can record the loss. Remember the
+      // id and let this send try once more as a new session instead of resuming it forever.
+      const keep =
+        input.abandoned() ||
+        error instanceof AcpAuthRequiredError ||
+        isAcpAuthenticateFailure(error) ||
+        (error instanceof AgentSessionStartFailure && error.retry === 'never')
+      if (spec.dialect.poisonLostSessionWithoutResume && !keep) {
+        input.poisoned?.add?.(resume.sessionId)
+        const lane = liveLane ?? input.lanes.create(resume.sessionId, true)
+        lane.apply([acpPoisonedSessionRow(resume.sessionId)])
+        throw new AgentSessionStartFailure(error, 'safe')
+      }
+      throw error
     })
     if ('reopened' in outcome) {
       ;({ opened: started, frames: replayed, lane: liveLane } = outcome.reopened)
