@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { AgentChildWorkEvidence } from '../../../shared/agent-status/child-work/agent-status-child-work-evidence'
 import { isBackgroundTaskBlock } from '../../../shared/native-chat/native-chat-types'
 import type { AcpDialect } from '../acp-dialects/acp-dialect'
+import { GROK_ACP_DIALECT } from '../acp-dialects/grok-dialect'
 import {
   ANTIGRAVITY_ACP_DIALECT,
   ANTIGRAVITY_AGY_ORCA_HOME_DIALECT
@@ -208,6 +209,48 @@ function promptText(frame: FakeFrame): string {
     )
     .join('')
 }
+
+describe('Grok prompt rejection', () => {
+  const exhausted =
+    'Auth recovery succeeded but 4 authenticated inference requests were still rejected (401).'
+  it.each([
+    { label: 'RPC failure', detail: exhausted, notice: undefined, retires: true },
+    {
+      label: 'RPC failure following an exhausted retry',
+      detail: 'Prompt failed',
+      notice: exhausted,
+      retires: true
+    },
+    {
+      label: 'business MCP refusal',
+      detail: 'Auth recovery succeeded. MCP server returned (401)',
+      notice: undefined,
+      retires: false
+    }
+  ])(
+    'settles a $label exactly once and retains only usable sessions',
+    async ({ detail, notice, retires }) => {
+      const h = await createHarness({ promptSteers: false, dialect: GROK_ACP_DIALECT })
+      h.send('video', 'deliver the clip')
+      await tick()
+      if (notice) {
+        h.agent.notify('x.ai/queue/changed', {
+          sessionId: PROVIDER_SESSION_ID,
+          runningPromptId: 'prompt:video'
+        })
+        h.agent.notify('session/update', {
+          sessionId: PROVIDER_SESSION_ID,
+          update: { sessionUpdate: 'retry_state', type: 'failed', message: notice }
+        })
+      }
+      h.agent.fail(h.prompts[0], -32603, 'Internal error', { message: detail })
+      await tick()
+      expect(h.sessionLosses).toHaveLength(retires ? 1 : 0)
+      expect(h.prompts.map(promptText)).toEqual(['deliver the clip'])
+      expect(h.turns.running).toBe(false)
+    }
+  )
+})
 
 describe('AcpStructuredTurns concurrent prompt steering', () => {
   it('steers in place without session/cancel, backgrounds running tools, and opens the steered turn before same-chunk updates', async () => {

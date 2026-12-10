@@ -11,8 +11,10 @@ import { grokSubagentStop } from './grok-subagent-stop'
 import { grokThreadGoalReport } from './grok-goal-updates'
 import { grokBackgroundTaskStop } from './grok-background-task-stop'
 import {
+  grokAuthErrorFrame,
   grokCompletionMapping,
   grokPromptCompleteFailure,
+  grokPromptErrorDetail,
   isGrokAuthRecoveryExhausted
 } from './grok-auth-recovery-failure'
 
@@ -56,7 +58,6 @@ const hookDeniedSchema = lazyZodSchema(() =>
     cancellationContext: z.looseObject({ reason: z.string().optional() }).nullish()
   })
 )
-const promptErrorDataSchema = lazyZodSchema(() => z.looseObject({ message: z.string() }))
 // Grok's code for an HTTP 429; /compact keeps it when it wraps the error.
 const RATE_LIMITED_ERROR_CODE = -32003
 const FAILED_STOP_REASONS = ['error', 'rate_limit']
@@ -296,8 +297,14 @@ export const GROK_ACP_DIALECT: AcpDialect = {
   hookBlock,
   // Retire this grok.exe. The provider session id stays, so the next turn resumes on a new process.
   sessionLostNotice: isGrokAuthRecoveryExhausted,
-  promptErrorDetail: (error) => promptErrorDataSchema.safeParse(error.data).data?.message,
-  promptFailure: (error) =>
-    error.code === RATE_LIMITED_ERROR_CODE ? { stopReason: 'rate_limit' } : undefined,
+  sessionLost: (error) => grokAuthErrorFrame(error) !== undefined,
+  promptErrorDetail: grokPromptErrorDetail,
+  promptFailure: (error) => {
+    const failureFrame = grokAuthErrorFrame(error)
+    if (failureFrame) {
+      return { stopReason: 'error', failureFrame }
+    }
+    return error.code === RATE_LIMITED_ERROR_CODE ? { stopReason: 'rate_limit' } : undefined
+  },
   failedTurnText: () => 'Grok ended this turn with an error.'
 }

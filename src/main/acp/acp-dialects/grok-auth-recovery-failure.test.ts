@@ -1,14 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type {
-  GrokAuthReadResult,
-  GrokAuthSession
-} from '../../rate-limits/providers/grok/grok-auth'
+import type { GrokAuthReadResult } from '../../rate-limits/providers/grok/grok-auth'
 import { AcpTimelineTranslator } from '../timeline/acp-timeline-translator'
 import { GROK_ACP_DIALECT } from './grok-dialect'
 import {
   GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL,
-  grokAuthRecoveryFailure,
-  grokAuthRecoveryNeedsSignIn,
   isGrokAuthRecoveryExhausted
 } from './grok-auth-recovery-failure'
 
@@ -21,17 +16,6 @@ vi.mock(import('../../rate-limits/providers/grok/grok-auth'), async (importOrigi
 
 const EXHAUSTED =
   'Auth recovery succeeded but 4 authenticated inference requests were still rejected (401); giving up after 3 retries.'
-
-function session(expiresAtMs: number | null): GrokAuthSession {
-  return {
-    accessToken: 'token',
-    userId: null,
-    email: 'a@b.c',
-    teamId: null,
-    expiresAtMs,
-    oidcClientId: null
-  }
-}
 
 function statusRow(
   events: readonly {
@@ -56,51 +40,9 @@ describe('grok auth recovery failure', () => {
     ).toBe(true)
     expect(isGrokAuthRecoveryExhausted('Auth recovery succeeded')).toBe(false)
     expect(isGrokAuthRecoveryExhausted('MCP tool returned 401')).toBe(false)
-  })
-
-  it('asks for sign-in when the local token is missing, expired, or Cursor-issued', () => {
-    expect(grokAuthRecoveryNeedsSignIn({ status: 'missing' })).toBe(true)
     expect(
-      grokAuthRecoveryNeedsSignIn({ status: 'error', error: 'Unable to read Grok auth file' })
+      isGrokAuthRecoveryExhausted('Auth recovery succeeded. MCP server returned (401)')
     ).toBe(false)
-    expect(
-      grokAuthRecoveryNeedsSignIn({ status: 'ok', session: session(Date.now() - 60_000) })
-    ).toBe(true)
-    expect(
-      grokAuthRecoveryNeedsSignIn({
-        status: 'ok',
-        session: session(Date.now() + 3_600_000),
-        cursorIssued: true
-      })
-    ).toBe(true)
-    expect(
-      grokAuthRecoveryNeedsSignIn({ status: 'ok', session: session(Date.now() + 3_600_000) })
-    ).toBe(false)
-  })
-
-  it('keeps the English line and names a fresh token as a credential race, not a sign-out', () => {
-    const failure = grokAuthRecoveryFailure(EXHAUSTED, () => ({
-      status: 'ok',
-      session: session(Date.now() + 3_600_000)
-    }))
-    expect(failure).toEqual({
-      failureDetail: GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL,
-      failureFrame: EXHAUSTED
-    })
-  })
-
-  it('does not claim signed-out when auth.json cannot be read', () => {
-    const thrown = grokAuthRecoveryFailure(EXHAUSTED, () => {
-      throw new Error('disk')
-    })
-    const unreadable = grokAuthRecoveryFailure(EXHAUSTED, () => ({
-      status: 'error',
-      error: 'Unable to read Grok auth file'
-    }))
-    expect(thrown?.failureDetail).toBe(GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL)
-    expect(thrown?.notSignedIn).toBeUndefined()
-    expect(unreadable?.failureDetail).toBe(GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL)
-    expect(unreadable?.notSignedIn).toBeUndefined()
   })
 })
 
@@ -125,11 +67,7 @@ describe('Grok dialect 401 exhaustion', () => {
     readGrokAuthSession.mockReset()
   })
 
-  it('shows the Chinese cause, keeps the English line, and retires the child when the token is still fresh', () => {
-    readGrokAuthSession.mockReturnValue({
-      status: 'ok',
-      session: session(Date.now() + 3_600_000)
-    })
+  it('keeps the raw provider diagnosis and retires the child after retries are exhausted', () => {
     const lane = runningLane()
     const events = lane.notification(
       'session/update',
@@ -146,7 +84,7 @@ describe('Grok dialect 401 exhaustion', () => {
     expect(lane.failures.takeSessionLoss()?.message).toBe(EXHAUSTED)
   })
 
-  it('marks notSignedIn when auth.json has no usable xAI token', () => {
+  it('does not infer the Bot is signed out from the host account when its prompt reports inference 401', () => {
     readGrokAuthSession.mockReturnValue({ status: 'missing' })
     const lane = new AcpTimelineTranslator({
       sessionId: 'root',
@@ -169,7 +107,8 @@ describe('Grok dialect 401 exhaustion', () => {
     )
     const row = statusRow(events)
     expect(row?.text).toContain(GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL)
-    expect(row?.failure?.kind).toBe('notSignedIn')
+    expect(row?.failure).toBeUndefined()
+    expect(readGrokAuthSession).not.toHaveBeenCalled()
     expect(row?.providerFrame?.payload.head).toBe(
       'authenticated inference requests were still rejected (401)'
     )
@@ -223,10 +162,6 @@ describe('Grok dialect 401 exhaustion', () => {
   })
 
   it('keeps a 401 exhaustion as an error when the turn stop reason is rate_limit', () => {
-    readGrokAuthSession.mockReturnValue({
-      status: 'ok',
-      session: session(Date.now() + 3_600_000)
-    })
     const lane = new AcpTimelineTranslator({
       sessionId: 'root',
       dialect: GROK_ACP_DIALECT,

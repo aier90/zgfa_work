@@ -246,15 +246,15 @@ export class AcpTurnFlight {
     if (this.active !== entry) {
       return
     }
+    const noticeLoss = this.ctx.deps.lane.translator.failures.takeSessionLoss()
     if (!(error instanceof AcpAgentError)) {
-      // Unreadable replies fail the turn but allow the next send.
       settleAcpUnexpectedError(this.ctx.deps, entry.send.clientMessageId, error)
       this.ctx.sink.accept(entry.send.clientMessageId)
-      this.finish(entry)
+      this.finish(entry, noticeLoss)
       return
     }
     const loss = settleAcpActiveAgentFailure(this.ctx.deps, this.ctx.sink, entry.send, error)
-    this.finish(entry, loss)
+    this.finish(entry, loss ?? noticeLoss)
   }
 
   private onSteerError(entry: AcpInFlightTurn, error: unknown): void {

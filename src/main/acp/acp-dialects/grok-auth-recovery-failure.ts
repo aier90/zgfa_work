@@ -1,74 +1,51 @@
+import { z } from 'zod'
+import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
+import { acpErrorDataWords, type AcpAgentError } from '../transport/acp-errors'
 import type { AcpDialectNotification, AcpHookBlock, AcpTurnEnding } from './acp-dialect'
-import {
-  isGrokAccessTokenFresh,
-  readGrokAuthSession,
-  type GrokAuthReadResult
-} from '../../rate-limits/providers/grok/grok-auth'
 
 /** Shown on the failure row. The CLI's English line stays under Details. */
 export const GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL =
-  'Grok 推理凭证被拒绝（401），不是业务 MCP 故障。多个 Grok Bot 同时跑长任务时会抢同一份登录状态。请为并发 Bot 配置 XAI_API_KEY，或为每个 Bot 使用独立的 GROK_HOME。'
+  'Grok 尝试恢复认证后，推理请求仍返回 401。请在这个 Bot 的运行环境中核对 Grok 登录状态或 API 密钥，再回到原会话继续。'
 
 export type GrokPresentedFailure = {
   failureDetail: string
   failureFrame?: string
-  notSignedIn?: true
 }
 
 type GrokSessionLoss = {
-  failure: Pick<AcpTurnEnding, 'stopReason' | 'failureDetail' | 'failureFrame' | 'notSignedIn'>
+  failure: Pick<AcpTurnEnding, 'stopReason' | 'failureDetail' | 'failureFrame'>
 }
 
 /** Grok's own auth refresh still received HTTP 401 on the model call. */
 export function isGrokAuthRecoveryExhausted(message: string): boolean {
-  return (
-    /authenticated inference requests were still rejected\s*\(401\)/i.test(message) ||
-    (/auth recovery succeeded/i.test(message) && /\(401\)/.test(message))
-  )
+  return /\bauthenticated inference requests were still rejected\s*\(401\)/i.test(message)
 }
 
-/** Missing, expired, or Cursor-issued local auth cannot serve another turn. */
-export function grokAuthRecoveryNeedsSignIn(read: GrokAuthReadResult): boolean {
-  if (read.status === 'missing') {
-    return true
-  }
-  if (read.status !== 'ok') {
-    return false
-  }
-  return read.cursorIssued === true || !isGrokAccessTokenFresh(read.session)
+const promptErrorDataSchema = lazyZodSchema(() => z.looseObject({ message: z.string() }))
+
+export function grokAuthErrorFrame(error: AcpAgentError): string | undefined {
+  return [
+    promptErrorDataSchema.safeParse(error.data).data?.message,
+    acpErrorDataWords(error.data),
+    error.message
+  ].find((line): line is string => typeof line === 'string' && isGrokAuthRecoveryExhausted(line))
 }
 
-export function grokAuthRecoveryFailure(
-  message: string,
-  read: () => GrokAuthReadResult = readGrokAuthSession
-): GrokPresentedFailure | undefined {
-  const frame = message.trim()
-  if (!isGrokAuthRecoveryExhausted(frame)) {
-    return undefined
-  }
-  let notSignedIn = false
-  try {
-    notSignedIn = grokAuthRecoveryNeedsSignIn(read())
-  } catch {
-    notSignedIn = false
-  }
-  return {
-    failureDetail: GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL,
-    failureFrame: frame,
-    ...(notSignedIn ? { notSignedIn: true as const } : {})
-  }
+export function grokPromptErrorDetail(error: AcpAgentError): string | undefined {
+  return grokAuthErrorFrame(error)
+    ? GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL
+    : promptErrorDataSchema.safeParse(error.data).data?.message
 }
 
 /** Rewrite a failed-turn detail when it is this 401; leave every other detail unchanged. */
-export function grokPresentedFailure(
-  raw: string | undefined,
-  read?: () => GrokAuthReadResult
-): GrokPresentedFailure | undefined {
+function grokPresentedFailure(raw: string | undefined): GrokPresentedFailure | undefined {
   if (!raw) {
     return undefined
   }
-  const recovered = read ? grokAuthRecoveryFailure(raw, read) : grokAuthRecoveryFailure(raw)
-  return recovered ?? { failureDetail: raw }
+  const frame = raw.trim()
+  return isGrokAuthRecoveryExhausted(frame)
+    ? { failureDetail: GROK_AUTH_RECOVERY_EXHAUSTED_DETAIL, failureFrame: frame }
+    : { failureDetail: raw }
 }
 
 /** A 401 exhaustion must ride on `failure` so the turn settlement retires the child. */
@@ -82,22 +59,20 @@ export function grokSessionLossFailure(
     failure: {
       stopReason: 'error',
       failureDetail: presented.failureDetail,
-      failureFrame: presented.failureFrame,
-      ...(presented.notSignedIn ? { notSignedIn: true as const } : {})
+      failureFrame: presented.failureFrame
     }
   }
 }
 
 /** A failed retry: 401 exhaustion retires the child; any other retry stays a detail. */
-export function grokRetryMapping(
-  message: string | undefined,
-  read?: () => GrokAuthReadResult
+function grokRetryMapping(
+  message: string | undefined
 ): GrokSessionLoss | { failureDetail: string } | undefined {
   const trimmed = message?.trim()
   if (!trimmed) {
     return undefined
   }
-  const presented = grokPresentedFailure(trimmed, read)
+  const presented = grokPresentedFailure(trimmed)
   if (!presented) {
     return undefined
   }
