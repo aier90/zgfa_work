@@ -156,12 +156,13 @@ jobs:
     # Drafts re-trigger at readiness; inherited caller events must not depend on PR fields.
     if: >-
       ${{ !cancelled() && needs.changes.outputs.should_run != 'false' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) &&
-      !(inputs.build_template && matrix.os == 'macos-15') }}
+      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(needs.changes.outputs.runners || '["ubuntu-22.04","ubuntu-24.04-arm","macos-15","macos-15-intel","windows-2022","windows-11-arm"]') }}
+        # Release templates skip macos-15. GitHub is not assigning that arm64 runner, and a
+        # cancelled lane fails the whole called workflow before Windows can package.
+        os: ${{ fromJSON(inputs.build_template && '["ubuntu-22.04","ubuntu-24.04-arm","macos-15-intel","windows-2022","windows-11-arm"]' || needs.changes.outputs.runners || '["ubuntu-22.04","ubuntu-24.04-arm","macos-15","macos-15-intel","windows-2022","windows-11-arm"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
