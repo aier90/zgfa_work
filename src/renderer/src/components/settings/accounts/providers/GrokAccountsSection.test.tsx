@@ -50,13 +50,14 @@ describe('GrokAccountsSection', () => {
 
     expect(
       await screen.findByText(
-        'Grok sign-in expired — run grok on the computer running Orca; sign in if prompted. No chat message is needed.'
+        /Grok sign-in expired — run grok on the computer running .+; sign in if prompted\. No chat message is needed\./
       )
     ).toBeTruthy()
     expect(
       screen.getByText('Grok usage is not available yet for Grok Build 2.0 sign-ins')
     ).toBeTruthy()
     expect(screen.queryByText(/then click Refresh usage/i)).toBeNull()
+    expect(screen.getByText(/XAI_API_KEY/)).toBeTruthy()
   })
 
   it('keeps the Refresh usage instruction for an expired standard xAI session', async () => {

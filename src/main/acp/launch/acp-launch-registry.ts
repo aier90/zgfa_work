@@ -72,6 +72,9 @@ const GROK_LAUNCH_SPEC: AcpLaunchSpec = {
       : advertised.includes('cached_token')
         ? 'cached_token'
         : undefined,
+  // sharedServer stays off until one grok process is proven to isolate session notices and
+  // per-bot mcpServers. Separate processes can race ~/.grok/auth.json; a 401 exhaustion retires
+  // that process and the next turn resumes the same provider session.
   account: directoryAccountBinding('GROK_HOME', (homePath) => join(homePath, '.grok')),
   installDirectories: ({ env }) => (env.GROK_HOME ? [join(env.GROK_HOME, 'bin')] : []),
   // initialize's currentModelId can differ from a session's; leave the default to the chat.

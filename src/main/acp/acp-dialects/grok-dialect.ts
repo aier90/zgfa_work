@@ -10,6 +10,11 @@ import { grokSubagentNotification, grokToolSubagents } from './grok-subagents'
 import { grokSubagentStop } from './grok-subagent-stop'
 import { grokThreadGoalReport } from './grok-goal-updates'
 import { grokBackgroundTaskStop } from './grok-background-task-stop'
+import {
+  grokCompletionMapping,
+  grokPromptCompleteFailure,
+  isGrokAuthRecoveryExhausted
+} from './grok-auth-recovery-failure'
 
 const tokenCount = lazyZodSchema(() => z.number().int().nonnegative())
 const toolMetaSchema = lazyZodSchema(() =>
@@ -57,9 +62,6 @@ const RATE_LIMITED_ERROR_CODE = -32003
 const FAILED_STOP_REASONS = ['error', 'rate_limit']
 const SESSION_NOTIFICATIONS = ['x.ai/session_notification', 'x.ai/session/update']
 
-function failureDetail(stopReason: string, result: string | null | undefined): string | undefined {
-  return FAILED_STOP_REASONS.includes(stopReason) && result?.trim() ? result : undefined
-}
 const responseSchema = lazyZodSchema(() =>
   z.object({
     sessionUpdate: z.literal('response_completed'),
@@ -107,20 +109,6 @@ function hookBlock(meta: unknown): AcpHookBlock | undefined {
   return parsed.success ? (reason ? { reason } : {}) : undefined
 }
 
-function completionEnd(
-  completion: z.infer<typeof completionSchema>,
-  meta: unknown
-): NonNullable<Extract<AcpDialectNotification, { disposition: 'map' }>['end']> {
-  const detail = failureDetail(completion.stop_reason, completion.agent_result)
-  const blocked = hookBlock(meta)
-  return {
-    stopReason: completion.stop_reason,
-    durationMs: completion.elapsed_ms,
-    ...(detail ? { failureDetail: detail } : {}),
-    ...(blocked ? { hookBlock: blocked } : {})
-  }
-}
-
 function subagentSessionEnd(method: string, params: unknown): 'completed' | 'stopped' | undefined {
   const canonical = method.startsWith('_') ? method.slice(1) : method
   if (method !== 'session/update' && !SESSION_NOTIFICATIONS.includes(canonical)) {
@@ -157,17 +145,11 @@ function notification(
   if (canonical === 'x.ai/session/prompt_complete') {
     // Duplicate turn endings may supply a missing failure reason.
     const parsed = promptCompleteSchema.safeParse(params)
-    const detail = parsed.success
-      ? failureDetail(parsed.data.stopReason, parsed.data.agentResult)
-      : undefined
     return parsed.success && FAILED_STOP_REASONS.includes(parsed.data.stopReason)
       ? {
           disposition: 'map',
           turn: parsed.data.promptId,
-          failure: {
-            stopReason: parsed.data.stopReason,
-            ...(detail ? { failureDetail: detail } : {})
-          }
+          ...grokPromptCompleteFailure(parsed.data.stopReason, parsed.data.agentResult)
         }
       : { disposition: 'ignore' }
   }
@@ -206,11 +188,13 @@ function notification(
   const response = responseSchema.safeParse(envelope.update)
   // Exhausted retries have no turn ID; attach their failure to the running turn.
   const retry = retrySchema.safeParse(envelope.update)
-  const retryFailure =
-    retry.success && retry.data.type === 'failed' && retry.data.message?.trim()
-      ? retry.data.message
-      : undefined
-  if (method !== 'session/update' && !completion.success && !response.success && !retryFailure) {
+  const retryText = retry.success && retry.data.type === 'failed' ? retry.data.message : undefined
+  if (
+    method !== 'session/update' &&
+    !completion.success &&
+    !response.success &&
+    !retryText?.trim()
+  ) {
     return { disposition: 'ignore' }
   }
   const turn = completion.success
@@ -223,8 +207,11 @@ function notification(
     ...(turn === undefined ? {} : { turn }),
     ...(meta.success && meta.data.turnStartMs !== undefined ? { at: meta.data.turnStartMs } : {}),
     replay: envelope._meta?.isReplay === true,
-    ...(completion.success ? { end: completionEnd(completion.data, envelope._meta) } : {}),
-    ...(retryFailure ? { failureDetail: retryFailure } : {}),
+    ...grokCompletionMapping(
+      completion.success ? completion.data : undefined,
+      completion.success ? hookBlock(envelope._meta) : undefined,
+      retryText?.trim() ? retryText : undefined
+    ),
     ...(response.success
       ? {
           usage: {
@@ -307,6 +294,8 @@ export const GROK_ACP_DIALECT: AcpDialect = {
   modelEfforts: grokModelEfforts,
   builtinCommands: grokBuiltinCommands,
   hookBlock,
+  // Retire this grok.exe. The provider session id stays, so the next turn resumes on a new process.
+  sessionLostNotice: isGrokAuthRecoveryExhausted,
   promptErrorDetail: (error) => promptErrorDataSchema.safeParse(error.data).data?.message,
   promptFailure: (error) =>
     error.code === RATE_LIMITED_ERROR_CODE ? { stopReason: 'rate_limit' } : undefined,

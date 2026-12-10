@@ -146,6 +146,12 @@ export function GrokAccountsSection(): React.JSX.Element {
               </>
             )}
             {status?.error ? <p className="text-xs text-destructive">{status.error}</p> : null}
+            <p className="text-xs text-muted-foreground">
+              {t(
+                'auto.components.settings.GrokAccountsSection.grokSharedAuth',
+                '几个 Grok Bot 同时跑长任务时，会一起刷新同一份登录文件，推理可能连续返回 401。并发时请在 Grok 的启动环境里设置 XAI_API_KEY，或给每个 Bot 单独的 GROK_HOME。'
+              )}
+            </p>
           </div>
           <Button
             variant="outline"

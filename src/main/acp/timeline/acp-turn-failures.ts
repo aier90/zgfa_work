@@ -210,6 +210,14 @@ export class AcpTurnFailures {
               usageLimit: limit
             })
           : null
+    const words = failure
+      ? agentSessionFailureWords(failure, { agentName: this.agentName, surface: 'row' })
+      : {
+          text:
+            diagnostic?.text ??
+            this.dialect.failedTurnText?.(stopReason) ??
+            `${this.agentName ?? 'The agent'} ended this turn with an error.`
+        }
     return [
       {
         type: 'item.update',
@@ -217,22 +225,15 @@ export class AcpTurnFailures {
         body: {
           kind: 'status',
           tone: usageLimited ? 'warning' : 'error',
-          ...(failure
-            ? agentSessionFailureWords(failure, { agentName: this.agentName, surface: 'row' })
-            : {
-                text:
-                  diagnostic?.text ??
-                  this.dialect.failedTurnText?.(stopReason) ??
-                  `${this.agentName ?? 'The agent'} ended this turn with an error.`,
-                // The agent's own line, under Details, behind the sentence drawn from it.
-                ...(evidence.frame && {
-                  providerFrame: {
-                    provider: this.agentName ?? 'agent',
-                    kind: 'failure-notice',
-                    payload: boundPayload(evidence.frame, PROVIDER_FRAME_PAYLOAD_LIMITS)
-                  }
-                })
-              })
+          ...words,
+          // The agent's own line, under Details, including a sign-in row drawn from it.
+          ...(evidence.frame && {
+            providerFrame: {
+              provider: this.agentName ?? 'agent',
+              kind: 'failure-notice',
+              payload: boundPayload(evidence.frame, PROVIDER_FRAME_PAYLOAD_LIMITS)
+            }
+          })
         },
         join
       }
