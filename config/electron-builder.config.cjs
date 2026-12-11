@@ -19,6 +19,7 @@ const {
 const electronBuilderNativeRebuild = require('./scripts/desktop-distribution/runtime-verification/electron-builder-native-rebuild.cjs')
 const {
   assertPackagedDaemonEntryExists,
+  macCommandPrefixForArch,
   verifyPackagedDaemonEntryBoots,
   verifyPackagedMacTerminalHostBoots
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-daemon-entry.cjs')
@@ -820,13 +821,18 @@ module.exports = {
       await packageMacTerminalHost(join(resourcesDir, '..', '..'), context)
     }
     const packagedArch = normalizeElectronArchitecture(context.arch)
+    // An Intel packager cannot execute the arm64 slice. Require the boot only
+    // when this host can run it; lipo still checks that slice's architecture.
+    const canBootPackagedRustHost =
+      context.electronPlatformName !== 'darwin' || macCommandPrefixForArch(packagedArch) !== null
     verifyPackagedRustTerminalHostBoots(resourcesDir, {
       platform: context.electronPlatformName,
       arch: packagedArch,
-      required:
+      required: canBootPackagedRustHost && (
         context.electronPlatformName === 'darwin'
           ? isMacRelease || process.env.CI === 'true'
           : context.electronPlatformName === process.platform && packagedArch === process.arch
+      )
     })
     if (context.electronPlatformName === 'linux') {
       // Strip group/world write bits so deb/rpm/AppImage never unpack 0777/0666 runtime binaries or chrome-sandbox.
