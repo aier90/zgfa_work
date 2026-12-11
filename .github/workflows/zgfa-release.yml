@@ -326,7 +326,9 @@ jobs:
   build-macos:
     needs: [prepare, orcad-template]
     if: needs.prepare.outputs.build_macos == 'true'
-    runs-on: macos-15
+    # Hosted macos-15 arm64 runners are not being assigned. This unsigned
+    # package cross-compiles the arm64 and x64 slices on the Intel image.
+    runs-on: macos-15-intel
     timeout-minutes: 90
     steps:
       - name: Checkout
