@@ -8,6 +8,7 @@ function isOrcaInstallUrl(data: string): boolean {
       case 'https://apps.apple.com':
         return /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6766130217$/.test(path)
       case 'https://m.zgfa.com':
+      case 'https://ade.zgfa.com':
       case 'https://www.zgfa.com':
         return path === '' || path === '/download/android' || path === '/downloads/zgfa-mobile-android.apk'
       // onorca.dev: desktops released before the move to orca.dev show the old host.

@@ -14,7 +14,7 @@ import { localBotHomeFilesystem } from './bot-home'
 import { createBotMemoryRecord } from './bot-memory-record'
 import { createBotTurnContext } from './bot-turn-context'
 
-const FOLDER = '/home/me/.orca/bots/scout'
+const FOLDER = '/home/me/.zgfade/bots/scout'
 const MEMORY = join(FOLDER, 'MEMORY.md')
 
 const said = (

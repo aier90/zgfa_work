@@ -46,17 +46,14 @@ export async function prepareOrcadCliLauncher(): Promise<void> {
     isBunCompiledExecutable() ? 'bun-compiled' : 'node'
   )
   await mkdir(binDir, { recursive: true })
-  // Older clients type the Linux desktop `orca-ide claude-teams` into server terminals.
-  const names = process.platform === 'linux' ? ['orca', 'orca-ide'] : ['orca']
-  for (const name of names) {
-    const path = join(binDir, name)
-    const current = await readFile(path, 'utf8').catch(() => null)
-    if (current !== script) {
-      writeFileAtomically(path, script, { mode: 0o700 })
-    }
-    await chmod(path, 0o700)
+  // Official Orca owns the `orca` and `orca-ide` command names.
+  const path = join(binDir, 'zgfade')
+  const current = await readFile(path, 'utf8').catch(() => null)
+  if (current !== script) {
+    writeFileAtomically(path, script, { mode: 0o700 })
   }
-  launcherPath = join(binDir, 'orca')
+  await chmod(path, 0o700)
+  launcherPath = path
 }
 
 export function buildWindowsCliLauncherConfig(
@@ -80,7 +77,7 @@ async function prepareWindowsLauncher(
   if (!existsSync(source)) {
     return null
   }
-  const path = join(binDir, 'orca.exe')
+  const path = join(binDir, 'zgfade.exe')
   await mkdir(binDir, { recursive: true })
   await removeRetiredLaunchers(binDir)
   const binary = await readFile(source)
@@ -103,6 +100,8 @@ async function prepareWindowsLauncher(
   if ((await readFile(configPath, 'utf8').catch(() => null)) !== config) {
     writeFileAtomically(configPath, config)
   }
+  // This profile used to publish orca.exe beside the launcher. Leave Official Orca's files alone.
+  await rm(join(binDir, 'orca.exe'), { force: true }).catch(() => {})
   return path
 }
 
@@ -110,7 +109,11 @@ async function removeRetiredLaunchers(binDir: string): Promise<void> {
   const names = await readdir(binDir).catch(() => [])
   await Promise.all(
     names
-      .filter((name) => name.startsWith('orca.exe.') && name.endsWith(RETIRED_LAUNCHER_SUFFIX))
+      .filter(
+        (name) =>
+          (name.startsWith('orca.exe.') || name.startsWith('zgfade.exe.')) &&
+          name.endsWith(RETIRED_LAUNCHER_SUFFIX)
+      )
       // Running retired images remain until a later cleanup.
       .map((name) => rm(join(binDir, name), { force: true }).catch(() => {}))
   )

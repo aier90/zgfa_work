@@ -7,7 +7,7 @@ import { botSessionInstructions } from './bot-session-instructions'
 import { createBotTurnContext } from './bot-turn-context'
 import { TAKEN } from './bot-turn-rules.test-fixture'
 
-const FOLDER = '/home/me/.orca/bots/scout'
+const FOLDER = '/home/me/.zgfade/bots/scout'
 const HELLO: AgentJournalMessageItem = {
   kind: 'message',
   role: 'user',

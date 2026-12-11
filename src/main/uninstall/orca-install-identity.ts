@@ -6,7 +6,7 @@ export type OrcaInstallIdentity = {
   installKind: OrcaUninstallInstallKind
   appPath: string | null
   removeAppCommand: string | null
-  /** Another Orca build that runs the same ~/.orca hook scripts. */
+  /** Another Orca build that runs the same ~/.zgfade hook scripts. */
   otherOrcaBuildName: string | null
 }
 
@@ -25,9 +25,6 @@ export type OrcaInstallIdentityInput = {
 
 // Every channel (stable, RC, dev builds) ships this bundle id; see config/electron-builder.config.cjs.
 const ORCA_BUNDLE_ID = 'com.zgfa.workbench'
-// Cask tokens from Casks/orca.rb and Casks/orca@rc.rb.
-const ORCA_CASKS = ['orca', 'orca@rc']
-const CASKROOMS = ['/opt/homebrew/Caskroom', '/usr/local/Caskroom']
 const LINUX_PACKAGE_NAME = 'zgfade'
 const LINUX_PACKAGE_EXECUTABLE = '/opt/zgfade/zgfade'
 
@@ -96,17 +93,6 @@ async function otherWindowsBuild(
   return null
 }
 
-async function homebrewCask(input: Required<OrcaInstallIdentityInput>): Promise<string | null> {
-  for (const cask of ORCA_CASKS) {
-    for (const root of CASKROOMS) {
-      if (await input.exists(posix.join(root, cask))) {
-        return cask
-      }
-    }
-  }
-  return null
-}
-
 async function hasLinuxPackage(input: Required<OrcaInstallIdentityInput>): Promise<string | null> {
   return (await input.exists(LINUX_PACKAGE_EXECUTABLE)) ? 'Orca (system package)' : null
 }
@@ -127,16 +113,8 @@ export async function resolveOrcaInstallIdentity(
     if (!appPath) {
       return { ...none, installKind: 'unknown', appPath: null, otherOrcaBuildName }
     }
-    // A cask installs into /Applications; a copy elsewhere is the user's own.
-    const cask = dirname(appPath) === '/Applications' ? await homebrewCask(input) : null
-    return cask
-      ? {
-          installKind: 'mac-homebrew',
-          appPath,
-          removeAppCommand: `brew uninstall --cask ${cask}`,
-          otherOrcaBuildName
-        }
-      : { ...none, installKind: 'mac-app', appPath, otherOrcaBuildName }
+    // Do not treat Official Orca's Homebrew cask (`orca`) as this app.
+    return { ...none, installKind: 'mac-app', appPath, otherOrcaBuildName }
   }
   if (input.platform === 'win32') {
     const appPath = input.isPackaged ? win32.dirname(input.exePath) : null

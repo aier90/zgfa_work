@@ -17,7 +17,7 @@ it.each([100, 1000])(
     const raw = JSON.stringify({
       'orca-status': {
         PreToolUse: Array.from({ length: count }, () => ({
-          hooks: [{ type: 'command', command: '/old/.zgfa/agent-hooks/antigravity-hook.sh' }]
+          hooks: [{ type: 'command', command: '/old/.zgfade/agent-hooks/antigravity-hook.sh' }]
         }))
       },
       userData: 'x'.repeat(count * 1024)

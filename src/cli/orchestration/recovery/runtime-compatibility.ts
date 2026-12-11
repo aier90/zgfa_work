@@ -1,34 +1,37 @@
 import { basename } from 'node:path'
 import { RuntimeClientError } from '../../runtime/connection/types'
 
+export type PackagedCliCommandName = 'zgfade' | 'orca' | 'orca-ide' | 'orca-dev'
+
 // A packaged launcher and a shared tool process publish ORCA_CLI_COMMAND as their executable's path.
-function compatibilityCommand(
-  raw: string | undefined
-): 'orca' | 'orca-ide' | 'orca-dev' | undefined {
+function compatibilityCommand(raw: string | undefined): PackagedCliCommandName | undefined {
   const name = basename((raw ?? '').trim().replaceAll('\\', '/'))
     .replace(/\.(exe|cmd)$/i, '')
     .toLowerCase()
-  return name === 'orca' || name === 'orca-ide' || name === 'orca-dev' ? name : undefined
+  return name === 'zgfade' || name === 'orca' || name === 'orca-ide' || name === 'orca-dev'
+    ? name
+    : undefined
 }
 
-export function resolveCompatibilityCliCommand(): 'orca' | 'orca-ide' | 'orca-dev' {
-  return (
-    compatibilityCommand(process.env.ORCA_CLI_COMMAND) ??
-    (process.platform === 'linux' ? 'orca-ide' : 'orca')
-  )
+export function resolveCompatibilityCliCommand(): PackagedCliCommandName {
+  return compatibilityCommand(process.env.ORCA_CLI_COMMAND) ?? 'zgfade'
 }
 
-export function resolvePackagedWindowsCompatibilityCommand(): 'orca' | 'orca-ide' | undefined {
+export function resolvePackagedWindowsCompatibilityCommand():
+  | 'zgfade'
+  | 'orca'
+  | 'orca-ide'
+  | undefined {
   if (process.env.ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER !== '1') {
     return undefined
   }
   const command = compatibilityCommand(process.env.ORCA_CLI_COMMAND)
-  if (command === 'orca' || command === 'orca-ide') {
+  if (command === 'zgfade' || command === 'orca' || command === 'orca-ide') {
     return command
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'The packaged Orca launcher did not provide a valid resume command. No question was created.'
+    'The packaged launcher did not provide a valid resume command. No question was created.'
   )
 }
 
@@ -51,19 +54,17 @@ export function isDevCliInvocation(): boolean {
   )
 }
 
-// Linux desktop installs the app CLI as `orca-ide` (GNOME's screen reader owns `orca`), while
-// Orca terminals advertise their shim via ORCA_CLI_COMMAND, dev launchers are `orca-dev`, and
-// SSH/headless Node CLIs stay `orca`.
+// Help text names this app's command. Official Orca owns `orca` and `orca-ide`.
 export function resolveInvokedCliCommand(): string {
-  if (process.platform !== 'linux') {
-    return 'orca'
-  }
   const configured = process.env.ORCA_CLI_COMMAND?.trim()
   if (configured) {
-    return basename(configured)
+    const name = basename(configured).replace(/\.(exe|cmd)$/i, '')
+    if (name === 'orca-dev' || name === 'zgfade') {
+      return name
+    }
   }
   if (isDevCliInvocation()) {
     return 'orca-dev'
   }
-  return process.env.ELECTRON_RUN_AS_NODE === '1' ? 'orca-ide' : 'orca'
+  return 'zgfade'
 }

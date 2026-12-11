@@ -102,7 +102,7 @@ export function mobileSettingsMenuGroups({
         label: t('settings.menuScreen.support', 'Support'),
         icon: LifeBuoy,
         external: true,
-        onPress: () => openExternal('https://www.zgfa.com')
+        onPress: () => openExternal('https://ade.zgfa.com')
       }
     ]
   ]

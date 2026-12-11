@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { FOLDER_WORKSPACE_INSTANCE_SEPARATOR } from '../../shared/worktree/id'
 import { windowsFsPath } from '../wsl/filesystem/wsl-unc-drive-fs-path'
 
-const FOLDER_RUNNER_DIR = '.orca'
+const FOLDER_RUNNER_DIR = '.zgfade'
 
 // One directory per workspace, so removal deletes it without listing its siblings' runners.
 function runnerDirName(worktreeId: string): string {

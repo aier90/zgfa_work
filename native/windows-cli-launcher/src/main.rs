@@ -51,7 +51,7 @@ fn main() {
         ))
     };
 
-    let electron_path = ["zgfade.exe", "ZGFA.exe", "Orca.exe"]
+    let electron_path = ["zgfade.exe"]
         .iter()
         .map(|name| app_directory.join(name))
         .find(|candidate| candidate.is_file())
@@ -67,12 +67,10 @@ fn main() {
             .file_name()
             .and_then(|name| name.to_str())
             .unwrap_or_default();
-        if exe_name.eq_ignore_ascii_case("zgfade.exe")
-            || exe_name.eq_ignore_ascii_case("ZGFA.exe")
-        {
+        if exe_name.eq_ignore_ascii_case("zgfade.exe") {
             if let Some(app_data) = env::var_os("APPDATA") {
                 if !app_data.is_empty() {
-                    env::set_var("ORCA_USER_DATA_PATH", PathBuf::from(app_data).join("zgfa"));
+                    env::set_var("ORCA_USER_DATA_PATH", PathBuf::from(app_data).join("zgfade"));
                 }
             }
         }

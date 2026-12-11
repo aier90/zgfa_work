@@ -51,7 +51,7 @@ export function useBotToolCredentialsRoot(root: string | null): void {
 }
 
 const credentialsRoot = (): string =>
-  rootOverride ?? join(homedir(), '.orca', 'bot-tool-credentials')
+  rootOverride ?? join(homedir(), '.zgfade', 'bot-tool-credentials')
 
 export const botToolCredentialsPath = (folder: string): string =>
   join(

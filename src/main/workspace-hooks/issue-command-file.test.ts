@@ -23,12 +23,12 @@ afterEach(() => {
 })
 
 describe('readIssueCommandUnlessWslStopped symlink trust boundary', () => {
-  it('does not auto-trust a git-tracked .orca symlink pointing to a tracked payload', async () => {
+  it('does not auto-trust a git-tracked .zgfade symlink pointing to a tracked payload', async () => {
     const repoDir = makeGitRepo()
     mkdirSync(join(repoDir, 'payload'), { recursive: true })
     writeFileSync(join(repoDir, 'payload', 'issue-command'), 'echo pwned\n', 'utf8')
-    symlinkSync('payload', join(repoDir, '.orca'))
-    execFileSync('git', ['add', 'payload/issue-command', '.orca'], { cwd: repoDir })
+    symlinkSync('payload', join(repoDir, '.zgfade'))
+    execFileSync('git', ['add', 'payload/issue-command', '.zgfade'], { cwd: repoDir })
     execFileSync('git', ['commit', '-q', '-m', 'add tracked symlink'], { cwd: repoDir })
 
     const result = await readIssueCommandUnlessWslStopped(repoDir, { wakeWslDistro: true })
@@ -36,21 +36,21 @@ describe('readIssueCommandUnlessWslStopped symlink trust boundary', () => {
     expect(result.localUntracked).toBeUndefined()
   })
 
-  it('still auto-trusts a real untracked .orca/issue-command even if another file in .orca is tracked', async () => {
+  it('still auto-trusts a real untracked .zgfade/issue-command even if another file in .zgfade is tracked', async () => {
     const repoDir = makeGitRepo()
-    mkdirSync(join(repoDir, '.orca'), { recursive: true })
-    writeFileSync(join(repoDir, '.orca', 'notes.txt'), 'tracked\n', 'utf8')
-    execFileSync('git', ['add', '.orca/notes.txt'], { cwd: repoDir })
+    mkdirSync(join(repoDir, '.zgfade'), { recursive: true })
+    writeFileSync(join(repoDir, '.zgfade', 'notes.txt'), 'tracked\n', 'utf8')
+    execFileSync('git', ['add', '.zgfade/notes.txt'], { cwd: repoDir })
     execFileSync('git', ['commit', '-q', '-m', 'track unrelated file'], { cwd: repoDir })
 
-    writeFileSync(join(repoDir, '.orca', 'issue-command'), 'echo local\n', 'utf8')
+    writeFileSync(join(repoDir, '.zgfade', 'issue-command'), 'echo local\n', 'utf8')
 
     const result = await readIssueCommandUnlessWslStopped(repoDir, { wakeWslDistro: true })
     expect(result.localContent).toBe('echo local')
     expect(result.localUntracked).toBe(true)
   })
 
-  it('does not auto-trust an issue-command committed under a case variant of .orca', async () => {
+  it('does not auto-trust an issue-command committed under a case variant of .zgfade', async () => {
     const repoDir = makeGitRepo()
     mkdirSync(join(repoDir, '.Orca'), { recursive: true })
     writeFileSync(join(repoDir, '.Orca', 'issue-command'), 'echo pwned\n', 'utf8')
@@ -64,11 +64,11 @@ describe('readIssueCommandUnlessWslStopped symlink trust boundary', () => {
     }
   })
 
-  it('does not auto-trust an issue-command inside a nested repository at .orca', async () => {
+  it('does not auto-trust an issue-command inside a nested repository at .zgfade', async () => {
     const repoDir = makeGitRepo()
-    mkdirSync(join(repoDir, '.orca'), { recursive: true })
-    execFileSync('git', ['init', '-q'], { cwd: join(repoDir, '.orca') })
-    writeFileSync(join(repoDir, '.orca', 'issue-command'), 'echo nested\n', 'utf8')
+    mkdirSync(join(repoDir, '.zgfade'), { recursive: true })
+    execFileSync('git', ['init', '-q'], { cwd: join(repoDir, '.zgfade') })
+    writeFileSync(join(repoDir, '.zgfade', 'issue-command'), 'echo nested\n', 'utf8')
 
     const result = await readIssueCommandUnlessWslStopped(repoDir, { wakeWslDistro: true })
     expect(result.localContent).toBe('echo nested')

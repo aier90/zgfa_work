@@ -118,12 +118,12 @@ function stub(bot: Bot = builder): void {
       ...(params.botId
         ? {
             own: {
-              skillsDir: '/Users/owner/.orca/bots/release-notes/skills',
+              skillsDir: '/Users/owner/.zgfade/bots/release-notes/skills',
               skills: [
                 {
                   name: 'release-notes-style',
                   description: 'House style for release notes',
-                  folder: '/Users/owner/.orca/bots/release-notes/skills/release-notes-style',
+                  folder: '/Users/owner/.zgfade/bots/release-notes/skills/release-notes-style',
                   loadedBy: ['claude', 'agents']
                 }
               ],
@@ -179,7 +179,7 @@ const store = {
     makeFolderWorkspace({
       id: 'fw-builder',
       name: 'Bot builder',
-      folderPath: '/Users/owner/.orca/bots/bot-builder'
+      folderPath: '/Users/owner/.zgfade/bots/bot-builder'
     })
   ]
 }

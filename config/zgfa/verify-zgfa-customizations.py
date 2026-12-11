@@ -153,7 +153,7 @@ def main() -> int:
             "executableName: 'zgfade'",
             "to: 'cli/zgfade.exe'",
             "to: 'bin/zgfade'",
-            "artifactName: 'zgfa-macos-${arch}.${ext}'",
+            "artifactName: 'zgfade-macos-${arch}.${ext}'",
         ],
         'electron-builder must preserve ZGFA branding, zgfade isolation, ASCII macOS names, and aier90/zgfade publish repo',
     )
@@ -166,7 +166,7 @@ def main() -> int:
         'config/nsis/orca-installer-hooks.nsh',
         [
             '$INSTDIR\\ZGFA.exe',
-            '$APPDATA\\zgfa\\wsl-distro-holders\\*.json',
+            '$APPDATA\\zgfade\\wsl-distro-holders\\*.json',
             '$INSTDIR\\resources\\cli',
             '$LOCALAPPDATA\\zgfade\\daemon-host',
         ],
@@ -183,9 +183,24 @@ def main() -> int:
         'Windows daemon host relocation must stay isolated under %LOCALAPPDATA%\\zgfade',
     )
     require(
+        'package.json',
+        ['"name": "zgfade"', '"homepage": "https://ade.zgfa.com"'],
+        'package name must be zgfade and the public site must be https://ade.zgfa.com',
+    )
+    require(
+        'src/shared/zgfa/public-site.ts',
+        ["export const ZGFA_PUBLIC_ORIGIN = 'https://ade.zgfa.com'"],
+        'in-app public site must be https://ade.zgfa.com',
+    )
+    require(
         'src/main/startup/windows-startup/windows-app-data-path.ts',
-        ["ZGFA_WINDOWS_PROFILE_DIRECTORY = 'zgfa'", "ZGFA_POSIX_PROFILE_DIRECTORY = 'zgfade'"],
-        'Windows must keep %APPDATA%\\zgfa for existing users; macOS/Linux must stay isolated under zgfade',
+        ["ZGFA_PROFILE_DIRECTORY = 'zgfade'"],
+        'Windows, macOS, and Linux userData must stay isolated under zgfade',
+    )
+    forbid(
+        'src/main/startup/windows-startup/windows-app-data-path.ts',
+        ['maybeCopyLegacyZgfaProfileOnce', "LEGACY_ORCA_PROFILE_DIRECTORY"],
+        'fresh installs must not copy an existing Orca or legacy zgfa profile',
     )
     require(
         'src/main/startup/main-process-preflight.ts',
@@ -194,8 +209,8 @@ def main() -> int:
     )
     require(
         'src/main/bots/bot-skill-copy-manifest.ts',
-        ["COPIES_MANIFEST_DIR = '.zgfa'"],
-        'Bot skill copy manifest must stay isolated in ~/.zgfa',
+        ["COPIES_MANIFEST_DIR = '.zgfade'"],
+        'Bot skill copy manifest must stay isolated in ~/.zgfade',
     )
     forbid(
         'src/main/uninstall/orca-install-identity.ts',
@@ -215,12 +230,55 @@ def main() -> int:
     require(
         'native/windows-cli-launcher/src/main.rs',
         ['"zgfade.exe"', 'ORCA_USER_DATA_PATH'],
-        'Windows CLI launcher must resolve zgfade.exe and default to %APPDATA%\\zgfa',
+        'Windows CLI launcher must resolve zgfade.exe and default to %APPDATA%\\zgfade',
     )
     require(
         'resources/darwin/bin/orca',
-        ['CFBundleExecutable', 'ORCA_USER_DATA_PATH'],
+        [
+            'CFBundleExecutable',
+            'export ORCA_USER_DATA_PATH="$HOME/Library/Application Support/zgfade"',
+        ],
         'macOS CLI launcher must resolve CFBundleExecutable dynamically and pin zgfade userData',
+    )
+    forbid(
+        'resources/darwin/bin/orca',
+        ['MAC_APP_SUPPORT/众高AI工作台'],
+        'macOS CLI launcher must not fall back to the legacy Chinese profile folder',
+    )
+    require(
+        'src/main/agent-hooks/installation/commands/managed-hook-command-ownership.ts',
+        ['\\.zgfade\\/agent-hooks'],
+        'hook ownership must stay inside the zgfade hook directory',
+    )
+    require(
+        'src/main/cli/wsl/wsl-cli-status.ts',
+        ["WSL_COMMAND_NAME = 'zgfade'"],
+        'WSL CLI command must be zgfade',
+    )
+    forbid(
+        'src/main/cli/wsl/wsl-cli-status.ts',
+        ["WSL_COMMAND_NAME = 'orca-ide'"],
+        'WSL CLI must not register Official Orca command orca-ide',
+    )
+    require(
+        'src/main/updater/linux-package/linux-update-package-type.ts',
+        ['/var/lib/dpkg/info/zgfade.list'],
+        'deb ownership check must use the zgfade package file list',
+    )
+    forbid(
+        'src/main/cli/installation/cli-command-inspection.ts',
+        ["'/opt/Orca'", "'/opt/orca-ide'"],
+        'Linux CLI inspection must not treat Official Orca install directories as this app',
+    )
+    require(
+        'mobile/app.json',
+        ['"scheme": ["zgfa"]'],
+        'mobile URL scheme must be zgfa only',
+    )
+    require(
+        'src/main/orcad/host-runtime/orcad-app-paths.ts',
+        ["join(xdg, 'zgfade')", "join(homedir(), '.zgfade')"],
+        'headless orcad user data must stay under zgfade',
     )
     for mac_iso_path in [
         'src/main/daemon/executable-host/macos/macos-daemon-job-label.ts',

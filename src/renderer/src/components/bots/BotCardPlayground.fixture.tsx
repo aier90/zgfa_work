@@ -67,12 +67,12 @@ const SOULS = {
 const home = makeFolderWorkspace({
   id: releaseBot.folderWorkspaceId,
   name: releaseBot.name,
-  folderPath: `~/.orca/bots/${releaseBot.folder}`
+  folderPath: `~/.zgfade/bots/${releaseBot.folder}`
 })
 const docsHome = makeFolderWorkspace({
   id: localBot.folderWorkspaceId,
   name: localBot.name,
-  folderPath: `~/.orca/bots/${localBot.folder}`
+  folderPath: `~/.zgfade/bots/${localBot.folder}`
 })
 
 const repo: Repo = {
@@ -133,7 +133,7 @@ const homeChat: AgentStatusEntry = {
   stateHistory: [],
   toolName: 'Bash',
   toolInput:
-    'cd ~/.orca/bots/bot-release-manager; "${ORCA_CLI_COMMAND:-orca}" orchestration dispatch --task "Cut RC 1.4.232" --worktree new --agent claude'
+    'cd ~/.zgfade/bots/bot-release-manager; "${ORCA_CLI_COMMAND:-orca}" orchestration dispatch --task "Cut RC 1.4.232" --worktree new --agent claude'
 }
 
 function treeChat(

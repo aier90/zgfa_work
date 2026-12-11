@@ -71,7 +71,13 @@ jobs:
             /src/main/startup/main-process-preflight.ts
             /src/main/uninstall/orca-install-identity.ts
             /src/main/cli/installation/cli-install-constants.ts
+            /src/main/cli/installation/cli-command-inspection.ts
             /src/main/cli/packaged-assets/bundled-cli-launcher-path.ts
+            /src/main/cli/wsl/wsl-cli-status.ts
+            /src/shared/zgfa/public-site.ts
+            /src/main/agent-hooks/installation/commands/managed-hook-command-ownership.ts
+            /src/main/updater/linux-package/linux-update-package-type.ts
+            /src/main/orcad/host-runtime/orcad-app-paths.ts
             /config/scripts/native-build/macos/build-computer-macos.mjs
             /config/scripts/native-build/macos/build-menu-bar-macos.mjs
             /config/scripts/native-build/macos/build-notification-status-macos.mjs
@@ -302,21 +308,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for required in zgfa-windows-setup.exe zgfa-windows-setup.exe.blockmap latest.yml; do
+          for required in zgfade-windows-setup.exe zgfade-windows-setup.exe.blockmap latest.yml; do
             if [[ ! -s "dist/$required" ]]; then
               echo "::error::Missing or empty Windows artifact: dist/$required"
               exit 1
             fi
           done
-          ls -lh dist/zgfa-windows-setup.exe dist/zgfa-windows-setup.exe.blockmap dist/latest.yml
+          ls -lh dist/zgfade-windows-setup.exe dist/zgfade-windows-setup.exe.blockmap dist/latest.yml
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: zgfa-windows
+          name: zgfade-windows
           path: |
-            dist/zgfa-windows-setup.exe
-            dist/zgfa-windows-setup.exe.blockmap
+            dist/zgfade-windows-setup.exe
+            dist/zgfade-windows-setup.exe.blockmap
             dist/latest.yml
           if-no-files-found: error
           retention-days: 7
@@ -417,7 +423,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for required in zgfa-macos-arm64.dmg zgfa-macos-x64.dmg zgfa-macos-arm64.zip zgfa-macos-x64.zip latest-mac.yml; do
+          for required in zgfade-macos-arm64.dmg zgfade-macos-x64.dmg zgfade-macos-arm64.zip zgfade-macos-x64.zip latest-mac.yml; do
             if [[ ! -s "dist/$required" ]]; then
               echo "::error::Missing or empty macOS artifact: dist/$required"
               exit 1
@@ -438,7 +444,7 @@ jobs:
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: zgfa-macos
+          name: zgfade-macos
           path: |
             dist/*.dmg
             dist/*.dmg.blockmap
@@ -467,14 +473,14 @@ jobs:
         if: needs.build-windows.result == 'success'
         uses: actions/download-artifact@v8
         with:
-          name: zgfa-windows
+          name: zgfade-windows
           path: release-assets
 
       - name: Download macOS artifacts
         if: needs.build-macos.result == 'success'
         uses: actions/download-artifact@v8
         with:
-          name: zgfa-macos
+          name: zgfade-macos
           path: release-assets
 
       - name: Publish GitHub Release

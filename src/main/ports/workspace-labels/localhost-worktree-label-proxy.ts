@@ -19,7 +19,7 @@ type RegisteredRoute = LocalhostWorktreeLabelRoute & {
   target: URL
 }
 
-const ORCA_LOCALHOST_SUFFIX = '.orca.localhost'
+const ORCA_LOCALHOST_SUFFIX = '.zgfade.localhost'
 
 export class LocalhostWorktreeLabelProxy {
   private server: Server | null = null

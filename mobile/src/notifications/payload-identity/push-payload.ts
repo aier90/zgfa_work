@@ -25,7 +25,7 @@ export function readOrcaPushPayload(data: unknown): OrcaPushPayload | null {
   if (!data || typeof data !== 'object') {
     return null
   }
-  const nested = (data as { orca?: unknown }).orca
+  const nested = (data as { orca?: unknown }).zgfade
   const record = (nested && typeof nested === 'object' ? nested : data) as Record<string, unknown>
   // Push and socket alerts use the same paired-host identity.
   const hostFingerprint = readString(record.hostFingerprint)

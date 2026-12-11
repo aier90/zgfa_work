@@ -32,7 +32,7 @@ export function requiredNewerOrca(
   preview: PluginMarketplaceHostInstallPreview,
   orcaVersion: string | null | undefined
 ): string | null {
-  const range = preview.manifest.engines?.orca
+  const range = preview.manifest.engines?.zgfade
   if (!range || !orcaVersion || satisfiesOrcaEngineRange(orcaVersion, range)) {
     return null
   }

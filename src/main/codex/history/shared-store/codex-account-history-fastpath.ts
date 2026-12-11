@@ -59,6 +59,7 @@ export function isSharedDirectoryName(name: string): boolean {
   return (
     !PRIVATE_DIRECTORIES.has(name) &&
     !name.startsWith('.orca') &&
+    !name.startsWith('.zgfade') &&
     !name.endsWith(MERGE_PENDING_SUFFIX)
   )
 }

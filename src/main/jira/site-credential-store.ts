@@ -29,7 +29,7 @@ export async function getCredentialError(siteId: string): Promise<string | undef
 }
 
 function getOrcaDir(): string {
-  return join(homedir(), '.orca')
+  return join(homedir(), '.zgfade')
 }
 
 function getSiteFilePath(): string {

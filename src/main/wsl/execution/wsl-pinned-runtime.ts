@@ -49,7 +49,7 @@ export async function ensureWslPinnedRuntime(
     throw new Error('WSL did not provide an absolute home directory.')
   }
   const host = getRemoteHostPlatform(arch === 'x86_64' ? 'linux-x64' : 'linux-arm64')
-  const runtimeDir = nodeRuntimeStoreDir(host, `${home}/.cache/orca`, target)
+  const runtimeDir = nodeRuntimeStoreDir(host, `${home}/.cache/zgfade`, target)
   const executable = posixNodeRuntimeExecutable(host, runtimeDir)
   const probe = await run({
     script: probeRemoteNodeRuntimeCommand(host, runtimeDir, target),

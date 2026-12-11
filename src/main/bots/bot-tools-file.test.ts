@@ -103,7 +103,7 @@ describe("a bot's tools file", () => {
 
   it('moves values an older Orca left inline the first time the file is read', async () => {
     const folder = tempDir('bot-tools-file-')
-    mkdirSync(join(folder, '.orca'), { recursive: true })
+    mkdirSync(join(folder, '.zgfade'), { recursive: true })
     writeFileSync(
       botToolsPath(folder),
       JSON.stringify({
@@ -128,7 +128,7 @@ describe("a bot's tools file", () => {
       grant: 0,
       record: { resource: 'https://elsewhere.example.com/mcp' }
     }))
-    mkdirSync(join(folder, '.orca'), { recursive: true })
+    mkdirSync(join(folder, '.zgfade'), { recursive: true })
     writeFileSync(
       botToolsPath(folder),
       JSON.stringify({
@@ -278,7 +278,7 @@ describe('saving a tool', () => {
       ])
       const [server] = await readBotToolServers(folder)
       const id = server && 'credential' in server ? server.credential! : ''
-      chmodSync(join(folder, '.orca'), 0o500)
+      chmodSync(join(folder, '.zgfade'), 0o500)
       try {
         await expect(
           changeBotToolServers(folder, () => [
@@ -286,7 +286,7 @@ describe('saving a tool', () => {
           ])
         ).rejects.toThrow()
       } finally {
-        chmodSync(join(folder, '.orca'), 0o700)
+        chmodSync(join(folder, '.zgfade'), 0o700)
       }
       expect(readBotToolCredential(folder, id)).toEqual({
         url: 'https://old.test/mcp',

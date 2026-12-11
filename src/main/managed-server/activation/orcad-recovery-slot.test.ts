@@ -51,7 +51,7 @@ const options: OrcadSlotOptions = {
   host: getRemoteHostPlatform('linux-x64'),
   remoteHome: '/home/u',
   nodePath: 'node',
-  userDataDir: '/home/u/.orca',
+  userDataDir: '/home/u/.zgfade',
   bindHost: '127.0.0.1',
   port: 6768
 }

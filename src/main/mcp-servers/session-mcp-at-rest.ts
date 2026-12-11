@@ -160,7 +160,7 @@ async function knownRows(
   for (const name of ompNames) {
     own.set(`omp\0${name}`, row(name, null, status))
   }
-  return [...orca, ...own.values()]
+  return [...zgfade, ...own.values()]
 }
 
 /**

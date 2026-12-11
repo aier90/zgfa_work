@@ -126,7 +126,7 @@ describeOnPosix('PID marker writes', () => {
         remoteInstallDir: versionDir,
         nodePath: process.execPath,
         fullVersion: '0.1.0+old',
-        userDataDir: join(root, '.orca'),
+        userDataDir: join(root, '.zgfade'),
         bindHost: '127.0.0.1',
         port: 0,
         activationRoot: join(root, '.orca-remote')

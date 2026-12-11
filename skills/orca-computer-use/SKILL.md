@@ -1,7 +1,7 @@
 ---
 name: orca-computer-use
 description: >-
-  Drives the GUI of a local app window in the background through `orca computer`,
+  Drives the GUI of a local app window in the background through `zgfade computer`,
   without bringing it forward or taking the user's keyboard and pointer where the
   platform allows: accessibility tree, clicks, typing, menus, dialogs, and screenshots
   in native apps and external browser windows (Chrome, Edge, Safari) or webviews.
@@ -22,10 +22,8 @@ Choose the executable once and reuse it for every later command:
   in sessions it starts when it knows their executable, such as WSL terminals and agent
   chats.
 - Otherwise, in a dev checkout whose session exposes `ORCA_DEV_REPO_ROOT`, use `orca-dev`.
-- Otherwise, on Linux outside an Orca-managed terminal, use `orca-ide`. Never run bare
-  `orca` there — outside Orca's terminals it normally resolves to the
-  GNOME Orca screen reader (`/usr/bin/orca`) and starts speech on the user's machine.
-- Otherwise, use `orca`.
+- Otherwise, use `zgfade`. Never run `orca` or `orca-ide`. Those commands belong to
+  Official Orca, and on Linux a bare `orca` is also the GNOME screen reader (`/usr/bin/orca`).
 
 Below, `ORCA` is a placeholder for the executable you resolved. Substitute it before
 running anything; do not create a shell variable or run `ORCA` literally. This works the

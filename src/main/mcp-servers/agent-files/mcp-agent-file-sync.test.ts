@@ -67,7 +67,7 @@ function instance(folder: string, homeDir: string, userDataPath: string): McpAge
     userDataPath,
     launcher: join(userDataPath, 'bin', 'orca'),
     context: { homeDir, env: {}, platform: 'darwin' },
-    ledger: new McpAgentFileLedger(join(folder, '.orca', 'agent-files-ledger.json')),
+    ledger: new McpAgentFileLedger(join(folder, '.zgfade', 'agent-files-ledger.json')),
     log: () => {}
   }
 }
@@ -207,7 +207,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     await syncMcpAgentFiles(app)
     // What the earlier naming left: the same entry, and the ledger's record of it, as `postgres`.
     const [name] = serverKeys(parse(read(paths.cursor)), 'postgres')
-    const ledgerPath = join(folder, '.orca', 'agent-files-ledger.json')
+    const ledgerPath = join(folder, '.zgfade', 'agent-files-ledger.json')
     writeFileSync(paths.cursor, read(paths.cursor).replace(`"${name}"`, '"postgres"'))
     writeFileSync(ledgerPath, read(ledgerPath).replaceAll(`\\"${name}\\"`, '\\"postgres\\"'))
     writeFileSync(ledgerPath, read(ledgerPath).replace(`"${name}"`, '"postgres"'))
@@ -298,7 +298,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(serverKeys(parse(read(paths.cursor)), 'postgres')).toHaveLength(1)
 
     // Simulate a crash between file publish and ledger write, then withdrawing consent.
-    rmSync(join(folder, '.orca', 'agent-files-ledger.json'), { force: true })
+    rmSync(join(folder, '.zgfade', 'agent-files-ledger.json'), { force: true })
     await setMcpAgentFileAllowed('cursor', false, folder)
     await syncMcpAgentFiles(app)
 
@@ -370,7 +370,7 @@ describe("Orca's servers in agents' own MCP files", () => {
 
     // A crash NUL-fills the file and takes the ledger with it.
     writeFileSync(paths.cursor, '\0'.repeat(300))
-    rmSync(join(folder, '.orca', 'agent-files-ledger.json'), { force: true })
+    rmSync(join(folder, '.zgfade', 'agent-files-ledger.json'), { force: true })
     await syncMcpAgentFiles(app)
     const cursor = parse(read(paths.cursor))
     expect(serverKeys(cursor, 'postgres')).toHaveLength(1)

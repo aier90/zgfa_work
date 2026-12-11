@@ -863,14 +863,6 @@ module.exports = {
       ...createPlatformRustHelperResources('win32'),
       ...windowsRuntimeResources,
       {
-        from: 'resources/win32/bin/orca.cmd',
-        to: 'bin/orca.cmd'
-      },
-      {
-        from: 'native/windows-cli-launcher/.build/orca.exe',
-        to: 'bin/orca.exe'
-      },
-      {
         from: 'resources/win32/bin/zgfade.cmd',
         to: 'cli/zgfade.cmd'
       },
@@ -883,7 +875,7 @@ module.exports = {
         to: 'bin/orca-administrator-restart.exe'
       },
       // Why resources/bin: SignPath signs every unsigned PE under win-unpacked, and the hook
-      // installer copies this signed file into ~/.zgfa/agent-hooks (#20913).
+      // installer copies this signed file into ~/.zgfade/agent-hooks (#20913).
       {
         from: 'native/windows-agent-hook/.build/orca-agent-hook.exe',
         to: 'bin/orca-agent-hook.exe'
@@ -910,7 +902,7 @@ module.exports = {
   },
   mac: {
     // ASCII filename prevents GitHub Release upload from mangling non-ASCII productName and breaking latest-mac.yml URLs.
-    artifactName: 'zgfa-macos-${arch}.${ext}',
+    artifactName: 'zgfade-macos-${arch}.${ext}',
     // Alternate rank preserves Finder’s default; one entry per extension because app-builder globs the value as a string.
     fileAssociations: [
       ...MARKDOWN_FILE_EXTENSIONS.map((ext) => ({
@@ -958,10 +950,6 @@ module.exports = {
       ...commonExtraResources,
       ...createPlatformRustHelperResources('darwin'),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
-      {
-        from: 'resources/darwin/bin/orca',
-        to: 'bin/orca'
-      },
       {
         from: 'resources/darwin/bin/orca',
         to: 'bin/zgfade'
@@ -1019,7 +1007,7 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'zgfa-macos-${arch}.${ext}',
+    artifactName: 'zgfade-macos-${arch}.${ext}',
     // LZFSE (macOS 10.11+, app requires 13.4+) is smaller and faster to mount than UDZO.
     format: 'ULFO'
   },
@@ -1055,10 +1043,6 @@ module.exports = {
       },
       {
         from: 'resources/linux/bin/orca-ide',
-        to: 'bin/orca-ide'
-      },
-      {
-        from: 'resources/linux/bin/orca-ide',
         to: 'bin/zgfade'
       },
       {
@@ -1077,7 +1061,7 @@ module.exports = {
     category: 'Development;IDE'
   },
   appImage: {
-    artifactName: isLinuxArm64Release ? 'zgfa-linux-arm64.${ext}' : 'zgfa-linux.${ext}'
+    artifactName: isLinuxArm64Release ? 'zgfade-linux-arm64.${ext}' : 'zgfade-linux.${ext}'
   },
   deb: {
     packageName: 'zgfade',

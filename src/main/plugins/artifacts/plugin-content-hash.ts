@@ -17,6 +17,7 @@ type PluginFile = { path: string; size: number }
 export const DEV_FOLDER_SKIPPED_DIRECTORIES: ReadonlySet<string> = new Set([
   '.git',
   '.orca',
+  '.zgfade',
   'node_modules'
 ])
 

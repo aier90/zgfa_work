@@ -73,7 +73,7 @@ describe('Mobile Markdown host file link path normalization', () => {
   it('resolves relative links in chat attachments against the workspace root without attachment-store cwd', () => {
     const attachmentParams = {
       source: 'chatAttachment' as const,
-      absolutePath: '/home/user/.orca/agent-session-attachments/upload-1/notes.md'
+      absolutePath: '/home/user/.zgfade/agent-session-attachments/upload-1/notes.md'
     }
     expect(buildMobileMarkdownHostPathRequest(attachmentParams, './src/app.ts:12:3')).toEqual({
       requestPath: 'src/app.ts',
@@ -93,7 +93,7 @@ describe('Mobile Markdown host file link path normalization', () => {
   it('preserves explicit relativity when normalization exposes host-special syntax and keeps genuine tilde links', () => {
     const attachmentParams = {
       source: 'chatAttachment' as const,
-      absolutePath: '/home/user/.orca/agent-session-attachments/upload-1/notes.md'
+      absolutePath: '/home/user/.zgfade/agent-session-attachments/upload-1/notes.md'
     }
     expect(buildMobileMarkdownHostPathRequest(attachmentParams, './~/notes.md:4')).toEqual({
       requestPath: './~/notes.md',
@@ -120,7 +120,7 @@ describe('Mobile Markdown host file link path normalization', () => {
   it('rejects drive-qualified relative links in chat attachments before normalization', () => {
     const attachmentParams = {
       source: 'chatAttachment' as const,
-      absolutePath: '/home/user/.orca/agent-session-attachments/upload-1/notes.md'
+      absolutePath: '/home/user/.zgfade/agent-session-attachments/upload-1/notes.md'
     }
     expect(buildMobileMarkdownHostPathRequest(attachmentParams, 'C:docs/../private.md')).toBeNull()
     expect(buildMobileMarkdownHostPathRequest(attachmentParams, 'C:private.md:8')).toBeNull()

@@ -61,7 +61,7 @@ https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md.
 }
 
 // Why -text: Git must not rewrite line endings, or the content hash differs per checkout.
-// `.orca/` holds the typings `orca plugin types` writes; they are regenerated, never committed.
+// `.zgfade/` holds the typings `orca plugin types` writes; they are regenerated, never committed.
 export const COMMON_FILES = {
   '.gitattributes': '* -text\n',
   '.gitignore': 'node_modules/\n.orca/\n'

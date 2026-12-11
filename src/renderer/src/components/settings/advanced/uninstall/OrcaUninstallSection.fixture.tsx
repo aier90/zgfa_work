@@ -77,7 +77,7 @@ function makePlan(
       detail: null
     },
     hookScripts: {
-      location: '~/.zgfa/agent-hooks',
+      location: '~/.zgfade/agent-hooks',
       state: state('scripts'),
       detail: state('scripts') === 'kept-shared' ? 'Still used by codex.' : null
     },

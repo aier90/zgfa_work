@@ -170,7 +170,7 @@ function ensureShimForLauncher(userDataPath: string, launcherPath: string): stri
 
 function ensureShimForScript(userDataPath: string, script: string): string | null {
   const shimDir = join(userDataPath, SHIM_DIR_NAME)
-  const shimPath = join(shimDir, 'orca')
+  const shimPath = join(shimDir, 'zgfade')
   try {
     if (readShim(shimPath) !== script) {
       mkdirSync(shimDir, { recursive: true })

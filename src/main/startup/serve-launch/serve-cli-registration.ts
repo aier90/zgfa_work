@@ -1,8 +1,7 @@
-import { app } from 'electron'
 import { resolveAppImageRuntimeIdentity } from '../../updater/linux-package/appimage-runtime-identity'
 import { prepareAppImageCopyForServe } from '../../cli/appimage/appimage-serve-preparation'
 import { CliInstaller } from '../../cli/cli-installer'
-import { installLinuxBareOrcaDispatcher } from '../../cli/launchers/linux-bare-orca-dispatcher'
+import { removeLinuxBareOrcaDispatcher } from '../../cli/launchers/linux-bare-orca-dispatcher'
 
 /** Headless serve has no renderer to run the normal cli:install flow, so it registers here. */
 export async function registerCliForHeadlessServe(): Promise<void> {
@@ -39,20 +38,16 @@ export async function registerCliForHeadlessServe(): Promise<void> {
       error instanceof Error ? error.message : String(error)
     )
   }
-  // Linux installs orca-ide; Claude Team invokes bare orca, requiring a best-effort user-local dispatcher.
-  if (process.platform === 'linux' && app.isPackaged && process.resourcesPath) {
+  // Official Orca owns ~/.local/bin/orca. Remove only a dispatcher this app wrote earlier.
+  if (process.platform === 'linux') {
     try {
-      const dispatcher = await installLinuxBareOrcaDispatcher({
-        resourcesPath: process.resourcesPath,
-        ...(appImageDeadlineAt === undefined ? {} : { appImageDeadlineAt })
-      })
-      console.log(
-        `[serve] bare orca dispatcher ${dispatcher.state}: ${dispatcher.dispatcherPath}` +
-          `${dispatcher.target ? ` -> ${dispatcher.target}` : ''}`
-      )
+      const removed = await removeLinuxBareOrcaDispatcher()
+      if (removed) {
+        console.log('[serve] removed the bare orca dispatcher so Official Orca keeps that command')
+      }
     } catch (error) {
       console.warn(
-        '[serve] bare orca dispatcher install skipped:',
+        '[serve] bare orca dispatcher removal skipped:',
         error instanceof Error ? error.message : String(error)
       )
     }

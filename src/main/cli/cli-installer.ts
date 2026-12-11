@@ -108,6 +108,8 @@ export class CliInstaller extends CliPathRegistration {
   }
 
   private async installUnlocked(): Promise<CliInstallStatus> {
+    // Drop a dispatcher this app used to write at ~/.local/bin/orca. Official Orca owns that name.
+    await this.removeLinuxBareOrcaDispatcher()
     const initialStatus = await this.getStatus()
     if (
       !initialStatus.supported ||
@@ -139,7 +141,7 @@ export class CliInstaller extends CliPathRegistration {
       await this.installSymlink(status)
       await this.removeLegacyLinuxCommandIfManaged(status.launcherPath)
     } else if (this.isWindowsPackagedBundledCommand(status.commandPath, status.launcherPath)) {
-      // Why: packaged Windows already ships resources/bin/orca.exe; registration only owns the PATH entry.
+      // Why: packaged Windows already ships resources/cli/zgfade.exe; registration only owns the PATH entry.
     } else {
       await mkdir(dirname(status.commandPath), { recursive: true })
       await this.installWindowsWrapper(status.commandPath, status.launcherPath)

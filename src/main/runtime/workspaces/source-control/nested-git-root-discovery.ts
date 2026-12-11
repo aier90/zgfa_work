@@ -18,6 +18,7 @@ export type NestedGitDiscoveryOptions = {
 const DEFAULT_SKIP_DIRS = new Set([
   '.git',
   '.orca',
+  '.zgfade',
   '.next',
   '.nuxt',
   '.turbo',

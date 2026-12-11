@@ -83,7 +83,7 @@ export async function buildOrcaUninstallPlan(host: OrcaUninstallHost): Promise<O
     detail: null
   }))
   const cli = await host.getCliStatus().catch(() => null)
-  const scripts = join(host.homeDir, '.zgfa', 'agent-hooks')
+  const scripts = join(host.homeDir, '.zgfade', 'agent-hooks')
   const scriptsMissing = await access(scripts).catch(() => true)
   return {
     installKind: host.identity.installKind,
@@ -227,9 +227,9 @@ async function runHookScripts(
     return { ...entry, state: 'kept-shared', detail: `Still used by ${names}.` }
   }
   try {
-    const dir = join(host.homeDir, '.zgfa', 'agent-hooks')
+    const dir = join(host.homeDir, '.zgfade', 'agent-hooks')
     await rm(dir, { recursive: true, force: true })
-    const zgfaDir = join(host.homeDir, '.zgfa')
+    const zgfaDir = join(host.homeDir, '.zgfade')
     if ((await readdir(zgfaDir).catch(() => ['?'])).length === 0) {
       await rmdir(zgfaDir)
     }

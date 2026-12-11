@@ -8,7 +8,7 @@ import { realFolderUnderRoot } from '../filesystem/real-folder-under-root'
 import type { RecordedSkillTreeStat } from './bot-skill-copy-stat-cache'
 import { compareCodeUnits, digestSkillTree, inspectPathState } from './bot-skill-copy-tree'
 
-const COPIES_MANIFEST_DIR = '.zgfa'
+const COPIES_MANIFEST_DIR = '.zgfade'
 const COPIES_MANIFEST_FILE = 'bot-skill-copies.json'
 const COPIES_MANIFEST_VERSION = 1
 const SHA256_HEX = /^[a-f0-9]{64}$/u
@@ -303,7 +303,7 @@ export async function writeManagedSkillCopies(
     }
     return
   }
-  // Refuse to publish untracked copies when `.orca` is not a real folder we can record into.
+  // Refuse to publish untracked copies when `.zgfade` is not a real folder we can record into.
   if (state === 'other') {
     throw new Error('bot-skill-copies-manifest-unavailable')
   }

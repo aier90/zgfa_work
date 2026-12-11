@@ -9,9 +9,10 @@ import type { TelemetryConsentState } from '../../../../shared/telemetry/telemet
 import { utcDayIndex } from '../../../../shared/telemetry/telemetry-day'
 
 import '../../../../shared/agent-status/identity/agent-kind'
+import { ZGFA_PUBLIC_ORIGIN } from '../../../../shared/zgfa/public-site'
 
 // Single source-of-truth for the privacy doc URL so FirstLaunchBanner and PrivacyPane can't drift.
-export const PRIVACY_URL = 'https://orca.dev/docs/telemetry'
+export const PRIVACY_URL = ZGFA_PUBLIC_ORIGIN
 
 let lastTerminalUserInputAt: number | null = null
 

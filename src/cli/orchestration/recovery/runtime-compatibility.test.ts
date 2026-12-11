@@ -9,6 +9,15 @@ afterEach(() => {
 })
 
 describe('resolvePackagedWindowsCompatibilityCommand', () => {
+  it('accepts this app launcher name', () => {
+    vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
+    vi.stubEnv(
+      'ORCA_CLI_COMMAND',
+      'C:\\Users\\alice\\AppData\\Local\\Programs\\zgfade\\resources\\cli\\zgfade.exe'
+    )
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('zgfade')
+  })
+
   it('accepts the packaged launcher path a shared tool process publishes', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv(

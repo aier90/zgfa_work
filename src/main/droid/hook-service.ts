@@ -249,7 +249,7 @@ export class DroidHookService {
     const home = remoteHome.replace(/\/$/, '')
     const remoteFactoryDir = `${home}/.factory`
     const remoteSettingsPath = `${remoteFactoryDir}/settings.json`
-    const remoteScriptPath = `${home}/.zgfa/agent-hooks/droid-hook.sh`
+    const remoteScriptPath = `${home}/.zgfade/agent-hooks/droid-hook.sh`
     try {
       const command = wrapPosixHookCommand(remoteScriptPath)
       // Publish the script before config so interrupted installs cannot reference a missing file.

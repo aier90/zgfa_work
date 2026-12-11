@@ -6,7 +6,7 @@ import { parsePluginManifest } from '../../../shared/plugins/manifest/plugin-man
 import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 
 /** Plugin-relative folder `orca plugin types` owns; dev hashing and loading skip it. */
-export const PLUGIN_TYPES_DIR = '.orca/types'
+export const PLUGIN_TYPES_DIR = '.zgfade/types'
 
 /** Host, frame (`window.orca`), worker (`orca/worker`) and test kit (`orca/testing`) typings,
  *  under resources/plugins/types. */
@@ -66,7 +66,7 @@ async function readOrcaPluginTypings(typingsRoot: string): Promise<string> {
   return parts.join('\n')
 }
 
-/** Every typings file `orca plugin types` writes, keyed by its `.orca/types` folder. */
+/** Every typings file `orca plugin types` writes, keyed by its `.zgfade/types` folder. */
 export async function readOrcaAuthorTypings(): Promise<Record<string, string>> {
   const typingsRoot = defaultTypingsRoot()
   const typings: Record<string, string> = { orca: await readOrcaPluginTypings(typingsRoot) }
@@ -76,13 +76,13 @@ export async function readOrcaAuthorTypings(): Promise<Record<string, string>> {
   return typings
 }
 
-/** Writes `.orca/types/<folder>/index.d.ts` per typings file, a `tsconfig.json` listing them, and
- *  a `.gitignore` that ignores `.orca/`. */
+/** Writes `.zgfade/types/<folder>/index.d.ts` per typings file, a `tsconfig.json` listing them, and
+ *  a `.gitignore` that ignores `.zgfade/`. */
 export async function writePluginTypeFiles(pluginDir: string): Promise<string[]> {
   const typings = await readOrcaAuthorTypings()
-  const files: Record<string, string> = { '.orca/.gitignore': '*\n' }
+  const files: Record<string, string> = { '.zgfade/.gitignore': '*\n' }
   for (const [dir, text] of Object.entries(typings)) {
-    await mkdir(join(pluginDir, '.orca', 'types', dir), { recursive: true })
+    await mkdir(join(pluginDir, '.zgfade', 'types', dir), { recursive: true })
     files[`${PLUGIN_TYPES_DIR}/${dir}/index.d.ts`] = GENERATED_NOTE + text
   }
   files[`${PLUGIN_TYPES_DIR}/tsconfig.json`] = `${JSON.stringify(TYPES_TSCONFIG, null, 2)}\n`
@@ -95,7 +95,7 @@ export async function writePluginTypeFiles(pluginDir: string): Promise<string[]>
 /** A folder gets typings on dev load when it has them, its tsconfig wants them, or it has a
  *  TS/TSX entry or a components panel. */
 export async function pluginFolderWantsTypes(pluginDir: string): Promise<boolean> {
-  if (existsSync(join(pluginDir, '.orca', 'types'))) {
+  if (existsSync(join(pluginDir, '.zgfade', 'types'))) {
     return true
   }
   const tsconfig = await readFile(join(pluginDir, 'tsconfig.json'), 'utf8').catch(() => '')

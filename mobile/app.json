@@ -6,7 +6,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": ["zgfa", "orca"],
+    "scheme": ["zgfa"],
     "newArchEnabled": true,
     "experiments": {
       "reactCompiler": true

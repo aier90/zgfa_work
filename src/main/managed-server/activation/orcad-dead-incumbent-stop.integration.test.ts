@@ -38,7 +38,7 @@ function options(): OrcadSlotOptions {
     host: getRemoteHostPlatform('linux-x64'),
     remoteHome: root,
     nodePath: process.execPath,
-    userDataDir: join(root, '.orca'),
+    userDataDir: join(root, '.zgfade'),
     bindHost: '127.0.0.1',
     port: 0
   }
@@ -56,7 +56,7 @@ beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'orcad-dead-incumbent-'))
   remoteDir = join(root, '.orca-remote', 'orcad-0.1.0+old')
   mkdirSync(remoteDir, { recursive: true })
-  mkdirSync(join(root, '.orca'), { recursive: true })
+  mkdirSync(join(root, '.zgfade'), { recursive: true })
   writeFileSync(join(remoteDir, ORCAD_PID_FILENAME), `${deadPid()}\n`)
   writeFileSync(join(remoteDir, ORCAD_READINESS_FILENAME), '')
 })
@@ -82,7 +82,7 @@ describeOnPosix('stopping an incumbent with a dead PID and zero-byte readiness',
       join(remoteDir, ORCAD_READINESS_FILENAME),
       JSON.stringify({ type: 'orca_server_ready', health: { pid: process.pid } })
     )
-    writeFileSync(join(root, '.orca', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
+    writeFileSync(join(root, '.zgfade', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
     expect(await stopOrcadSlot(options(), remoteDir, false)).toBe('unknown')
     expect(await stopTransactionIncumbent(options(), oldSlot(), lockControl())).toMatchObject({
       stopMayBeUnderway: false
@@ -107,7 +107,7 @@ describeOnPosix('stopping an incumbent with a dead PID and zero-byte readiness',
   // An older launcher recorded a shell that died while its runtime still holds the data root.
   describe('while a live process still owns the data root', () => {
     beforeEach(() => {
-      writeFileSync(join(root, '.orca', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
+      writeFileSync(join(root, '.zgfade', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
     })
 
     it('does not count the incumbent as stopped', async () => {
@@ -122,9 +122,9 @@ describeOnPosix('stopping an incumbent with a dead PID and zero-byte readiness',
 
     it('leaves a failed wake uncounted rather than stopped', async () => {
       await expect(slotProvenStopped(options(), remoteDir)).resolves.toBe(false)
-      writeFileSync(join(root, '.orca', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: 1 << 22 }))
+      writeFileSync(join(root, '.zgfade', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: 1 << 22 }))
       await expect(slotProvenStopped(options(), remoteDir)).resolves.toBe(true)
-      writeFileSync(join(root, '.orca', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
+      writeFileSync(join(root, '.zgfade', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
       const incumbent = await readWslOrcadIncumbent(
         {
           // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a failed wake reads only the record and slot paths.
@@ -240,7 +240,7 @@ describeOnPosix('proving a stop when the incumbent runtime cannot start', () => 
       await stopTransactionIncumbent(options(), oldSlot(), lockControl(), undefined, candidateDir)
     ).toBeNull()
     // A live owner read through the candidate still refuses.
-    writeFileSync(join(root, '.orca', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
+    writeFileSync(join(root, '.zgfade', ORCAD_LOCK_FILE_NAME), JSON.stringify({ pid: process.pid }))
     expect(await slotProvenStopped(options(), remoteDir, [candidateDir])).toBe(false)
   })
 })

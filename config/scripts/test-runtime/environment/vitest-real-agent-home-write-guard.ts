@@ -13,6 +13,7 @@ const AGENT_HOME_ENTRIES = [
   '.codex',
   '.claude',
   '.orca',
+  '.zgfade',
   '.cursor',
   '.copilot',
   '.gemini',
@@ -71,8 +72,11 @@ function protectedRoots(): string[] {
   const folders = realHomes().flatMap((home) => [
     ...AGENT_HOME_ENTRIES.map((entry) => join(home, entry)),
     join(home, 'Library', 'Application Support', 'orca'),
+    join(home, 'Library', 'Application Support', 'zgfade'),
     join(home, '.config', 'orca'),
-    join(home, 'AppData', 'Roaming', 'orca')
+    join(home, '.config', 'zgfade'),
+    join(home, 'AppData', 'Roaming', 'orca'),
+    join(home, 'AppData', 'Roaming', 'zgfade')
   ])
   for (const name of INHERITED_STATE_ENV) {
     const value = process.env[name]

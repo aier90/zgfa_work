@@ -50,12 +50,7 @@ fi
 CLI="$CONTENTS/Resources/app.asar.unpacked/out/cli/index.js"
 
 if [ -z "${ORCA_USER_DATA_PATH:-}" ]; then
-	MAC_APP_SUPPORT="$HOME/Library/Application Support"
-	if [ -d "$MAC_APP_SUPPORT/zgfade" ] || [ ! -d "$MAC_APP_SUPPORT/众高AI工作台" ]; then
-		export ORCA_USER_DATA_PATH="$MAC_APP_SUPPORT/zgfade"
-	else
-		export ORCA_USER_DATA_PATH="$MAC_APP_SUPPORT/众高AI工作台"
-	fi
+	export ORCA_USER_DATA_PATH="$HOME/Library/Application Support/zgfade"
 fi
 
 export ORCA_NODE_OPTIONS="${NODE_OPTIONS-}"

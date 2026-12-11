@@ -32,9 +32,9 @@ SCRIPT_DIR="$(cd "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
 RESOURCES_DIR="$(cd "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd)"
 APP_DIR="$(cd "$RESOURCES_DIR/.." >/dev/null 2>&1 && pwd)"
 
-# orca-ide avoids the GNOME Orca name; -f excludes executable directories.
+# zgfade avoids both GNOME Orca and Official Orca. -f excludes executable directories.
 ELECTRON=""
-for candidate in orca-ide orca Orca; do
+for candidate in zgfade orca-ide orca Orca; do
 	if [ -f "$APP_DIR/$candidate" ] && [ -x "$APP_DIR/$candidate" ]; then
 		ELECTRON="$APP_DIR/$candidate"
 		break
@@ -42,8 +42,12 @@ for candidate in orca-ide orca Orca; do
 done
 
 if [ -z "$ELECTRON" ]; then
-	echo "Unable to locate the Orca executable next to $RESOURCES_DIR" >&2
+	echo "Unable to locate the zgfade executable next to $RESOURCES_DIR" >&2
 	exit 1
+fi
+
+if [ -z "${ORCA_USER_DATA_PATH:-}" ]; then
+	export ORCA_USER_DATA_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/zgfade"
 fi
 
 # The unpacked entrypoint runs directly in Electron's Node mode.

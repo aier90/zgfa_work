@@ -1,4 +1,4 @@
-{
-  "extends": "./.orca/types/tsconfig.json",
-  "include": ["src"]
-}
+{
+  "extends": "./.zgfade/types/tsconfig.json",
+  "include": ["src"]
+}

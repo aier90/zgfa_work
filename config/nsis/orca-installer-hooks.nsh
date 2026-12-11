@@ -24,7 +24,7 @@
   WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}" "" "${NAME}"
   WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\DefaultIcon" "" "$appExe,0"
   WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\shell\open" "" "Open with ${PRODUCT_NAME}"
-  WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\shell\open\command" "" '"$appExe" --user-data-dir="$APPDATA\zgfa" "%1"'
+  WriteRegStr SHELL_CONTEXT "Software\Classes\${PROGID}\shell\open\command" "" '"$appExe" --user-data-dir="$APPDATA\zgfade" "%1"'
 !macroend
 
 ; keepShortcuts leaves the first install's .lnk untouched on update. If the shell resolved it while the
@@ -109,7 +109,7 @@
   !insertmacro ORCA_REPAIR_MOVED_SHORTCUT "$QUICKLAUNCH\User Pinned\TaskBar\${SHORTCUT_NAME}.lnk"
   ; electron-builder registers zgfa:// without a profile argument. Keep it on this fork's
   ; roaming folder even when the shortcut args were cleared. Do not write orca://: official Orca owns it.
-  WriteRegStr SHELL_CONTEXT "Software\Classes\zgfa\shell\open\command" "" '"$appExe" --user-data-dir="$APPDATA\zgfa" "%1"'
+  WriteRegStr SHELL_CONTEXT "Software\Classes\zgfa\shell\open\command" "" '"$appExe" --user-data-dir="$APPDATA\zgfade" "%1"'
   ; Why: Explorer caches the association list until told otherwise.
   System::Call "shell32::SHChangeNotify(i,i,i,i) (0x08000000, 0x1000, 0, 0)"
 !macroend
@@ -149,11 +149,11 @@
     ${endIf}
     StrCpy $1 ""
     StrCpy $2 ""
-    ; Check this fork's roaming profile (%APPDATA%\zgfa); never probe %APPDATA%\orca owned by official Orca.
-    ${if} ${FileExists} "$APPDATA\zgfa\wsl-distro-holders\*.json"
+    ; Check this fork's roaming profile (%APPDATA%\zgfade); never probe %APPDATA%\orca owned by official Orca.
+    ${if} ${FileExists} "$APPDATA\zgfade\wsl-distro-holders\*.json"
       StrCpy $1 "1"
     ${endIf}
-    ${if} ${FileExists} "$APPDATA\zgfa\orca-wsl-host-deployments.json"
+    ${if} ${FileExists} "$APPDATA\zgfade\orca-wsl-host-deployments.json"
       StrCpy $2 "1"
     ${endIf}
     ${if} ${FileExists} "$APPDATA\${APP_FILENAME}\wsl-distro-holders\*.json"
@@ -175,7 +175,7 @@
       nsExec::Exec '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --orca-uninstall-release-wsl-holders'
       Pop $0
     ${endIf}
-    ; Agent hook entries call the ~/.zgfa\agent-hooks scripts by bare path. Those scripts outlive the
+    ; Agent hook entries call the ~/.zgfade\agent-hooks scripts by bare path. Those scripts outlive the
     ; app, but once that folder is removed every agent fails a hook per event, so the last 众高AI工作台
     ; for this user takes the entries out. Another install, or an unreadable registry, keeps them.
     ; Best effort: the exit code never blocks uninstall.

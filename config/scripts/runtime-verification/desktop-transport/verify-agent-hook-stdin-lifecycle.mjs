@@ -124,7 +124,7 @@ function assertProtocolStdout(fileName, stdout) {
 }
 
 function readGeneratedScripts(home, minMtime) {
-  const hooksDir = join(home, '.zgfa', 'agent-hooks')
+  const hooksDir = join(home, '.zgfade', 'agent-hooks')
   return MANAGED_SCRIPTS.map(([fileName, source]) => {
     const path = join(hooksDir, fileName)
     const stats = statSync(path)
@@ -320,7 +320,7 @@ async function verifyInstalledLauncher(home, payload) {
   )
   if (
     !command ||
-    !command.includes('"${HOME-}/.zgfa/agent-hooks/claude-hook.sh"') ||
+    !command.includes('"${HOME-}/.zgfade/agent-hooks/claude-hook.sh"') ||
     !command.includes('] && [ -r ') ||
     !command.includes('else { command -p cat')
   ) {
@@ -335,8 +335,8 @@ async function verifyInstalledLauncher(home, payload) {
     )
     assertSuccessfulWrite(missingResult, 'installed missing-script launcher')
 
-    const failingPath = join(scratch, '.zgfa', 'agent-hooks', 'claude-hook.sh')
-    mkdirSync(join(scratch, '.zgfa', 'agent-hooks'), { recursive: true })
+    const failingPath = join(scratch, '.zgfade', 'agent-hooks', 'claude-hook.sh')
+    mkdirSync(join(scratch, '.zgfade', 'agent-hooks'), { recursive: true })
     writeFileSync(failingPath, '#!/bin/sh\ncat >/dev/null\nexit 7\n', 'utf8')
     chmodSync(failingPath, 0o755)
     const failingResult = await runShell(

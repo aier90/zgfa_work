@@ -126,7 +126,7 @@ export class AntigravityHookService {
           return getAntigravityManagedCommand(getAntigravityManagedScriptPath(), event)
         }
         // Upgrade orphaned unguarded or ReadToEnd-hanging Orca Windows entries in place even after
-        // ~/.zgfa/agent-hooks removal, without touching user-owned paths.
+        // ~/.zgfade/agent-hooks removal, without touching user-owned paths.
         if (
           process.platform === 'win32' &&
           shouldRepairOrphanedWindowsHookCommand(existingCommand)

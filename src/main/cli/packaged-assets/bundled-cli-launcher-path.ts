@@ -21,18 +21,11 @@ export function getBundledPublicLauncherPath(
 }
 
 // Keep path-only callers independent of cli-installer's Electron dependency.
+// The public file is the only launcher. A second copy named `orca` or `orca-ide`
+// would hide Official Orca when a terminal prepends that directory to PATH.
 export function getBundledLauncherPath(
   platform: NodeJS.Platform,
   resourcesPath: string
 ): string | null {
-  if (platform === 'darwin') {
-    return join(resourcesPath, 'bin', 'orca')
-  }
-  if (platform === 'linux') {
-    return join(resourcesPath, 'bin', LINUX_CLI_COMMAND_NAME)
-  }
-  if (platform === 'win32') {
-    return join(resourcesPath, 'bin', 'orca.exe')
-  }
-  return null
+  return getBundledPublicLauncherPath(platform, resourcesPath)
 }

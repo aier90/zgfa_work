@@ -43,10 +43,10 @@ export default function AboutScreen({
       <SettingsSection first separatorInset={LIST_LEADING_INSET}>
         <ListRow
           key="website"
-          title="www.zgfa.com"
+          title="ade.zgfa.com"
           leading={<Globe size={18} color={colors.textSecondary} />}
           accessibilityLabel={t('settings.aboutScreen.website', 'ZGFA website')}
-          onPress={() => openLink('https://www.zgfa.com')}
+          onPress={() => openLink('https://ade.zgfa.com')}
         />
         <ListRow
           key="mobile-portal"

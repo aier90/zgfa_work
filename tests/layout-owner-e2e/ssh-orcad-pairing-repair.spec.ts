@@ -17,8 +17,8 @@ import {
 skipUnlessManagedDockerHost()
 test.skip(process.platform === 'win32', 'The Docker SSH host uses POSIX tooling')
 
-const DEVICES = '/root/.orca/orca-devices.json'
-const KEYPAIR = '/root/.orca/orca-e2ee-keypair.json'
+const DEVICES = '/root/.zgfade/orca-devices.json'
+const KEYPAIR = '/root/.zgfade/orca-e2ee-keypair.json'
 const KILL_ORCAD = 'kill -TERM $(cat /root/.orca-remote/orcad-*/.orcad-pid)'
 // Ids only: the rows also hold device tokens, which must stay out of CI logs.
 const DEVICE_IDS =

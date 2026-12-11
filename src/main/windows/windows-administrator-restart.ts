@@ -2,7 +2,6 @@ import { existsSync } from 'node:fs'
 import { win32 } from 'node:path'
 import { app } from 'electron'
 import { quoteWindowsArgument } from '@orca/process-host/windows-command-line'
-import { getBundledLauncherPath } from '../cli/packaged-assets/bundled-cli-launcher-path'
 import { getWindowsAdministratorStatus } from './windows-administrator-status'
 import { BACKGROUND_OPEN_ARG } from '../../shared/app-lifecycle/launch/background-open-argv'
 
@@ -23,10 +22,10 @@ export function prepareWindowsAdministratorRestart(): Electron.RelaunchOptions {
   if (process.platform !== 'win32' || !app.isPackaged) {
     throw new Error('Administrator restart requires the installed Windows app.')
   }
-  const cliLauncher = getBundledLauncherPath('win32', process.resourcesPath)
-  const launcher =
-    cliLauncher && win32.join(win32.dirname(cliLauncher), 'orca-administrator-restart.exe')
-  if (!launcher || !existsSync(launcher)) {
+  // The elevation helper stays in resources/bin. The public CLI is resources/cli/zgfade.exe,
+  // so the helper must not be found by sitting beside a command named `orca`.
+  const launcher = win32.join(process.resourcesPath, 'bin', 'orca-administrator-restart.exe')
+  if (!existsSync(launcher)) {
     throw new Error('The Windows administrator launcher is unavailable.')
   }
   // The user asked for this restart, so the elevated window comes forward even when `orca open` started this one.

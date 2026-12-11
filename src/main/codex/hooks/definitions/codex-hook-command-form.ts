@@ -20,7 +20,7 @@ const WINDOWS_BARE_PATH = /^[A-Za-z0-9_.:/~-]+$/
 
 function buildPosixCommand(): string {
   const rootScript = '"${ORCA_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh"'
-  const sharedScript = '"${HOME-}/.zgfa/agent-hooks/codex-hook.sh"'
+  const sharedScript = '"${HOME-}/.zgfade/agent-hooks/codex-hook.sh"'
   // The root branch stays dormant until Orca sets its root; shared hooks require a pane and port.
   // Outside Orca or with hooks off, only drain stdin, preserving the frozen command bytes.
   return [
@@ -65,7 +65,7 @@ function buildWindowsCommand(scriptPath: string, env: WindowsDirectoryEnv): stri
 }
 
 /**
- * Only Windows embeds scriptPath (~/.zgfa/agent-hooks); bytes depend on it and the machine's Windows directory.
+ * Only Windows embeds scriptPath (~/.zgfade/agent-hooks); bytes depend on it and the machine's Windows directory.
  */
 export function buildCodexHookCommand(
   scriptPath: string,

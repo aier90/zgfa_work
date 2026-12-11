@@ -59,13 +59,19 @@ export function prependOrcaCliDirToChildPath(
         .split(pathDelimiter)
         .filter((entry) => entry.length > 0 && entry !== shimDir)
       env.PATH = [shimDir, ...inheritedEntries].join(pathDelimiter)
-      const launcher = join(shimDir, 'orca')
+      const launcher = join(shimDir, 'zgfade')
       env.ORCA_CLI_COMMAND = launcher
       env.ORCA_USER_DATA_PATH = opts.userDataPath
       return launcher
     }
   } else if (opts.resourcesPath && (platform === 'darwin' || platform === 'win32')) {
-    const bundledCliBin = join(opts.resourcesPath, 'bin')
+    const launcher = getBundledLauncherPath(platform, opts.resourcesPath)
+    if (!launcher) {
+      return null
+    }
+    // Prepend the directory that contains only `zgfade`. resources/bin also holds
+    // helper binaries; putting that directory first would hide Official Orca's `orca`.
+    const bundledCliBin = dirname(launcher)
     if (platform === 'darwin') {
       env.ORCA_CLI_BIN_DIR = bundledCliBin
     }
@@ -73,8 +79,10 @@ export function prependOrcaCliDirToChildPath(
     env[resolvePathEnvKey(env, platform)] = inheritedPath
       ? `${bundledCliBin}${pathDelimiter}${inheritedPath}`
       : bundledCliBin
-    // Why the native launcher on Windows: `orca.cmd` refuses message bodies cmd.exe would mangle.
-    return getBundledLauncherPath(platform, opts.resourcesPath)
+    // Why the native launcher on Windows: `zgfade.cmd` refuses message bodies cmd.exe would mangle.
+    env.ORCA_CLI_COMMAND = launcher
+    env.ORCA_USER_DATA_PATH = opts.userDataPath
+    return launcher
   }
   return null
 }

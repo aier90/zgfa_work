@@ -12,7 +12,7 @@ const execFileAsync = promisify(execFile)
 
 it('applies, falls back, respects opt-out, removes cleanly, and surfaces removal write errors', async () => {
   const cmd = tui.getAntigravityTuiStatePosixCommand(
-    '/u/.zgfa/agent-hooks/antigravity-tui-state.sh'
+    '/u/.zgfade/agent-hooks/antigravity-tui-state.sh'
   )
   const apply = tui.applyManagedAntigravityTuiState
   const strip = tui.removeManagedAntigravityTuiState

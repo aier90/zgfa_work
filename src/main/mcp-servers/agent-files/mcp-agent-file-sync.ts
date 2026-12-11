@@ -312,7 +312,7 @@ export function startMcpAgentFileSync(): () => void {
     userDataPath,
     launcher,
     context: { homeDir: homedir(), env: process.env, platform: process.platform },
-    ledger: new McpAgentFileLedger(join(folder, '.orca', 'agent-files-ledger.json')),
+    ledger: new McpAgentFileLedger(join(folder, '.zgfade', 'agent-files-ledger.json')),
     log: (message) => console.warn(message)
   })
   let running = false

@@ -174,7 +174,7 @@ describe("a bot's sealed tool credentials", () => {
     const path = botToolCredentialsPath(folder)
     const rawV1 = `${JSON.stringify(v1Payload, null, 2)}\n`
     writeFileSync(path, rawV1)
-    mkdirSync(join(folder, '.orca'), { recursive: true })
+    mkdirSync(join(folder, '.zgfade'), { recursive: true })
     writeFileSync(
       botToolsPath(folder),
       JSON.stringify({
@@ -213,7 +213,7 @@ describe("a bot's sealed tool credentials", () => {
     }
     const mixedPath = botToolCredentialsPath(mixedFolder)
     writeFileSync(mixedPath, `${JSON.stringify(v1Payload, null, 2)}\n`)
-    mkdirSync(join(mixedFolder, '.orca'), { recursive: true })
+    mkdirSync(join(mixedFolder, '.zgfade'), { recursive: true })
     writeFileSync(
       botToolsPath(mixedFolder),
       JSON.stringify({
