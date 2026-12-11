@@ -968,13 +968,17 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$FALLBACK_SHA"
+          # The Windows CLI launcher is rebuilt on the Windows lanes in this run
+          # and collected as orcad-windows-cli-launcher. It is not inside the Mac
+          # slots, so a Windows-only launcher change must not block reuse.
           git diff --exit-code "$FALLBACK_SHA" HEAD -- \
             native \
             config/patches \
             config/scripts/native-build \
             config/scripts/orcad-distribution \
             pnpm-lock.yaml \
-            src/shared/node-runtime
+            src/shared/node-runtime \
+            ':(exclude)native/windows-cli-launcher'
           for name in orcad-prebuild-macos-15 orcad-prebuild-macos-15-intel; do
             dest="$RUNNER_TEMP/orcad-prebuild-lanes/$name"
             if [ -d "$dest" ]; then
